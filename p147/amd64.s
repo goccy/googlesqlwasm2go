@@ -1,0 +1,10596 @@
+//go:build amd64
+
+#include "textflag.h"
+#include "funcdata.h"
+
+#define Fn101 github·com∕goccy∕googlesqlwasm2go∕p169·Fn101
+#define Fn11463 github·com∕goccy∕googlesqlwasm2go∕p169·Fn11463
+#define Fn11466 github·com∕goccy∕googlesqlwasm2go∕p169·Fn11466
+#define Fn118 github·com∕goccy∕googlesqlwasm2go∕p173·Fn118
+#define Fn136 github·com∕goccy∕googlesqlwasm2go∕p144·Fn136
+#define Fn16950 github·com∕goccy∕googlesqlwasm2go∕p170·Fn16950
+#define Fn17128 github·com∕goccy∕googlesqlwasm2go∕p170·Fn17128
+#define Fn18428 github·com∕goccy∕googlesqlwasm2go∕p136·Fn18428
+#define Fn18530 github·com∕goccy∕googlesqlwasm2go∕p170·Fn18530
+#define Fn18830 github·com∕goccy∕googlesqlwasm2go∕p175·Fn18830
+#define Fn19268 github·com∕goccy∕googlesqlwasm2go∕p117·Fn19268
+#define Fn19277 github·com∕goccy∕googlesqlwasm2go∕p168·Fn19277
+#define Fn19354 github·com∕goccy∕googlesqlwasm2go∕p172·Fn19354
+#define Fn19365 github·com∕goccy∕googlesqlwasm2go∕p171·Fn19365
+#define Fn19383 github·com∕goccy∕googlesqlwasm2go∕p174·Fn19383
+#define Fn19462 github·com∕goccy∕googlesqlwasm2go∕p170·Fn19462
+#define Fn19463 github·com∕goccy∕googlesqlwasm2go∕p169·Fn19463
+#define Fn19605 github·com∕goccy∕googlesqlwasm2go∕p164·Fn19605
+#define Fn19643 github·com∕goccy∕googlesqlwasm2go∕p165·Fn19643
+#define Fn19696 github·com∕goccy∕googlesqlwasm2go∕p171·Fn19696
+#define Fn19697 github·com∕goccy∕googlesqlwasm2go∕p165·Fn19697
+#define Fn19713 github·com∕goccy∕googlesqlwasm2go∕p113·Fn19713
+#define Fn19768 github·com∕goccy∕googlesqlwasm2go∕p174·Fn19768
+#define Fn20896 github·com∕goccy∕googlesqlwasm2go∕p93·Fn20896
+#define Fn20926 github·com∕goccy∕googlesqlwasm2go∕p158·Fn20926
+#define Fn20928 github·com∕goccy∕googlesqlwasm2go∕p165·Fn20928
+#define Fn20991 github·com∕goccy∕googlesqlwasm2go∕p170·Fn20991
+#define Fn21122 github·com∕goccy∕googlesqlwasm2go∕p171·Fn21122
+#define Fn21138 github·com∕goccy∕googlesqlwasm2go∕p122·Fn21138
+#define Fn21185 github·com∕goccy∕googlesqlwasm2go∕p157·Fn21185
+#define Fn21191 github·com∕goccy∕googlesqlwasm2go∕p170·Fn21191
+#define Fn21354 github·com∕goccy∕googlesqlwasm2go∕p166·Fn21354
+#define Fn21620 github·com∕goccy∕googlesqlwasm2go∕p87·Fn21620
+#define Fn21621 github·com∕goccy∕googlesqlwasm2go∕p168·Fn21621
+#define Fn21641 github·com∕goccy∕googlesqlwasm2go∕p168·Fn21641
+#define Fn21693 github·com∕goccy∕googlesqlwasm2go∕p175·Fn21693
+#define Fn21838 github·com∕goccy∕googlesqlwasm2go∕p175·Fn21838
+#define Fn22497 github·com∕goccy∕googlesqlwasm2go∕p170·Fn22497
+#define Fn22758 github·com∕goccy∕googlesqlwasm2go∕p137·Fn22758
+#define Fn23195 github·com∕goccy∕googlesqlwasm2go∕p102·Fn23195
+#define Fn23293 github·com∕goccy∕googlesqlwasm2go∕p102·Fn23293
+#define Fn23404 github·com∕goccy∕googlesqlwasm2go∕p170·Fn23404
+#define Fn23477 github·com∕goccy∕googlesqlwasm2go∕p167·Fn23477
+#define Fn23688 github·com∕goccy∕googlesqlwasm2go∕p172·Fn23688
+#define Fn23712 github·com∕goccy∕googlesqlwasm2go∕p167·Fn23712
+#define Fn23871 github·com∕goccy∕googlesqlwasm2go∕p167·Fn23871
+#define Fn23908 github·com∕goccy∕googlesqlwasm2go∕p66·Fn23908
+#define Fn23966 github·com∕goccy∕googlesqlwasm2go∕p97·Fn23966
+#define Fn23980 github·com∕goccy∕googlesqlwasm2go∕p105·Fn23980
+#define Fn23999 github·com∕goccy∕googlesqlwasm2go∕p165·Fn23999
+#define Fn24008 github·com∕goccy∕googlesqlwasm2go∕p168·Fn24008
+#define Fn24009 github·com∕goccy∕googlesqlwasm2go∕p169·Fn24009
+#define Fn24094 github·com∕goccy∕googlesqlwasm2go∕p110·Fn24094
+#define Fn244 github·com∕goccy∕googlesqlwasm2go∕p165·Fn244
+#define Fn24869 github·com∕goccy∕googlesqlwasm2go∕p165·Fn24869
+#define Fn25070 github·com∕goccy∕googlesqlwasm2go∕p173·Fn25070
+#define Fn25071 github·com∕goccy∕googlesqlwasm2go∕p11·Fn25071
+#define Fn25075 github·com∕goccy∕googlesqlwasm2go∕p165·Fn25075
+#define Fn25077 github·com∕goccy∕googlesqlwasm2go∕p60·Fn25077
+#define Fn25083 github·com∕goccy∕googlesqlwasm2go∕p166·Fn25083
+#define Fn25084 github·com∕goccy∕googlesqlwasm2go∕p175·Fn25084
+#define Fn25111 github·com∕goccy∕googlesqlwasm2go∕p171·Fn25111
+#define Fn25120 github·com∕goccy∕googlesqlwasm2go∕p171·Fn25120
+#define Fn26251 github·com∕goccy∕googlesqlwasm2go∕p163·Fn26251
+#define Fn26318 github·com∕goccy∕googlesqlwasm2go∕p172·Fn26318
+#define Fn26566 github·com∕goccy∕googlesqlwasm2go∕p172·Fn26566
+#define Fn28166 github·com∕goccy∕googlesqlwasm2go∕p161·Fn28166
+#define Fn28630 github·com∕goccy∕googlesqlwasm2go∕p91·Fn28630
+#define Fn29274 github·com∕goccy∕googlesqlwasm2go∕p165·Fn29274
+#define Fn29428 github·com∕goccy∕googlesqlwasm2go∕p166·Fn29428
+#define Fn29432 github·com∕goccy∕googlesqlwasm2go∕p161·Fn29432
+#define Fn29951 github·com∕goccy∕googlesqlwasm2go∕p83·Fn29951
+#define Fn3013 github·com∕goccy∕googlesqlwasm2go∕p170·Fn3013
+#define Fn30619 github·com∕goccy∕googlesqlwasm2go∕p170·Fn30619
+#define Fn30638 github·com∕goccy∕googlesqlwasm2go∕p163·Fn30638
+#define Fn30639 github·com∕goccy∕googlesqlwasm2go∕p171·Fn30639
+#define Fn30947 github·com∕goccy∕googlesqlwasm2go∕p100·Fn30947
+#define Fn30965 github·com∕goccy∕googlesqlwasm2go∕p112·Fn30965
+#define Fn30998 github·com∕goccy∕googlesqlwasm2go∕p164·Fn30998
+#define Fn31039 github·com∕goccy∕googlesqlwasm2go∕p71·Fn31039
+#define Fn31054 github·com∕goccy∕googlesqlwasm2go∕p97·Fn31054
+#define Fn31298 github·com∕goccy∕googlesqlwasm2go∕p105·Fn31298
+#define Fn31361 github·com∕goccy∕googlesqlwasm2go∕p169·Fn31361
+#define Fn31366 github·com∕goccy∕googlesqlwasm2go∕p101·Fn31366
+#define Fn31368 github·com∕goccy∕googlesqlwasm2go∕p103·Fn31368
+#define Fn31388 github·com∕goccy∕googlesqlwasm2go∕p167·Fn31388
+#define Fn31389 github·com∕goccy∕googlesqlwasm2go∕p162·Fn31389
+#define Fn31441 github·com∕goccy∕googlesqlwasm2go∕p82·Fn31441
+#define Fn31964 github·com∕goccy∕googlesqlwasm2go∕p107·Fn31964
+#define Fn327 github·com∕goccy∕googlesqlwasm2go∕p169·Fn327
+#define Fn35667 github·com∕goccy∕googlesqlwasm2go∕p170·Fn35667
+#define Fn35668 github·com∕goccy∕googlesqlwasm2go∕p161·Fn35668
+#define Fn35670 github·com∕goccy∕googlesqlwasm2go∕p165·Fn35670
+#define Fn35671 github·com∕goccy∕googlesqlwasm2go∕p166·Fn35671
+#define Fn392 github·com∕goccy∕googlesqlwasm2go∕p54·Fn392
+#define Fn40005 github·com∕goccy∕googlesqlwasm2go∕p168·Fn40005
+#define Fn40473 github·com∕goccy∕googlesqlwasm2go∕p163·Fn40473
+#define Fn40474 github·com∕goccy∕googlesqlwasm2go∕p163·Fn40474
+#define Fn40702 github·com∕goccy∕googlesqlwasm2go∕p157·Fn40702
+#define Fn40705 github·com∕goccy∕googlesqlwasm2go∕p94·Fn40705
+#define Fn41167 github·com∕goccy∕googlesqlwasm2go∕p171·Fn41167
+#define Fn41260 github·com∕goccy∕googlesqlwasm2go∕p94·Fn41260
+#define Fn41410 github·com∕goccy∕googlesqlwasm2go∕p173·Fn41410
+#define Fn41679 github·com∕goccy∕googlesqlwasm2go∕p156·Fn41679
+#define Fn41688 github·com∕goccy∕googlesqlwasm2go∕p134·Fn41688
+#define Fn41689 github·com∕goccy∕googlesqlwasm2go∕p124·Fn41689
+#define Fn41690 github·com∕goccy∕googlesqlwasm2go∕p110·Fn41690
+#define Fn41693 github·com∕goccy∕googlesqlwasm2go∕p170·Fn41693
+#define Fn41714 github·com∕goccy∕googlesqlwasm2go∕p146·Fn41714
+#define Fn41759 github·com∕goccy∕googlesqlwasm2go∕p145·Fn41759
+#define Fn43874 github·com∕goccy∕googlesqlwasm2go∕p169·Fn43874
+#define Fn44432 github·com∕goccy∕googlesqlwasm2go∕p170·Fn44432
+#define Fn44494 github·com∕goccy∕googlesqlwasm2go∕p94·Fn44494
+#define Fn44496 github·com∕goccy∕googlesqlwasm2go∕p71·Fn44496
+#define Fn44503 github·com∕goccy∕googlesqlwasm2go∕p140·Fn44503
+#define Fn44507 github·com∕goccy∕googlesqlwasm2go∕p79·Fn44507
+#define Fn44508 github·com∕goccy∕googlesqlwasm2go∕p161·Fn44508
+#define Fn44509 github·com∕goccy∕googlesqlwasm2go∕p156·Fn44509
+#define Fn44510 github·com∕goccy∕googlesqlwasm2go∕p79·Fn44510
+#define Fn44511 github·com∕goccy∕googlesqlwasm2go∕p79·Fn44511
+#define Fn44512 github·com∕goccy∕googlesqlwasm2go∕p159·Fn44512
+#define Fn44513 github·com∕goccy∕googlesqlwasm2go∕p79·Fn44513
+#define Fn44514 github·com∕goccy∕googlesqlwasm2go∕p79·Fn44514
+#define Fn44517 github·com∕goccy∕googlesqlwasm2go∕p173·Fn44517
+#define Fn44538 github·com∕goccy∕googlesqlwasm2go∕p66·Fn44538
+#define Fn44892 github·com∕goccy∕googlesqlwasm2go∕p94·Fn44892
+#define Fn44896 github·com∕goccy∕googlesqlwasm2go∕p170·Fn44896
+#define Fn44900 github·com∕goccy∕googlesqlwasm2go∕p170·Fn44900
+#define Fn44901 github·com∕goccy∕googlesqlwasm2go∕p165·Fn44901
+#define Fn44910 github·com∕goccy∕googlesqlwasm2go∕p173·Fn44910
+#define Fn45218 github·com∕goccy∕googlesqlwasm2go∕p162·Fn45218
+#define Fn45221 github·com∕goccy∕googlesqlwasm2go∕p170·Fn45221
+#define Fn45235 github·com∕goccy∕googlesqlwasm2go∕p157·Fn45235
+#define Fn45287 github·com∕goccy∕googlesqlwasm2go∕p130·Fn45287
+#define Fn45746 github·com∕goccy∕googlesqlwasm2go∕p71·Fn45746
+#define Fn4582 github·com∕goccy∕googlesqlwasm2go∕p167·Fn4582
+#define Fn45831 github·com∕goccy∕googlesqlwasm2go∕p166·Fn45831
+#define Fn45835 github·com∕goccy∕googlesqlwasm2go∕p119·Fn45835
+#define Fn45852 github·com∕goccy∕googlesqlwasm2go∕p68·Fn45852
+#define Fn45939 github·com∕goccy∕googlesqlwasm2go∕p168·Fn45939
+#define Fn4624 github·com∕goccy∕googlesqlwasm2go∕p165·Fn4624
+#define Fn4626 github·com∕goccy∕googlesqlwasm2go∕p165·Fn4626
+#define Fn4628 github·com∕goccy∕googlesqlwasm2go∕p172·Fn4628
+#define Fn46500 github·com∕goccy∕googlesqlwasm2go∕p163·Fn46500
+#define Fn46858 github·com∕goccy∕googlesqlwasm2go∕p166·Fn46858
+#define Fn4811 github·com∕goccy∕googlesqlwasm2go∕p170·Fn4811
+#define Fn5037 github·com∕goccy∕googlesqlwasm2go∕p171·Fn5037
+#define Fn5162 github·com∕goccy∕googlesqlwasm2go∕p95·Fn5162
+#define Fn5163 github·com∕goccy∕googlesqlwasm2go∕p170·Fn5163
+#define Fn5197 github·com∕goccy∕googlesqlwasm2go∕p171·Fn5197
+#define Fn5218 github·com∕goccy∕googlesqlwasm2go∕p170·Fn5218
+#define Fn5244 github·com∕goccy∕googlesqlwasm2go∕p165·Fn5244
+#define Fn5730 github·com∕goccy∕googlesqlwasm2go∕p167·Fn5730
+#define Fn6366 github·com∕goccy∕googlesqlwasm2go∕p170·Fn6366
+#define Fn6494 github·com∕goccy∕googlesqlwasm2go∕p106·Fn6494
+#define Fn660 github·com∕goccy∕googlesqlwasm2go∕p136·Fn660
+#define Fn68 github·com∕goccy∕googlesqlwasm2go∕p165·Fn68
+#define Fn71 github·com∕goccy∕googlesqlwasm2go∕p165·Fn71
+#define Fn72 github·com∕goccy∕googlesqlwasm2go∕p161·Fn72
+#define Fn77 github·com∕goccy∕googlesqlwasm2go∕p167·Fn77
+#define Fn78 github·com∕goccy∕googlesqlwasm2go∕p165·Fn78
+#define Fn79 github·com∕goccy∕googlesqlwasm2go∕p171·Fn79
+#define Fn80 github·com∕goccy∕googlesqlwasm2go∕p175·Fn80
+#define Fn82 github·com∕goccy∕googlesqlwasm2go∕p163·Fn82
+#define Fn84 github·com∕goccy∕googlesqlwasm2go∕p172·Fn84
+#define Fn8456 github·com∕goccy∕googlesqlwasm2go∕p170·Fn8456
+#define Fn9365 github·com∕goccy∕googlesqlwasm2go∕p170·Fn9365
+#define Fn9381 github·com∕goccy∕googlesqlwasm2go∕p170·Fn9381
+#define Fn94 github·com∕goccy∕googlesqlwasm2go∕p173·Fn94
+#define Fn95 github·com∕goccy∕googlesqlwasm2go∕p163·Fn95
+#define Hp0 ·gcasmH0
+#define Hp1 ·gcasmH1
+#define Hp2 ·gcasmH2
+#define Hp3 ·gcasmH3
+#define Popcnt runtime·x86HasPOPCNT
+#define Tbnd ·gcasmTrapBounds
+#define Tsig ·gcasmTrapIndirectSig
+#define Ty0 ·gcasmType0
+#define Ty1 ·gcasmType1
+#define Ty2 ·gcasmType2
+#define Ty3 ·gcasmType3
+
+TEXT ·Fn1000(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;MOVL	CX, R8;MOVL	(DX)(R8*1), R8;ADDL	$478, R8;MOVBLZX	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;TESTL	R8, R8;JEQ	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn1006(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;JMP	a6;a5:;MOVL	CX, R8;MOVL	(DX)(R8*1), R8;ADDL	$228, R8;MOVL	(DX)(R8*1), DI;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;a6:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn1009(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;MOVL	CX, R8;MOVL	(DX)(R8*1), R8;ADDL	$532, R8;MOVBLZX	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;TESTL	R8, R8;JEQ	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn1013(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;MOVL	CX, R8;MOVL	(DX)(R8*1), R8;ADDL	$424, R8;MOVBLZX	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;TESTL	R8, R8;JEQ	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn1014(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;MOVL	CX, R8;MOVL	(DX)(R8*1), R8;ADDL	$476, R8;MOVBLZX	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;TESTL	R8, R8;JEQ	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn1015(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;MOVL	CX, R8;MOVL	(DX)(R8*1), R8;ADDL	$337, R8;MOVBLZX	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;TESTL	R8, R8;JEQ	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn1016(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;MOVL	CX, R8;MOVL	(DX)(R8*1), R8;ADDL	$477, R8;MOVBLZX	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;TESTL	R8, R8;JEQ	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn1063(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 76(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 72(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 68(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	72(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	48(SP), SI;MOVL	76(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), CX
+MOVL	52(SP), SI;JMP	a6;a5:;MOVQ	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p76·Fn26116(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	48(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (DX)(SI*1);MOVL	AX, DX;LEAL	-28(BX), SI;TESTQ	DX, DX;JEQ	a6;MOVL	SI, 64(SP);MOVQ	DX, 88(SP);MOVQ	CX, AX;MOVL	SI, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ	88(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), CX
+MOVL	48(SP), BX;MOVL	64(SP), SI;a6:;MOVL	SI, 60(SP);MOVQ	CX, AX;MOVL	SI, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn1109(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	140(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn1135(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	144(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn1136(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	168(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn1168(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	148(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn1181(SB), $128-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 92(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 88(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 84(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	84(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	88(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	92(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 112(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	92(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	112(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a9;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JNE	a5;XORL	BX, BX;JMP	a8;a5:;BTL	$0, R8;JCS	a6;XORL	BX, BX;JMP	a7;a6:;MOVL	R8, 80(SP);ADDL	$16, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;LEAL	1(AX), SI;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	80(SP), R8;MOVL	SI, BX;MOVL	56(SP), SI;a7:;BTL	$1, R8;JCC	a8;MOVL	BX, 76(SP);ADDL	$20, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23908(SB);MOVLQSX 16(SP), AX;MOVL	76(SP), CX;LEAL	(CX)(AX*1), BX;LEAL	1(BX), BX
+MOVQ	m+0(FP), AX
+MOVQ	112(SP), CX;MOVL	56(SP), SI;a8:;LEAL	12(CX), DI;MOVL	BX, DX;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	56(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	aa;MOVL	R8, 72(SP);MOVQ	SI, 104(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ	104(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	56(SP), BX;MOVL	72(SP), R8;JMP	aa;a9:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	60(SP), R8;aa:;MOVL	R8, 68(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 96(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	96(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn1192(SB), $144-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 96(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 108(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 104(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 100(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	100(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	104(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	96(SP), SI;MOVL	108(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 120(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	108(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	120(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	96(SP), SI;a4:;TESTQ	CX, CX;JEQ	aa;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JEQ	a9;BTL	$0, R8;JCC	a8;LEAL	20(CX), R9;MOVL	(DX)(R9*1), R9;TESTL	R9, R9;JEQ	a7;LEAL	16(CX), R10;MOVL	(DX)(R10*1), R10;BTL	$0, R10;JCC	a5;ADDL	$7, R10;JMP	a6;a5:;LEAL	16(CX), R10;a6:;MOVL	R8, 88(SP);MOVL	R9, R11;SHLL	$2, R11;JMP	ah;a7:;XORL	BX, BX;JMP	ae;a8:;XORL	BX, BX;JMP	ae;a9:;XORL	DX, DX;JMP	ac;aa:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	60(SP), AX;ab:;MOVL	AX, 68(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 128(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	96(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	128(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+ac:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	96(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	ad;MOVL	R8, 72(SP);MOVQ	SI, 112(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ	112(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	96(SP), BX;MOVL	72(SP), R8;ad:;MOVL	R8, AX;JMP	ab;ae:;BTL	$1, R8;JCC	af;MOVL	BX, 92(SP);ADDL	$28, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23908(SB);MOVLQSX 16(SP), AX;MOVL	92(SP), CX;LEAL	(CX)(AX*1), BX;LEAL	1(BX), BX
+MOVQ	m+0(FP), AX
+MOVQ	120(SP), CX;MOVL	96(SP), SI;af:;MOVL	BX, DX;JMP	ac;ag:;MOVL	R9, 80(SP);MOVL	R10, 76(SP);MOVL	R11, 84(SP);MOVL	R10, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	80(SP), SI;LEAL	(SI)(AX*1), R9;MOVL	84(SP), R11;ADDL	$-4, R11;MOVL	76(SP), R10;ADDL	$4, R10;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	96(SP), SI;MOVL	88(SP), R8;ah:;TESTL	R11, R11;JNE	ag;MOVL	R9, BX;JMP	ae
+
+TEXT ·Fn1229(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 76(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 72(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 68(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	72(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	48(SP), SI;MOVL	76(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;JMP	a6;a5:;MOVQ	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p14·Fn43649(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	48(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (DX)(SI*1);ADDL	$-28, BX;MOVL	BX, 52(SP);MOVL	AX, DI;MOVQ	CX, AX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;a6:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn1243(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 76(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 72(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 68(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	72(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	48(SP), SI;MOVL	76(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	52(SP), SI;JMP	a6;a5:;MOVQ	CX, BX;XORL	CX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p159·Fn43653(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	48(SP), BX;LEAL	-20(BX), DI;MOVL	$0, (SI)(DI*1);LEAL	-28(BX), DI;MOVQ	$0, (SI)(DI*1);LEAL	-28(BX), SI;TESTL	AX, AX;JEQ	a6;MOVL	SI, 64(SP);MOVQ	DX, AX;MOVL	SI, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	48(SP), BX;MOVL	64(SP), SI;a6:;MOVL	SI, 60(SP);MOVQ	DX, AX;MOVL	SI, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn1245(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	8(CX), R8;MOVQ	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);SHRQ	$15, R8;LEAL	-28(SI), BX;TESTL	R8, R8;JNE	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn1256(SB), $152-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 96(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 116(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 112(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 108(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	108(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	112(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	96(SP), SI;MOVL	116(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 128(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	116(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	128(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	128(SP), CX;MOVL	96(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;MOVL	R8, R9;SHRL	$2, R8;ANDL	$2, R8;TESTL	$7, R9;JEQ	a9;MOVL	R9, 104(SP);BTL	$0, R9;JCC	ad;LEAL	16(CX), R10;MOVL	(DX)(R10*1), R10;BTL	$0, R10;JCC	a5;ADDL	$7, R10;JMP	a6;a5:;LEAL	16(CX), R10;a6:;LEAL	20(CX), R11;MOVL	(DX)(R11*1), R11;ADDL	R11, R8;SHLL	$2, R11;JMP	ac;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 100(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	100(SP), AX;a8:;MOVL	AX, 60(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 136(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	96(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	136(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+a9:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	R8, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	96(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	aa;MOVL	R8, 64(SP);MOVQ	SI, 120(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ	120(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	96(SP), BX;MOVL	64(SP), R8;aa:;MOVL	R8, AX;JMP	a8;ab:;MOVL	R8, 92(SP);MOVL	R10, 88(SP);MOVL	R11, 84(SP);MOVL	R10, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p165·Fn21121(SB);MOVLQSX 16(SP), AX;MOVL	AX, CX;LEAQ	(CX)(CX*1), CX;LEAQ	1(CX), CX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	88(SP), R10;ADDL	$4, R10;MOVL	84(SP), R11;ADDL	$-4, R11;BSRQ	CX, CX;ADDQ	$-32, CX;NEGQ	CX;NEGL	CX;LEAL	(CX)(CX*8), CX;LEAL	352(CX), CX;SHRL	$6, CX;ADDL	AX, CX;MOVL	92(SP), DI;LEAL	(CX)(DI*1), R8;MOVQ	DX, AX;MOVQ	128(SP), CX;MOVL	104(SP), R9;MOVQ	SI, DX;MOVL	96(SP), SI;ac:;TESTL	R11, R11;JNE	ab;ad:;BTL	$1, R9;JCC	ag;LEAL	28(CX), R10;MOVL	(DX)(R10*1), R10;BTL	$0, R10;JCC	ae;ADDL	$7, R10;JMP	af;ae:;LEAL	28(CX), R10;af:;LEAL	32(CX), R11;MOVL	(DX)(R11*1), R11;ADDL	R11, R8;SHLL	$2, R11;JMP	ai;ag:;BTL	$2, R9;JCC	a9;MOVL	R8, 68(SP);ADDL	$40, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21138(SB);MOVLQSX 16(SP), AX;MOVL	68(SP), CX;LEAL	(CX)(AX*1), R8;LEAL	1(R8), R8
+MOVQ	m+0(FP), AX
+MOVQ	128(SP), CX;MOVL	96(SP), SI;JMP	a9;ah:;MOVL	R8, 80(SP);MOVL	R10, 76(SP);MOVL	R11, 72(SP);MOVL	R10, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21138(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	80(SP), SI;LEAL	(SI)(AX*1), R8;MOVL	76(SP), R10;ADDL	$4, R10;MOVL	72(SP), R11;ADDL	$-4, R11;MOVQ	CX, AX;MOVQ	128(SP), CX;MOVL	96(SP), SI;MOVL	104(SP), R9;ai:;TESTL	R11, R11;JNE	ah;JMP	ag
+
+TEXT ·Fn1282(SB), $128-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 60(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 92(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 88(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 84(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	84(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	88(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	60(SP), SI;MOVL	92(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 112(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	92(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	112(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	60(SP), SI;a4:;TESTQ	CX, CX;JEQ	a9;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JNE	a5;XORL	BX, BX;JMP	a8;a5:;BTL	$0, R8;JCS	a6;XORL	BX, BX;JMP	a7;a6:;MOVL	R8, 80(SP);ADDL	$16, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21122(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;LEAL	1(AX), SI;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	80(SP), R8;MOVL	SI, BX;MOVL	60(SP), SI;a7:;BTL	$1, R8;JCC	a8;LEAL	24(CX), R8;MOVQ	(DX)(R8*1), DX;BSRQ	DX, DX;MOVQ	$-1, R8;CMOVQEQ	R8, DX;ADDQ	$-63, DX;NEGQ	DX;NEGL	DX;LEAL	(DX)(DX*8), DX;LEAL	704(DX), DX;SHRL	$6, DX;ADDL	DX, BX;a8:;LEAL	12(CX), DI;MOVL	BX, DX;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	60(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	aa;MOVL	R8, 76(SP);MOVQ	SI, 104(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	76(SP), BX;MOVQ	104(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	60(SP), BX;MOVL	76(SP), R8;JMP	aa;a9:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 64(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	64(SP), R8;aa:;MOVL	R8, 72(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 96(SP)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	60(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	96(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn1339(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	16(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn14263(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	164(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn14932(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 52(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 84(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 80(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 76(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	80(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	52(SP), SI;MOVL	84(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	52(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), CX
+MOVL	60(SP), DX;JMP	a6;a5:;MOVQ	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p162·Fn36236(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	52(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (DX)(SI*1);LEAL	-28(BX), DX;TESTL	AX, AX;JEQ	a6;MOVL	AX, 56(SP);MOVL	DX, 72(SP);MOVQ	CX, AX;MOVL	DX, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	56(SP), DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), CX
+MOVL	72(SP), DX;MOVL	52(SP), BX;a6:;MOVL	DX, 68(SP);MOVQ	CX, AX;MOVL	DX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	52(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn14940(SB), $120-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 104(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	104(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	104(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	8(CX), R8;MOVBLZX	(DX)(R8*1), R8;BTL	$0, R8;JCS	a5;XORL	DX, DX;JMP	a6;a5:;ADDL	$16, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p171·Fn23909(SB);MOVLQSX 16(SP), AX;LEAL	1(AX), CX
+MOVQ	m+0(FP), AX
+MOVL	CX, DX;MOVQ	104(SP), CX;a6:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	56(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	a8;MOVL	R8, 72(SP);MOVQ	SI, 96(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ	96(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	56(SP), BX;MOVL	72(SP), R8;JMP	a8;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	60(SP), R8;a8:;MOVL	R8, 68(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn152(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	1(CX), R8;MOVWLZX	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;BTL	$0, R8;JCC	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn15260(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(SI)(DX*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	76(CX), R8;MOVL	(DX)(R8*1), R9;MOVL	R9, R10;ORL	$2, R9;MOVL	R9, (DX)(R8*1);LEAL	60(CX), R9;MOVL	(DX)(R9*1), R11;CMPL	R11, $-1;JNE	a5;ORL	$3, R10;MOVL	R10, (DX)(R8*1);LEAL	56(CX), R8;JMP	a6;a5:;ORL	$6, R10;MOVL	R10, (DX)(R8*1);LEAL	64(CX), R10;MOVL	(DX)(R10*1), R10;MOVL	(DX)(R9*1), R9;LEAL	(R10)(R9*4), R9;MOVL	R9, R9;MOVL	(DX)(R9*1), R9;LEAL	32(R9), R10;ORL	$4, (DX)(R10*1);ADDL	$28, R9;MOVL	(DX)(R9*1), R8;LEAL	16(R8), R9;ORL	$1, (DX)(R9*1);ADDL	$12, R8;a6:;MOVL	R8, R8;MOVL	(DX)(R8*1), DI;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;JMP	a8;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;a8:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn153(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a9;LEAL	24(CX), R8;LEAL	20(CX), R9;MOVL	(DX)(R9*1), R9;MOVL	(DX)(R8*1), R8;TESTL	R9, R9;JEQ	a5;LEAL	(R9)(CX*1), R9;LEAL	20(R9), R9;JMP	a6;a5:;MOVL	$36431992, R9;a6:;ADDL	$27, R9;MOVBLZX	(DX)(R9*1), R9;TESTL	R9, R9;JEQ	a7;LEAL	(R8)(CX*1), R8;LEAL	24(R8), R8;JMP	a8;a7:;XORL	R8, R8;a8:;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	R8, DI;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;JMP	aa;a9:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;aa:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn154(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a9;LEAL	24(CX), R8;LEAL	20(CX), R9;MOVL	(DX)(R9*1), R9;MOVL	(DX)(R8*1), R8;TESTL	R9, R9;JEQ	a5;LEAL	(R9)(CX*1), R9;LEAL	20(R9), R9;JMP	a6;a5:;MOVL	$36431992, R9;a6:;ADDL	$27, R9;MOVBLZX	(DX)(R9*1), R9;TESTL	R9, R9;JEQ	a7;LEAL	(R8)(CX*1), R8;LEAL	80(R8), R8;JMP	a8;a7:;XORL	R8, R8;a8:;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	R8, DI;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;JMP	aa;a9:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;aa:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn16386(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 76(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 72(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 68(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	72(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	48(SP), SI;MOVL	76(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;JMP	a6;a5:;LEAL	8(CX), SI;ORL	$64, (DX)(SI*1);MOVQ	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p168·Fn12263(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	48(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (DX)(SI*1);ADDL	$-28, BX;MOVL	BX, 52(SP);MOVL	AX, DI;MOVQ	CX, AX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;a6:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn16388(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	8(CX), R8;ORL	$128, (DX)(R8*1);LEAL	64(CX), R8;MOVL	(DX)(R8*1), R9;TESTL	R9, R9;JNE	a6;MOVL	R8, 76(SP);ADDL	$4, CX;MOVL	(DX)(CX*1), CX;BTL	$0, CX;JCC	a5;LEAL	-1(CX), DI;MOVL	DI, DI;MOVL	(DX)(DI*1), CX;a5:;MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p170·Fn14389(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;MOVL	AX, (DX)(SI*1);MOVL	48(SP), SI;MOVL	AX, R9;MOVQ	CX, AX;a6:;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	R9, DI;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;JMP	a8;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;a8:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn16390(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 76(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 72(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 68(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	72(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	48(SP), SI;MOVL	76(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;JMP	a6;a5:;LEAL	8(CX), SI;ORL	$16, (DX)(SI*1);MOVQ	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p168·Fn13227(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	48(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (DX)(SI*1);ADDL	$-28, BX;MOVL	BX, 52(SP);MOVL	AX, DI;MOVQ	CX, AX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;a6:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn16392(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	8(CX), R8;ORL	$32, (DX)(R8*1);LEAL	56(CX), R8;MOVL	(DX)(R8*1), R9;TESTL	R9, R9;JNE	a6;MOVL	R8, 76(SP);ADDL	$4, CX;MOVL	(DX)(CX*1), CX;BTL	$0, CX;JCC	a5;LEAL	-1(CX), DI;MOVL	DI, DI;MOVL	(DX)(DI*1), CX;a5:;MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p170·Fn18121(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;MOVL	AX, (DX)(SI*1);MOVL	48(SP), SI;MOVL	AX, R9;MOVQ	CX, AX;a6:;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	R9, DI;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;JMP	a8;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;a8:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn16550(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), R8;MOVL	R8, 56(SP);LEAL	-32(R8), R9;MOVL	R9, 64(AX);LEAL	-8(R8), R9;MOVL	R9, 84(SP);MOVQ	$0, (DX)(R9*1);LEAL	-16(R8), R10;MOVL	R10, 80(SP);MOVL	BX, (DX)(R10*1);LEAL	(CX)(BX*1), R11;LEAL	-12(R8), R12;MOVL	R12, 76(SP);MOVL	R11, (DX)(R12*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R12;MOVL	(DX)(R12*1), R11;MOVL	80(SP), R10;MOVL	(DX)(R10*1), BX;MOVL	56(SP), R8;MOVL	84(SP), R9;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R11, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(R8), BX;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), R8;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(R8), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(R8), SI;MOVQ	$0, (DX)(SI*1);LEAL	-28(R8), BX;MOVL	BX, 64(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	64(SP), AX;JMP	a6;a5:;MOVQ	CX, BX;MOVL	$2, CX;MOVL	$100, DI;MOVL	$28, SI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn46500(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), R8;MOVL	56(SP), BX;LEAL	-20(BX), R9;MOVL	$0, (R8)(R9*1);LEAL	-28(BX), R9;MOVQ	$0, (R8)(R9*1);ADDL	$-28, BX;MOVL	BX, 60(SP);MOVL	AX, DI;MOVQ	DX, AX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	60(SP), AX;a6:;MOVL	AX, 72(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn16552(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), R8;MOVL	R8, 56(SP);LEAL	-32(R8), R9;MOVL	R9, 64(AX);LEAL	-8(R8), R9;MOVL	R9, 84(SP);MOVQ	$0, (DX)(R9*1);LEAL	-16(R8), R10;MOVL	R10, 80(SP);MOVL	BX, (DX)(R10*1);LEAL	(CX)(BX*1), R11;LEAL	-12(R8), R12;MOVL	R12, 76(SP);MOVL	R11, (DX)(R12*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R12;MOVL	(DX)(R12*1), R11;MOVL	80(SP), R10;MOVL	(DX)(R10*1), BX;MOVL	56(SP), R8;MOVL	84(SP), R9;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R11, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(R8), BX;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), R8;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(R8), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(R8), SI;MOVQ	$0, (DX)(SI*1);LEAL	-28(R8), BX;MOVL	BX, 64(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	64(SP), AX;JMP	a6;a5:;MOVQ	CX, BX;MOVL	$4, CX;MOVL	$101, DI;MOVL	$40, SI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn46500(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), R8;MOVL	56(SP), BX;LEAL	-20(BX), R9;MOVL	$0, (R8)(R9*1);LEAL	-28(BX), R9;MOVQ	$0, (R8)(R9*1);ADDL	$-28, BX;MOVL	BX, 60(SP);MOVL	AX, DI;MOVQ	DX, AX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	60(SP), AX;a6:;MOVL	AX, 72(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn16557(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	8(CX), R8;ORL	$64, (DX)(R8*1);LEAL	72(CX), R8;MOVL	(DX)(R8*1), R9;TESTL	R9, R9;JNE	a6;MOVL	R8, 76(SP);ADDL	$4, CX;MOVL	(DX)(CX*1), CX;BTL	$0, CX;JCC	a5;LEAL	-1(CX), DI;MOVL	DI, DI;MOVL	(DX)(DI*1), CX;a5:;MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn9381(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;MOVL	AX, (DX)(SI*1);MOVL	48(SP), SI;MOVL	AX, R9;MOVQ	CX, AX;a6:;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	R9, DI;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;JMP	a8;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;a8:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn16605(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), R8;MOVL	R8, 56(SP);LEAL	-32(R8), R9;MOVL	R9, 64(AX);LEAL	-8(R8), R9;MOVL	R9, 84(SP);MOVQ	$0, (DX)(R9*1);LEAL	-16(R8), R10;MOVL	R10, 80(SP);MOVL	BX, (DX)(R10*1);LEAL	(CX)(BX*1), R11;LEAL	-12(R8), R12;MOVL	R12, 76(SP);MOVL	R11, (DX)(R12*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R12;MOVL	(DX)(R12*1), R11;MOVL	80(SP), R10;MOVL	(DX)(R10*1), BX;MOVL	56(SP), R8;MOVL	84(SP), R9;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R11, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(R8), BX;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), R8;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(R8), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(R8), SI;MOVQ	$0, (DX)(SI*1);LEAL	-28(R8), BX;MOVL	BX, 64(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	64(SP), AX;JMP	a6;a5:;MOVQ	CX, BX;MOVL	$1, CX;MOVL	$102, DI;MOVL	$16, SI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn46500(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), R8;MOVL	56(SP), BX;LEAL	-20(BX), R9;MOVL	$0, (R8)(R9*1);LEAL	-28(BX), R9;MOVQ	$0, (R8)(R9*1);ADDL	$-28, BX;MOVL	BX, 60(SP);MOVL	AX, DI;MOVQ	DX, AX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	60(SP), AX;a6:;MOVL	AX, 72(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn16608(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	8(CX), R8;ORL	$4, (DX)(R8*1);LEAL	32(CX), R8;MOVL	(DX)(R8*1), R9;TESTL	R9, R9;JNE	a6;MOVL	R8, 76(SP);ADDL	$4, CX;MOVL	(DX)(CX*1), CX;BTL	$0, CX;JCC	a5;LEAL	-1(CX), DI;MOVL	DI, DI;MOVL	(DX)(DI*1), CX;a5:;MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p170·Fn11880(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;MOVL	AX, (DX)(SI*1);MOVL	48(SP), SI;MOVL	AX, R9;MOVQ	CX, AX;a6:;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	R9, DI;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;JMP	a8;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;a8:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn16610(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	8(CX), R8;ORL	$16, (DX)(R8*1);LEAL	40(CX), R8;MOVL	(DX)(R8*1), R9;TESTL	R9, R9;JNE	a6;MOVL	R8, 76(SP);ADDL	$4, CX;MOVL	(DX)(CX*1), CX;BTL	$0, CX;JCC	a5;LEAL	-1(CX), DI;MOVL	DI, DI;MOVL	(DX)(DI*1), CX;a5:;MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn9381(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;MOVL	AX, (DX)(SI*1);MOVL	48(SP), SI;MOVL	AX, R9;MOVQ	CX, AX;a6:;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	R9, DI;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;JMP	a8;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;a8:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn16639(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	8(CX), R8;ORL	$8, (DX)(R8*1);LEAL	36(CX), R8;MOVL	(DX)(R8*1), R9;TESTL	R9, R9;JNE	a6;MOVL	R8, 76(SP);ADDL	$4, CX;MOVL	(DX)(CX*1), CX;BTL	$0, CX;JCC	a5;LEAL	-1(CX), DI;MOVL	DI, DI;MOVL	(DX)(DI*1), CX;a5:;MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn9365(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;MOVL	AX, (DX)(SI*1);MOVL	48(SP), SI;MOVL	AX, R9;MOVQ	CX, AX;a6:;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	R9, DI;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;JMP	a8;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;a8:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn16737(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	8(CX), R8;ORL	$4, (DX)(R8*1);LEAL	24(CX), R8;MOVL	(DX)(R8*1), R9;TESTL	R9, R9;JNE	a6;MOVL	R8, 76(SP);ADDL	$4, CX;MOVL	(DX)(CX*1), CX;BTL	$0, CX;JCC	a5;LEAL	-1(CX), DI;MOVL	DI, DI;MOVL	(DX)(DI*1), CX;a5:;MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p170·Fn16743(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;MOVL	AX, (DX)(SI*1);MOVL	48(SP), SI;MOVL	AX, R9;MOVQ	CX, AX;a6:;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	R9, DI;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;JMP	a8;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;a8:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn16746(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), R8;MOVL	R8, 56(SP);LEAL	-32(R8), R9;MOVL	R9, 64(AX);LEAL	-8(R8), R9;MOVL	R9, 84(SP);MOVQ	$0, (DX)(R9*1);LEAL	-16(R8), R10;MOVL	R10, 80(SP);MOVL	BX, (DX)(R10*1);LEAL	(CX)(BX*1), R11;LEAL	-12(R8), R12;MOVL	R12, 76(SP);MOVL	R11, (DX)(R12*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R12;MOVL	(DX)(R12*1), R11;MOVL	80(SP), R10;MOVL	(DX)(R10*1), BX;MOVL	56(SP), R8;MOVL	84(SP), R9;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R11, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(R8), BX;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), R8;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(R8), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(R8), SI;MOVQ	$0, (DX)(SI*1);LEAL	-28(R8), BX;MOVL	BX, 64(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	64(SP), AX;JMP	a6;a5:;MOVQ	CX, BX;MOVL	$1, CX;MOVL	$103, DI;MOVL	$16, SI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn46500(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), R8;MOVL	56(SP), BX;LEAL	-20(BX), R9;MOVL	$0, (R8)(R9*1);LEAL	-28(BX), R9;MOVQ	$0, (R8)(R9*1);ADDL	$-28, BX;MOVL	BX, 60(SP);MOVL	AX, DI;MOVQ	DX, AX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	60(SP), AX;a6:;MOVL	AX, 72(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn16748(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), R8;MOVL	R8, 56(SP);LEAL	-32(R8), R9;MOVL	R9, 64(AX);LEAL	-8(R8), R9;MOVL	R9, 84(SP);MOVQ	$0, (DX)(R9*1);LEAL	-16(R8), R10;MOVL	R10, 80(SP);MOVL	BX, (DX)(R10*1);LEAL	(CX)(BX*1), R11;LEAL	-12(R8), R12;MOVL	R12, 76(SP);MOVL	R11, (DX)(R12*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R12;MOVL	(DX)(R12*1), R11;MOVL	80(SP), R10;MOVL	(DX)(R10*1), BX;MOVL	56(SP), R8;MOVL	84(SP), R9;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R11, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(R8), BX;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), R8;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(R8), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(R8), SI;MOVQ	$0, (DX)(SI*1);LEAL	-28(R8), BX;MOVL	BX, 64(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	64(SP), AX;JMP	a6;a5:;MOVQ	CX, BX;MOVL	$4, CX;MOVL	$104, DI;MOVL	$40, SI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn46500(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), R8;MOVL	56(SP), BX;LEAL	-20(BX), R9;MOVL	$0, (R8)(R9*1);LEAL	-28(BX), R9;MOVQ	$0, (R8)(R9*1);ADDL	$-28, BX;MOVL	BX, 60(SP);MOVL	AX, DI;MOVQ	DX, AX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	60(SP), AX;a6:;MOVL	AX, 72(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn16750(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), R8;MOVL	R8, 56(SP);LEAL	-32(R8), R9;MOVL	R9, 64(AX);LEAL	-8(R8), R9;MOVL	R9, 84(SP);MOVQ	$0, (DX)(R9*1);LEAL	-16(R8), R10;MOVL	R10, 80(SP);MOVL	BX, (DX)(R10*1);LEAL	(CX)(BX*1), R11;LEAL	-12(R8), R12;MOVL	R12, 76(SP);MOVL	R11, (DX)(R12*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R12;MOVL	(DX)(R12*1), R11;MOVL	80(SP), R10;MOVL	(DX)(R10*1), BX;MOVL	56(SP), R8;MOVL	84(SP), R9;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R11, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(R8), BX;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), R8;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(R8), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(R8), SI;MOVQ	$0, (DX)(SI*1);LEAL	-28(R8), BX;MOVL	BX, 64(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	64(SP), AX;JMP	a6;a5:;MOVQ	CX, BX;MOVL	$8, CX;MOVL	$105, DI;MOVL	$52, SI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn46500(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), R8;MOVL	56(SP), BX;LEAL	-20(BX), R9;MOVL	$0, (R8)(R9*1);LEAL	-28(BX), R9;MOVQ	$0, (R8)(R9*1);ADDL	$-28, BX;MOVL	BX, 60(SP);MOVL	AX, DI;MOVQ	DX, AX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	60(SP), AX;a6:;MOVL	AX, 72(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn16752(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), R8;MOVL	R8, 56(SP);LEAL	-32(R8), R9;MOVL	R9, 64(AX);LEAL	-8(R8), R9;MOVL	R9, 84(SP);MOVQ	$0, (DX)(R9*1);LEAL	-16(R8), R10;MOVL	R10, 80(SP);MOVL	BX, (DX)(R10*1);LEAL	(CX)(BX*1), R11;LEAL	-12(R8), R12;MOVL	R12, 76(SP);MOVL	R11, (DX)(R12*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R12;MOVL	(DX)(R12*1), R11;MOVL	80(SP), R10;MOVL	(DX)(R10*1), BX;MOVL	56(SP), R8;MOVL	84(SP), R9;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R11, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(R8), BX;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), R8;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(R8), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(R8), SI;MOVQ	$0, (DX)(SI*1);LEAL	-28(R8), BX;MOVL	BX, 64(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	64(SP), AX;JMP	a6;a5:;MOVQ	CX, BX;MOVL	$2, CX;MOVL	$106, DI;MOVL	$28, SI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn46500(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), R8;MOVL	56(SP), BX;LEAL	-20(BX), R9;MOVL	$0, (R8)(R9*1);LEAL	-28(BX), R9;MOVQ	$0, (R8)(R9*1);ADDL	$-28, BX;MOVL	BX, 60(SP);MOVL	AX, DI;MOVQ	DX, AX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	60(SP), AX;a6:;MOVL	AX, 72(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn16756(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	8(CX), R8;ORL	$128, (DX)(R8*1);LEAL	76(CX), R8;MOVL	(DX)(R8*1), R9;TESTL	R9, R9;JNE	a6;MOVL	R8, 76(SP);ADDL	$4, CX;MOVL	(DX)(CX*1), CX;BTL	$0, CX;JCC	a5;LEAL	-1(CX), DI;MOVL	DI, DI;MOVL	(DX)(DI*1), CX;a5:;MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn9365(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;MOVL	AX, (DX)(SI*1);MOVL	48(SP), SI;MOVL	AX, R9;MOVQ	CX, AX;a6:;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	R9, DI;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;JMP	a8;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;a8:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn16758(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	8(CX), R8;ORL	$16, (DX)(R8*1);LEAL	64(CX), R8;MOVL	(DX)(R8*1), R9;TESTL	R9, R9;JNE	a6;MOVL	R8, 76(SP);ADDL	$4, CX;MOVL	(DX)(CX*1), CX;BTL	$0, CX;JCC	a5;LEAL	-1(CX), DI;MOVL	DI, DI;MOVL	(DX)(DI*1), CX;a5:;MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn8456(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;MOVL	AX, (DX)(SI*1);MOVL	48(SP), SI;MOVL	AX, R9;MOVQ	CX, AX;a6:;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	R9, DI;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;JMP	a8;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;a8:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn16760(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	8(CX), R8;ORL	$64, (DX)(R8*1);LEAL	72(CX), R8;MOVL	(DX)(R8*1), R9;TESTL	R9, R9;JNE	a6;MOVL	R8, 76(SP);ADDL	$4, CX;MOVL	(DX)(CX*1), CX;BTL	$0, CX;JCC	a5;LEAL	-1(CX), DI;MOVL	DI, DI;MOVL	(DX)(DI*1), CX;a5:;MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p170·Fn11145(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;MOVL	AX, (DX)(SI*1);MOVL	48(SP), SI;MOVL	AX, R9;MOVQ	CX, AX;a6:;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	R9, DI;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;JMP	a8;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;a8:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn16788(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	8(CX), R8;ORL	$2, (DX)(R8*1);LEAL	20(CX), R8;MOVL	(DX)(R8*1), R9;TESTL	R9, R9;JNE	a6;MOVL	R8, 76(SP);ADDL	$4, CX;MOVL	(DX)(CX*1), CX;BTL	$0, CX;JCC	a5;LEAL	-1(CX), DI;MOVL	DI, DI;MOVL	(DX)(DI*1), CX;a5:;MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p170·Fn16858(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;MOVL	AX, (DX)(SI*1);MOVL	48(SP), SI;MOVL	AX, R9;MOVQ	CX, AX;a6:;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	R9, DI;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;JMP	a8;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;a8:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn16861(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 64(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	64(SP), AX;JMP	a6;a5:;MOVQ	CX, BX;MOVL	$8, CX;MOVL	$60, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p169·Fn46109(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	56(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);ADDL	$-28, BX;MOVL	BX, 60(SP);MOVL	AX, DI;MOVQ	DX, AX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	60(SP), AX;a6:;MOVL	AX, 72(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn16865(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 64(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	64(SP), AX;JMP	a6;a5:;MOVQ	CX, BX;MOVL	$1, CX;MOVL	$16, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p173·Fn46538(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	56(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);ADDL	$-28, BX;MOVL	BX, 60(SP);MOVL	AX, DI;MOVQ	DX, AX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	60(SP), AX;a6:;MOVL	AX, 72(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn16878(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	8(CX), R8;ORL	$512, (DX)(R8*1);LEAL	92(CX), R8;MOVL	(DX)(R8*1), R9;TESTL	R9, R9;JNE	a6;MOVL	R8, 76(SP);ADDL	$4, CX;MOVL	(DX)(CX*1), CX;BTL	$0, CX;JCC	a5;LEAL	-1(CX), DI;MOVL	DI, DI;MOVL	(DX)(DI*1), CX;a5:;MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn9365(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;MOVL	AX, (DX)(SI*1);MOVL	48(SP), SI;MOVL	AX, R9;MOVQ	CX, AX;a6:;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	R9, DI;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;JMP	a8;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;a8:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn16880(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	8(CX), R8;ORL	$64, (DX)(R8*1);LEAL	80(CX), R8;MOVL	(DX)(R8*1), R9;TESTL	R9, R9;JNE	a6;MOVL	R8, 76(SP);ADDL	$4, CX;MOVL	(DX)(CX*1), CX;BTL	$0, CX;JCC	a5;LEAL	-1(CX), DI;MOVL	DI, DI;MOVL	(DX)(DI*1), CX;a5:;MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p170·Fn8626(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;MOVL	AX, (DX)(SI*1);MOVL	48(SP), SI;MOVL	AX, R9;MOVQ	CX, AX;a6:;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	R9, DI;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;JMP	a8;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;a8:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn16882(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	8(CX), R8;ORL	$256, (DX)(R8*1);LEAL	88(CX), R8;MOVL	(DX)(R8*1), R9;TESTL	R9, R9;JNE	a6;MOVL	R8, 76(SP);ADDL	$4, CX;MOVL	(DX)(CX*1), CX;BTL	$0, CX;JCC	a5;LEAL	-1(CX), DI;MOVL	DI, DI;MOVL	(DX)(DI*1), CX;a5:;MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p170·Fn3656(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;MOVL	AX, (DX)(SI*1);MOVL	48(SP), SI;MOVL	AX, R9;MOVQ	CX, AX;a6:;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	R9, DI;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;JMP	a8;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;a8:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn16884(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	8(CX), R8;ORL	$16, (DX)(R8*1);LEAL	72(CX), R8;MOVL	(DX)(R8*1), R9;TESTL	R9, R9;JNE	a6;MOVL	R8, 76(SP);ADDL	$4, CX;MOVL	(DX)(CX*1), CX;BTL	$0, CX;JCC	a5;LEAL	-1(CX), DI;MOVL	DI, DI;MOVL	(DX)(DI*1), CX;a5:;MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p170·Fn16082(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;MOVL	AX, (DX)(SI*1);MOVL	48(SP), SI;MOVL	AX, R9;MOVQ	CX, AX;a6:;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	R9, DI;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;JMP	a8;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;a8:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn16886(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	8(CX), R8;ORL	$1024, (DX)(R8*1);LEAL	96(CX), R8;MOVL	(DX)(R8*1), R9;TESTL	R9, R9;JNE	a6;MOVL	R8, 76(SP);ADDL	$4, CX;MOVL	(DX)(CX*1), CX;BTL	$0, CX;JCC	a5;LEAL	-1(CX), DI;MOVL	DI, DI;MOVL	(DX)(DI*1), CX;a5:;MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p170·Fn15759(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;MOVL	AX, (DX)(SI*1);MOVL	48(SP), SI;MOVL	AX, R9;MOVQ	CX, AX;a6:;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	R9, DI;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;JMP	a8;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;a8:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn16888(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	8(CX), R8;ORL	$32, (DX)(R8*1);LEAL	76(CX), R8;MOVL	(DX)(R8*1), R9;TESTL	R9, R9;JNE	a6;MOVL	R8, 76(SP);ADDL	$4, CX;MOVL	(DX)(CX*1), CX;BTL	$0, CX;JCC	a5;LEAL	-1(CX), DI;MOVL	DI, DI;MOVL	(DX)(DI*1), CX;a5:;MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p170·Fn16376(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;MOVL	AX, (DX)(SI*1);MOVL	48(SP), SI;MOVL	AX, R9;MOVQ	CX, AX;a6:;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	R9, DI;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;JMP	a8;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;a8:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn16890(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	8(CX), R8;ORL	$4096, (DX)(R8*1);LEAL	104(CX), R8;MOVL	(DX)(R8*1), R9;TESTL	R9, R9;JNE	a6;MOVL	R8, 76(SP);ADDL	$4, CX;MOVL	(DX)(CX*1), CX;BTL	$0, CX;JCC	a5;LEAL	-1(CX), DI;MOVL	DI, DI;MOVL	(DX)(DI*1), CX;a5:;MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn3013(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;MOVL	AX, (DX)(SI*1);MOVL	48(SP), SI;MOVL	AX, R9;MOVQ	CX, AX;a6:;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	R9, DI;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;JMP	a8;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;a8:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn16892(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	8(CX), R8;ORL	$2048, (DX)(R8*1);LEAL	100(CX), R8;MOVL	(DX)(R8*1), R9;TESTL	R9, R9;JNE	a6;MOVL	R8, 76(SP);ADDL	$4, CX;MOVL	(DX)(CX*1), CX;BTL	$0, CX;JCC	a5;LEAL	-1(CX), DI;MOVL	DI, DI;MOVL	(DX)(DI*1), CX;a5:;MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn9365(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;MOVL	AX, (DX)(SI*1);MOVL	48(SP), SI;MOVL	AX, R9;MOVQ	CX, AX;a6:;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	R9, DI;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;JMP	a8;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;a8:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn16894(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	8(CX), R8;ORL	$128, (DX)(R8*1);LEAL	84(CX), R8;MOVL	(DX)(R8*1), R9;TESTL	R9, R9;JNE	a6;MOVL	R8, 76(SP);ADDL	$4, CX;MOVL	(DX)(CX*1), CX;BTL	$0, CX;JCC	a5;LEAL	-1(CX), DI;MOVL	DI, DI;MOVL	(DX)(DI*1), CX;a5:;MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn3013(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;MOVL	AX, (DX)(SI*1);MOVL	48(SP), SI;MOVL	AX, R9;MOVQ	CX, AX;a6:;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	R9, DI;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;JMP	a8;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;a8:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn16959(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	8(CX), R8;ORL	$4, (DX)(R8*1);LEAL	24(CX), R8;MOVL	(DX)(R8*1), R9;TESTL	R9, R9;JNE	a6;MOVL	R8, 76(SP);ADDL	$4, CX;MOVL	(DX)(CX*1), CX;BTL	$0, CX;JCC	a5;LEAL	-1(CX), DI;MOVL	DI, DI;MOVL	(DX)(DI*1), CX;a5:;MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn16950(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;MOVL	AX, (DX)(SI*1);MOVL	48(SP), SI;MOVL	AX, R9;MOVQ	CX, AX;a6:;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	R9, DI;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;JMP	a8;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;a8:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn16961(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	8(CX), R8;ORL	$2, (DX)(R8*1);LEAL	20(CX), R8;MOVL	(DX)(R8*1), R9;TESTL	R9, R9;JNE	a6;MOVL	R8, 76(SP);ADDL	$4, CX;MOVL	(DX)(CX*1), CX;BTL	$0, CX;JCC	a5;LEAL	-1(CX), DI;MOVL	DI, DI;MOVL	(DX)(DI*1), CX;a5:;MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn16950(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;MOVL	AX, (DX)(SI*1);MOVL	48(SP), SI;MOVL	AX, R9;MOVQ	CX, AX;a6:;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	R9, DI;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;JMP	a8;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;a8:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn17018(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	8(CX), R8;ORL	$8, (DX)(R8*1);LEAL	52(CX), R8;MOVL	(DX)(R8*1), R9;TESTL	R9, R9;JNE	a6;MOVL	R8, 76(SP);ADDL	$4, CX;MOVL	(DX)(CX*1), CX;BTL	$0, CX;JCC	a5;LEAL	-1(CX), DI;MOVL	DI, DI;MOVL	(DX)(DI*1), CX;a5:;MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn8456(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;MOVL	AX, (DX)(SI*1);MOVL	48(SP), SI;MOVL	AX, R9;MOVQ	CX, AX;a6:;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	R9, DI;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;JMP	a8;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;a8:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn17076(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 64(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	64(SP), AX;JMP	a6;a5:;MOVQ	CX, BX;MOVL	$1, CX;MOVL	$16, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p173·Fn46295(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	56(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);ADDL	$-28, BX;MOVL	BX, 60(SP);MOVL	AX, DI;MOVQ	DX, AX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	60(SP), AX;a6:;MOVL	AX, 72(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn17117(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), R8;MOVL	R8, 56(SP);LEAL	-32(R8), R9;MOVL	R9, 64(AX);LEAL	-8(R8), R9;MOVL	R9, 84(SP);MOVQ	$0, (DX)(R9*1);LEAL	-16(R8), R10;MOVL	R10, 80(SP);MOVL	BX, (DX)(R10*1);LEAL	(CX)(BX*1), R11;LEAL	-12(R8), R12;MOVL	R12, 76(SP);MOVL	R11, (DX)(R12*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R12;MOVL	(DX)(R12*1), R11;MOVL	80(SP), R10;MOVL	(DX)(R10*1), BX;MOVL	56(SP), R8;MOVL	84(SP), R9;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R11, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(R8), BX;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), R8;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(R8), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(R8), SI;MOVQ	$0, (DX)(SI*1);LEAL	-28(R8), BX;MOVL	BX, 64(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	64(SP), AX;JMP	a6;a5:;MOVQ	CX, BX;MOVL	$1, CX;MOVL	$107, DI;MOVL	$16, SI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn46500(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), R8;MOVL	56(SP), BX;LEAL	-20(BX), R9;MOVL	$0, (R8)(R9*1);LEAL	-28(BX), R9;MOVQ	$0, (R8)(R9*1);ADDL	$-28, BX;MOVL	BX, 60(SP);MOVL	AX, DI;MOVQ	DX, AX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	60(SP), AX;a6:;MOVL	AX, 72(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn17149(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	8(CX), R8;ORL	$2, (DX)(R8*1);LEAL	20(CX), R8;MOVL	(DX)(R8*1), R9;TESTL	R9, R9;JNE	a6;MOVL	R8, 76(SP);ADDL	$4, CX;MOVL	(DX)(CX*1), CX;BTL	$0, CX;JCC	a5;LEAL	-1(CX), DI;MOVL	DI, DI;MOVL	(DX)(DI*1), CX;a5:;MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn17128(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;MOVL	AX, (DX)(SI*1);MOVL	48(SP), SI;MOVL	AX, R9;MOVQ	CX, AX;a6:;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	R9, DI;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;JMP	a8;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;a8:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn17151(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	8(CX), R8;ORL	$4, (DX)(R8*1);LEAL	24(CX), R8;MOVL	(DX)(R8*1), R9;TESTL	R9, R9;JNE	a6;MOVL	R8, 76(SP);ADDL	$4, CX;MOVL	(DX)(CX*1), CX;BTL	$0, CX;JCC	a5;LEAL	-1(CX), DI;MOVL	DI, DI;MOVL	(DX)(DI*1), CX;a5:;MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn17128(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;MOVL	AX, (DX)(SI*1);MOVL	48(SP), SI;MOVL	AX, R9;MOVQ	CX, AX;a6:;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	R9, DI;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;JMP	a8;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;a8:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn17156(SB), $128-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 60(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 92(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 88(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 84(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	84(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	88(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	60(SP), SI;MOVL	92(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 112(SP);CMPL	R9, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 72(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	92(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	112(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	60(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 68(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	68(SP), R8;JMP	a7;a5:;LEAL	8(CX), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn31054(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVQ	112(SP), DI;LEAL	12(DI), SI;MOVBLZX	(DX)(SI*1), SI;BTL	$0, SI;JCC	a6;MOVL	AX, 64(SP);LEAL	20(DI), SI;MOVL	(SI)(DX*1), BX;MOVQ	CX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p164·Fn26156(SB);MOVLQSX 16(SP), AX;MOVL	AX, CX;LEAQ	(CX)(CX*1), CX;LEAQ	1(CX), CX;BSRQ	CX, CX;ADDQ	$-32, CX;NEGQ	CX;NEGL	CX;LEAL	(CX)(CX*8), CX;LEAL	352(CX), CX;SHRL	$6, CX;ADDL	AX, CX;MOVL	64(SP), DX;LEAL	(CX)(DX*1), AX;LEAL	2(AX), AX
+MOVQ	m+0(FP), CX
+MOVQ	112(SP), DI;a6:;LEAL	16(DI), DX;MOVQ	DI, BX;MOVL	DX, DI;MOVL	AX, DX;MOVQ	CX, AX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	60(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	a7;MOVL	R8, 80(SP);MOVQ	SI, 104(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	80(SP), BX;MOVQ	104(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	60(SP), BX;MOVL	80(SP), R8;a7:;MOVL	R8, 76(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 96(SP)
+MOVQ	m+0(FP), AX
+MOVL	76(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	60(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	96(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn17186(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;JMP	a6;a5:;LEAL	16(CX), R8;MOVL	(DX)(R8*1), R8;ADDL	$4, R8;MOVL	(DX)(R8*1), DI;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;a6:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn17214(SB), $136-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 88(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 100(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 96(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 92(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	92(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	96(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	88(SP), SI;MOVL	100(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 112(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	100(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	112(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	88(SP), SI;a4:;TESTQ	CX, CX;JEQ	a9;LEAL	8(CX), R8;MOVBLZX	(DX)(R8*1), R8;BTL	$0, R8;JCC	a8;LEAL	20(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JEQ	a7;LEAL	16(CX), R9;MOVL	(DX)(R9*1), R9;BTL	$0, R9;JCC	a5;ADDL	$7, R9;JMP	a6;a5:;LEAL	16(CX), R9;a6:;MOVL	R8, R10;SHLL	$2, R10;JMP	ae;a7:;XORL	DX, DX;JMP	ab;a8:;XORL	DX, DX;JMP	ab;a9:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	60(SP), AX;aa:;MOVL	AX, 68(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 120(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	88(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	120(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+ab:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	88(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	ac;MOVL	R8, 72(SP);MOVQ	SI, 104(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ	104(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	88(SP), BX;MOVL	72(SP), R8;ac:;MOVL	R8, AX;JMP	aa;ad:;MOVL	R8, 80(SP);MOVL	R9, 76(SP);MOVL	R10, 84(SP);MOVL	R9, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	80(SP), SI;LEAL	(SI)(AX*1), R8;MOVL	84(SP), R10;ADDL	$-4, R10;MOVL	76(SP), R9;ADDL	$4, R9;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	88(SP), SI;ae:;TESTL	R10, R10;JNE	ad;MOVL	R8, DX;JMP	ab
+
+TEXT ·Fn17329(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 76(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 72(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 68(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	72(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	48(SP), SI;MOVL	76(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;JMP	a6;a5:;MOVQ	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p162·Fn40831(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	48(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (DX)(SI*1);ADDL	$-28, BX;MOVL	BX, 52(SP);MOVL	AX, DI;MOVQ	CX, AX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;a6:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn17332(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 76(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 72(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 68(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	72(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	48(SP), SI;MOVL	76(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), CX
+MOVL	52(SP), SI;JMP	a6;a5:;MOVQ	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p71·Fn41115(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	48(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (DX)(SI*1);MOVL	AX, DX;LEAL	-28(BX), SI;TESTQ	DX, DX;JEQ	a6;MOVL	SI, 64(SP);MOVQ	DX, 88(SP);MOVQ	CX, AX;MOVL	SI, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ	88(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), CX
+MOVL	48(SP), BX;MOVL	64(SP), SI;a6:;MOVL	SI, 60(SP);MOVQ	CX, AX;MOVL	SI, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn17359(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 52(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	52(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	52(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	168(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;TESTL	R8, R8;JEQ	a6;MOVL	R8, 56(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	56(SP), DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	52(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	52(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn17365(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 52(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	52(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	52(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	152(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;TESTL	R8, R8;JEQ	a6;MOVL	R8, 56(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	56(SP), DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	52(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	52(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn17368(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 52(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	52(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	52(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	140(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;TESTL	R8, R8;JEQ	a6;MOVL	R8, 56(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	56(SP), DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	52(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	52(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn17389(SB), $152-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 88(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 100(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 96(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 92(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	92(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	96(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	88(SP), SI;MOVL	100(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 120(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	100(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	120(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	88(SP), SI;a4:;TESTQ	CX, CX;JEQ	ab;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;MOVL	R8, 84(SP);MOVL	R8, R9;ANDL	$240, R8;MOVBLZX	Popcnt(SB), R10;TESTL	R10, R10;JEQ	a5;POPCNTL	R8, R8;JMP	a6;a5:;MOVQ	DX, 136(SP);MOVL	R8, AX;MOVL AX, (SP);CALL ·gcasmBitsOnesCount32(SB);MOVQ 8(SP), AX;MOVQ	120(SP), CX;MOVQ	136(SP), DX;MOVL	88(SP), SI;MOVL	84(SP), R9;MOVQ	AX, R8
+MOVQ	m+0(FP), AX
+a6:;LEAL	(R8)(R8*1), R10;TESTL	$15, R9;JEQ	aa;BTL	$0, R9;JCC	a7;MOVQ	R8, 128(SP);ADDL	$16, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVQ	128(SP), SI;LEAL	(AX)(SI*2), R10;LEAL	1(R10), R10;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	88(SP), SI;MOVL	84(SP), R9;a7:;BTL	$1, R9;JCC	a8;MOVL	R10, 80(SP);ADDL	$20, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23908(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	80(SP), SI;LEAL	(SI)(AX*1), R10;LEAL	1(R10), R10;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	88(SP), SI;MOVL	84(SP), R9;a8:;BTL	$2, R9;JCC	a9;MOVL	R10, 76(SP);ADDL	$24, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21138(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;LEAL	(SI)(AX*1), R10;LEAL	1(R10), R10;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	88(SP), SI;MOVL	84(SP), R9;a9:;BTL	$3, R9;JCC	aa;MOVL	R10, 72(SP);ADDL	$28, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p162·Fn41276(SB);MOVLQSX 16(SP), AX;MOVL	AX, CX;LEAQ	(CX)(CX*1), CX;LEAQ	1(CX), CX;BSRQ	CX, CX;ADDQ	$-32, CX;NEGQ	CX;NEGL	CX;LEAL	(CX)(CX*8), CX;LEAL	352(CX), CX;SHRL	$6, CX;ADDL	AX, CX;MOVL	72(SP), DX;LEAL	(DX)(CX*1), R10;LEAL	1(R10), R10
+MOVQ	m+0(FP), AX
+MOVQ	120(SP), CX;MOVL	88(SP), SI;aa:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	R10, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	88(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	ac;MOVL	R8, 68(SP);MOVQ	SI, 112(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ	112(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	88(SP), BX;MOVL	68(SP), R8;JMP	ac;ab:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	56(SP), R8;ac:;MOVL	R8, 64(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 104(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	88(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	104(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn17423(SB), $144-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 96(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 108(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 104(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 100(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	100(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	104(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	96(SP), SI;MOVL	108(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 120(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	108(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	120(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	96(SP), SI;a4:;TESTQ	CX, CX;JEQ	aa;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JEQ	a9;MOVL	R8, 92(SP);BTL	$0, R8;JCC	a8;LEAL	20(CX), R9;MOVL	(DX)(R9*1), R9;TESTL	R9, R9;JEQ	a7;LEAL	16(CX), R10;MOVL	(DX)(R10*1), R10;BTL	$0, R10;JCC	a5;ADDL	$7, R10;JMP	a6;a5:;LEAL	16(CX), R10;a6:;MOVL	R9, R11;SHLL	$2, R11;JMP	ai;a7:;XORL	BX, BX;JMP	ae;a8:;XORL	BX, BX;JMP	ae;a9:;XORL	DX, DX;JMP	ac;aa:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;ab:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 128(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	96(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	128(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+ac:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	96(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	ad;MOVL	R8, 68(SP);MOVQ	SI, 112(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ	112(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	96(SP), BX;MOVL	68(SP), R8;ad:;MOVL	R8, AX;JMP	ab;ae:;BTL	$1, R8;JCC	af;MOVL	BX, 88(SP);ADDL	$28, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23908(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	88(SP), SI;LEAL	(SI)(AX*1), BX;LEAL	1(BX), BX;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	96(SP), SI;MOVL	92(SP), R8;af:;BTL	$2, R8;JCC	ag;MOVL	BX, 72(SP);ADDL	$32, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p171·Fn23968(SB);MOVLQSX 16(SP), AX;MOVL	72(SP), CX;LEAL	(CX)(AX*1), BX;LEAL	1(BX), BX
+MOVQ	m+0(FP), AX
+MOVQ	120(SP), CX;MOVL	96(SP), SI;ag:;MOVL	BX, DX;JMP	ac;ah:;MOVL	R9, 80(SP);MOVL	R10, 76(SP);MOVL	R11, 84(SP);MOVL	R10, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	80(SP), SI;LEAL	(SI)(AX*1), R9;MOVL	84(SP), R11;ADDL	$-4, R11;MOVL	76(SP), R10;ADDL	$4, R10;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	96(SP), SI;MOVL	92(SP), R8;ai:;TESTL	R11, R11;JNE	ah;MOVL	R9, BX;JMP	ae
+
+TEXT ·Fn17466(SB), $152-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 96(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 116(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 112(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 108(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	108(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	112(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	96(SP), SI;MOVL	116(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 128(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 104(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	116(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	104(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	104(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	128(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	128(SP), CX;MOVL	96(SP), SI;a4:;TESTQ	CX, CX;JEQ	aa;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JEQ	a9;MOVL	R8, 92(SP);BTL	$0, R8;JCS	a5;XORL	R9, R9;JMP	ag;a5:;LEAL	20(CX), R9;MOVL	(DX)(R9*1), R9;TESTL	R9, R9;JNE	a6;XORL	R9, R9;JMP	ag;a6:;LEAL	16(CX), R10;MOVL	(DX)(R10*1), R10;BTL	$0, R10;JCC	a7;ADDL	$7, R10;JMP	a8;a7:;LEAL	16(CX), R10;a8:;MOVL	R9, R11;SHLL	$2, R11;JMP	af;a9:;XORL	DX, DX;JMP	ac;aa:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 100(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	100(SP), AX;ab:;MOVL	AX, 56(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 136(SP)
+MOVQ	m+0(FP), AX
+MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	96(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	136(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+ac:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	96(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	ad;MOVL	R8, 60(SP);MOVQ	SI, 120(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ	120(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	96(SP), BX;MOVL	60(SP), R8;ad:;MOVL	R8, AX;JMP	ab;ae:;MOVL	R9, 80(SP);MOVL	R10, 84(SP);MOVL	R11, 76(SP);MOVL	R10, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	80(SP), SI;LEAL	(SI)(AX*1), R9;MOVL	84(SP), R10;ADDL	$4, R10;MOVL	76(SP), R11;ADDL	$-4, R11;MOVQ	CX, AX;MOVQ	128(SP), CX;MOVL	96(SP), SI;MOVL	92(SP), R8;af:;TESTL	R11, R11;JNE	ae;ag:;BTL	$1, R8;JCC	aj;LEAL	32(CX), R10;MOVL	(DX)(R10*1), R10;TESTL	R10, R10;JEQ	aj;LEAL	28(CX), R11;MOVL	(DX)(R11*1), R11;BTL	$0, R11;JCC	ah;ADDL	$7, R11;JMP	ai;ah:;LEAL	28(CX), R11;ai:;ADDL	R10, R9;SHLL	$2, R10;JMP	am;aj:;BTL	$2, R8;JCC	ak;MOVL	R9, 88(SP);ADDL	$40, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX;MOVL	88(SP), CX;LEAL	(CX)(AX*1), R9;LEAL	1(R9), R9
+MOVQ	m+0(FP), AX
+MOVQ	128(SP), CX;MOVL	96(SP), SI;ak:;MOVL	R9, DX;JMP	ac;al:;MOVL	R9, 72(SP);MOVL	R11, 68(SP);MOVL	R10, 64(SP);MOVL	R11, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	72(SP), SI;LEAL	(SI)(AX*1), R9;MOVL	68(SP), R11;ADDL	$4, R11;MOVL	64(SP), R10;ADDL	$-4, R10;MOVQ	CX, AX;MOVQ	128(SP), CX;MOVL	96(SP), SI;MOVL	92(SP), R8;am:;TESTL	R10, R10;JNE	al;JMP	aj
+
+TEXT ·Fn17478(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 76(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 72(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 68(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	72(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	48(SP), SI;MOVL	76(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), CX
+MOVL	52(SP), SI;JMP	a6;a5:;MOVQ	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p96·Fn41207(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	48(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (DX)(SI*1);MOVL	AX, DX;LEAL	-28(BX), SI;TESTQ	DX, DX;JEQ	a6;MOVL	SI, 64(SP);MOVQ	DX, 88(SP);MOVQ	CX, AX;MOVL	SI, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ	88(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), CX
+MOVL	48(SP), BX;MOVL	64(SP), SI;a6:;MOVL	SI, 60(SP);MOVQ	CX, AX;MOVL	SI, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn17540(SB), $136-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 60(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 100(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 96(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 92(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	92(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	96(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	60(SP), SI;MOVL	100(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 120(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	100(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	120(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	60(SP), SI;a4:;TESTQ	CX, CX;JEQ	aa;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JNE	a5;XORL	BX, BX;JMP	a9;a5:;MOVL	R8, 88(SP);BTL	$0, R8;JCS	a6;XORL	BX, BX;JMP	a7;a6:;LEAL	16(CX), BX;ADDL	$52, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn31389(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVQ	120(SP), CX;MOVL	88(SP), R8;MOVL	AX, BX;MOVQ	SI, DX
+MOVQ	m+0(FP), AX
+MOVL	60(SP), SI;a7:;BTL	$1, R8;JCC	a8;MOVL	BX, 84(SP);LEAL	32(CX), BX;ADDL	$56, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn31389(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	84(SP), DI;LEAL	(DI)(AX*1), BX;MOVQ	DX, AX;MOVQ	120(SP), CX;MOVL	88(SP), R8;MOVQ	SI, DX;MOVL	60(SP), SI;a8:;BTL	$2, R8;JCC	a9;MOVL	BX, 80(SP);ADDL	$48, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX;MOVL	80(SP), CX;LEAL	(CX)(AX*1), BX;LEAL	1(BX), BX
+MOVQ	m+0(FP), AX
+MOVQ	120(SP), CX;MOVL	60(SP), SI;a9:;LEAL	12(CX), DI;MOVL	BX, DX;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	60(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	ab;MOVL	R8, 76(SP);MOVQ	SI, 112(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	76(SP), BX;MOVQ	112(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	60(SP), BX;MOVL	76(SP), R8;JMP	ab;aa:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 64(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	64(SP), R8;ab:;MOVL	R8, 72(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 104(SP)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	60(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	104(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn17562(SB), $152-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 100(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 116(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 112(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 108(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	108(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	112(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	100(SP), SI;MOVL	116(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 128(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	116(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	128(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	128(SP), CX;MOVL	100(SP), SI;a4:;TESTQ	CX, CX;JEQ	aa;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JEQ	a9;MOVL	R8, 96(SP);BTL	$0, R8;JCC	a8;LEAL	20(CX), R9;MOVL	(DX)(R9*1), R9;TESTL	R9, R9;JEQ	a7;LEAL	16(CX), R10;MOVL	(DX)(R10*1), R10;BTL	$0, R10;JCC	a5;ADDL	$7, R10;JMP	a6;a5:;LEAL	16(CX), R10;a6:;MOVL	R9, R11;SHLL	$2, R11;JMP	ak;a7:;XORL	BX, BX;JMP	ae;a8:;XORL	BX, BX;JMP	ae;a9:;XORL	DX, DX;JMP	ac;aa:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 104(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	104(SP), AX;ab:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 136(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	100(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	136(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+ac:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	100(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	ad;MOVL	R8, 68(SP);MOVQ	SI, 120(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ	120(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	100(SP), BX;MOVL	68(SP), R8;ad:;MOVL	R8, AX;JMP	ab;ae:;BTL	$1, R8;JCC	af;MOVL	BX, 92(SP);ADDL	$28, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	92(SP), SI;LEAL	(SI)(AX*1), BX;LEAL	1(BX), BX;MOVQ	CX, AX;MOVQ	128(SP), CX;MOVL	100(SP), SI;MOVL	96(SP), R8;af:;BTL	$2, R8;JCC	ag;MOVL	BX, 76(SP);ADDL	$32, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23908(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;LEAL	(SI)(AX*1), BX;LEAL	1(BX), BX;MOVQ	CX, AX;MOVQ	128(SP), CX;MOVL	100(SP), SI;MOVL	96(SP), R8;ag:;BTL	$3, R8;JCC	ah;MOVL	BX, 72(SP);ADDL	$36, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21138(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	72(SP), SI;LEAL	(SI)(AX*1), BX;LEAL	1(BX), BX;MOVQ	CX, AX;MOVQ	128(SP), CX;MOVL	100(SP), SI;MOVL	96(SP), R8;ah:;BTL	$4, R8;JCC	ai;LEAL	40(CX), R8;ADDQ	R8, DX;MOVLQSX	(DX), DX;BSRQ	DX, DX;MOVQ	$-1, R8;CMOVQEQ	R8, DX;ADDQ	$-63, DX;NEGQ	DX;NEGL	DX;LEAL	(DX)(DX*8), DX;LEAL	640(DX), DX;SHRL	$6, DX;LEAL	(BX)(DX*1), BX;LEAL	1(BX), BX;ai:;MOVL	BX, DX;JMP	ac;aj:;MOVL	R9, 84(SP);MOVL	R10, 80(SP);MOVL	R11, 88(SP);MOVL	R10, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	84(SP), SI;LEAL	(SI)(AX*1), R9;MOVL	88(SP), R11;ADDL	$-4, R11;MOVL	80(SP), R10;ADDL	$4, R10;MOVQ	CX, AX;MOVQ	128(SP), CX;MOVL	100(SP), SI;MOVL	96(SP), R8;ak:;TESTL	R11, R11;JNE	aj;MOVL	R9, BX;JMP	ae
+
+TEXT ·Fn17594(SB), $152-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 96(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 116(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 112(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 108(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	108(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	112(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	96(SP), SI;MOVL	116(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 128(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 104(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	116(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	104(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	104(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	128(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	128(SP), CX;MOVL	96(SP), SI;a4:;TESTQ	CX, CX;JEQ	a9;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JEQ	a8;MOVL	R8, 92(SP);BTL	$0, R8;JCS	a5;XORL	R11, R11;JMP	af;a5:;LEAL	16(CX), R9;MOVL	(DX)(R9*1), R9;BTL	$0, R9;JCC	a6;ADDL	$7, R9;JMP	a7;a6:;LEAL	16(CX), R9;a7:;LEAL	20(CX), R10;MOVL	(DX)(R10*1), R10;MOVL	R10, R11;SHLL	$2, R10;JMP	ae;a8:;XORL	DX, DX;JMP	ab;a9:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 100(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	100(SP), AX;aa:;MOVL	AX, 56(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 136(SP)
+MOVQ	m+0(FP), AX
+MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	96(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	136(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+ab:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	96(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	ac;MOVL	R8, 60(SP);MOVQ	SI, 120(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ	120(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	96(SP), BX;MOVL	60(SP), R8;ac:;MOVL	R8, AX;JMP	aa;ad:;MOVL	R11, 88(SP);MOVL	R9, 84(SP);MOVL	R10, 80(SP);MOVL	R9, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn41167(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	88(SP), SI;LEAL	(SI)(AX*1), R11;MOVL	84(SP), R9;ADDL	$4, R9;MOVL	80(SP), R10;ADDL	$-4, R10;MOVQ	CX, AX;MOVQ	128(SP), CX;MOVL	96(SP), SI;MOVL	92(SP), R8;ae:;TESTL	R10, R10;JNE	ad;af:;BTL	$1, R8;JCC	ai;LEAL	28(CX), R9;MOVL	(DX)(R9*1), R9;BTL	$0, R9;JCC	ag;ADDL	$7, R9;JMP	ah;ag:;LEAL	28(CX), R9;ah:;LEAL	32(CX), R10;MOVL	(DX)(R10*1), R10;ADDL	R10, R11;SHLL	$2, R10;JMP	am;ai:;BTL	$2, R8;JCC	aj;MOVL	R11, 64(SP);ADDL	$40, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	64(SP), SI;LEAL	(SI)(AX*1), R11;LEAL	1(R11), R11;MOVQ	CX, AX;MOVQ	128(SP), CX;MOVL	96(SP), SI;MOVL	92(SP), R8;aj:;BTL	$3, R8;JCC	ak;LEAL	48(CX), R8;MOVQ	(DX)(R8*1), DX;BSRQ	DX, DX;MOVQ	$-1, R8;CMOVQEQ	R8, DX;ADDQ	$-63, DX;NEGQ	DX;NEGL	DX;LEAL	(DX)(DX*8), DX;LEAL	704(DX), DX;SHRL	$6, DX;ADDL	DX, R11;ak:;MOVL	R11, DX;JMP	ab;al:;MOVL	R11, 76(SP);MOVL	R9, 72(SP);MOVL	R10, 68(SP);MOVL	R9, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn41167(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;LEAL	(SI)(AX*1), R11;MOVL	72(SP), R9;ADDL	$4, R9;MOVL	68(SP), R10;ADDL	$-4, R10;MOVQ	CX, AX;MOVQ	128(SP), CX;MOVL	96(SP), SI;MOVL	92(SP), R8;am:;TESTL	R10, R10;JNE	al;JMP	ai
+
+TEXT ·Fn17762(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(SI)(DX*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;MOVL	CX, R8;MOVL	(DX)(R8*1), R8;LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), BX;TESTL	R8, R8;JEQ	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn17841(SB), $120-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 52(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	52(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	52(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	60(SP), AX;JMP	a6;a5:;MOVL	64(AX), BX;MOVL	BX, 48(SP);LEAL	-16(BX), DX;MOVL	DX, 64(AX);ADDL	$-8, BX;MOVL	BX, 72(SP);XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p173·Fn43644(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21838(SB);MOVLQSX 16(SP), AX;MOVL	AX, DX
+MOVQ	m+0(FP), AX
+ADDQ	32(AX), DX;MOVL	(DX), DX;MOVQ	DX, 104(SP);MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn80(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	48(SP), SI;MOVL	SI, 64(AX);MOVL	52(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (DX)(SI*1);ADDL	$-28, BX;MOVL	BX, 56(SP);MOVL	$1, CX;MOVQ	104(SP), DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	56(SP), AX;a6:;MOVL	AX, 68(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	52(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn17845(SB), $120-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 52(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	52(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	52(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	60(SP), AX;JMP	a6;a5:;MOVL	64(AX), BX;MOVL	BX, 48(SP);LEAL	-16(BX), DX;MOVL	DX, 64(AX);ADDL	$-8, BX;MOVL	BX, 72(SP);XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p173·Fn43645(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21838(SB);MOVLQSX 16(SP), AX;MOVL	AX, DX
+MOVQ	m+0(FP), AX
+ADDQ	32(AX), DX;MOVL	(DX), DX;MOVQ	DX, 104(SP);MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn80(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	48(SP), SI;MOVL	SI, 64(AX);MOVL	52(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (DX)(SI*1);ADDL	$-28, BX;MOVL	BX, 56(SP);MOVL	$1, CX;MOVQ	104(SP), DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	56(SP), AX;a6:;MOVL	AX, 68(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	52(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn18222(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 52(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 84(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 80(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 76(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	80(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	52(SP), SI;MOVL	84(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	52(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	60(SP), CX;JMP	a6;a5:;ADDL	$4, CX;MOVL	(DX)(CX*1), AX;LEAL	-20(SI), CX;MOVL	$0, (DX)(CX*1);LEAL	-28(SI), CX;MOVQ	$0, (DX)(CX*1);MOVL	$1000, BX;MOVL AX, (SP);MOVL BX, 4(SP);CALL Hp0(SB);MOVLQSX 8(SP), AX;MOVL	52(SP), BX;LEAL	-28(BX), CX;TESTL	AX, AX;JEQ	a6;MOVL	CX, 72(SP);MOVL	AX, 56(SP)
+MOVQ	m+0(FP), AX
+MOVL	CX, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	56(SP), DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB);MOVL	72(SP), CX;MOVL	52(SP), BX;a6:;MOVL	CX, 68(SP)
+MOVQ	m+0(FP), AX
+MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	52(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn18310(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn18430(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(SI)(DX*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	16(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), BX;TESTL	R8, R8;JEQ	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn18872(SB), $128-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 60(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 100(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 96(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 92(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	92(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	96(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	60(SP), SI;MOVL	100(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 112(SP);CMPL	BX, R9;JCC	a4;LEAL	-16(SI), BX;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	100(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	112(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	60(SP), SI;a4:;TESTQ	CX, CX;JEQ	a6;MOVL	64(AX), DX;MOVL	DX, 56(SP);ADDL	$-32, DX;MOVL	DX, 64(AX);MOVQ	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn18830(SB);MOVLQSX 16(SP), AX;TESTL	AX, AX;JNE	a5;MOVL	56(SP), BX;ADDL	$-8, BX
+MOVQ	m+0(FP), AX
+MOVL	$33731877, CX;MOVL	$851, DI;MOVL	$34108689, SI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn25083(SB);MOVLQSX 24(SP), AX;MOVL	AX, 88(SP);MOVL	56(SP), BX;ADDL	$-20, BX;MOVL	BX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVQ	112(SP), CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn44892(SB)
+MOVQ	m+0(FP), AX
+MOVL	88(SP), BX;MOVL	80(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn25075(SB);MOVLQSX 16(SP), AX;MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn25077(SB)
+MOVQ	m+0(FP), AX
+MOVL	80(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);CALL Fn25084(SB);CALL Hp1(SB);JMP	a8;a5:
+MOVQ	m+0(FP), AX
+MOVQ	112(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn44900(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	56(SP), SI;MOVL	SI, 64(CX);MOVL	60(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (DX)(SI*1);LEAL	-28(BX), DX;CMPL	AX, $-1;JEQ	a7;MOVL	AX, 84(SP);MOVL	DX, 76(SP);MOVQ	CX, AX;MOVL	DX, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	84(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	76(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), CX
+MOVL	76(SP), DX;MOVL	60(SP), BX;JMP	a7;a6:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 64(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), CX
+MOVL	64(SP), DX;a7:;MOVL	DX, 72(SP);MOVQ	CX, AX;MOVL	DX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 104(SP)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	60(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	104(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+a8:;JMP	a8
+
+TEXT ·Fn19384(SB), $88-20
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVQ	32(AX), DX;LEAL	4(BX), SI;MOVL	(SI)(DX*1), R8;LEAL	11(BX), R9;LEAQ	(DX)(R9*1), R10;MOVBQSX	(R10), R10;TESTL	R10, R10;MOVL	R10, R11;CMOVLLT	R8, R10;CMPL	CX, R10;JLS	a0;MOVL	$33734617, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p170·Fn19386(SB);CALL Hp1(SB);JMP	aa;a0:;CMPL	DI, $-1;JNE	a3;TESTL	R11, R11;JGE	a1;MOVL	CX, (DX)(SI*1);MOVL	BX, AX;MOVL	(DX)(AX*1), BX;JMP	a2;a1:;MOVL	CX, AX;ANDL	$127, CX;MOVB	CL, (DX)(R9*1);MOVL	AX, CX;a2:;LEAL	(BX)(CX*1), AX;MOVL	AX, AX;MOVB	$0, (DX)(AX*1)
+RET
+a3:;TESTL	DI, DI;JEQ	a9;MOVL	R10, R8;SUBL	CX, R10;MOVL	BX, R12;MOVL	(DX)(R12*1), R12;TESTL	R11, R11;CMOVLLT	R12, BX;CMPL	DI, R10;CMOVLHI	R10, DI;JCC	a5;SUBL	DI, R10;TESTL	R10, R10;JEQ	a4;MOVQ	DX, 72(SP);MOVL	SI, 68(SP);MOVL	R9, 64(SP);MOVL	R8, 60(SP);MOVL	BX, 52(SP);MOVL	DI, 56(SP);ADDL	CX, BX;LEAL	(DI)(BX*1), CX;MOVL	R10, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Hp2(SB);MOVQ	72(SP), DX;MOVL	52(SP), BX;MOVL	68(SP), SI;MOVL	56(SP), DI;MOVL	60(SP), R8;MOVL	64(SP), R9;a4:;MOVBLZX	(DX)(R9*1), R10;JMP	a6;a5:;MOVL	R11, R10;a6:;MOVBQSX	R10B, AX;SUBL	DI, R8;TESTL	AX, AX;JGE	a7;MOVL	R8, (DX)(SI*1);JMP	a8;a7:;MOVL	R8, AX;ANDL	$127, R8;MOVB	R8B, (DX)(R9*1);MOVL	AX, R8;a8:;LEAL	(R8)(BX*1), AX;MOVL	AX, AX;MOVB	$0, (DX)(AX*1);a9:
+RET
+aa:;JMP	aa
+
+TEXT ·Fn19467(SB), $112-20
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	CX, SI;MOVL	(SI)(DX*1), SI;MOVL	BX, DI;MOVL	SI, (DX)(DI*1);BTL	$0, SI;JCS	a0;MOVL	SI, SI;INCL	(DX)(SI*1);a0:;LEAL	4(CX), SI;MOVQ	(DX)(SI*1), SI;LEAL	12(BX), DI;MOVL	$0, (DX)(DI*1);LEAL	4(BX), DI;MOVQ	SI, (DX)(DI*1);ADDL	$12, CX;MOVL	(CX)(DX*1), CX;TESTL	CX, CX;JEQ	a2
+MOVQ	AX, m+0(FP)
+MOVL	BX, l0+8(FP)
+MOVL	CX, 76(SP);MOVL	$160, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX;MOVL	AX, 80(SP)
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	64(CX), SI;MOVL	SI, 60(SP);ADDL	$-16, SI;MOVL	SI, 64(CX);MOVL	76(SP), SI;MOVL	SI, DI;MOVL	(DI)(DX*1), DI;MOVL	AX, R8;MOVL	DI, (DX)(R8*1);LEAL	4(SI), DI;MOVL	(DI)(DX*1), DI;LEAL	4(AX), R8;MOVL	DI, (DX)(R8*1);ADDL	$8, SI;MOVL	(SI)(DX*1), SI;LEAL	8(AX), DI;MOVL	SI, (DX)(DI*1);LEAL	12(AX), SI;MOVL	SI, 84(SP);LEAL	96(AX), DI;MOVL	$0, (DX)(DI*1);LEAL	68(AX), DI;MOVL	DI, 92(SP);MOVL	$36589316, (DX)(DI*1);MOVL	SI, SI;MOVQ	SI, 96(SP);MOVL	$36589296, (DX)(SI*1);MOVQ	·_consts(SB), DI;MOVL	(DI)(DX*1), DI;MOVL	DI, (DX)(SI*1);ADDL	$-12, DI;MOVL	DI, DI;MOVL	(DI)(DX*1), DI;MOVQ	·_consts+8(SB), R8;MOVL	(R8)(DX*1), R8;LEAL	(DI)(AX*1), DI;LEAL	12(DI), DI;MOVL	DI, DI;MOVL	R8, (DX)(DI*1);MOVL	(DX)(SI*1), SI;ADDL	$-12, SI;MOVL	SI, SI;MOVL	(SI)(DX*1), DX;LEAL	16(AX), SI;MOVL	SI, 64(SP);LEAL	(AX)(DX*1), BX;LEAL	12(BX), BX;MOVQ	CX, AX;MOVL	SI, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p171·Fn19474(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), CX;MOVL	92(SP), DX;MOVL	$36589316, (CX)(DX*1);MOVQ	96(SP), DX;MOVL	$36589296, (CX)(DX*1);MOVL	64(SP), BX;MOVL	$16, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p169·Fn19473(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), CX;MOVL	76(SP), DX;LEAL	152(DX), SI;MOVBLZX	(CX)(SI*1), SI;MOVL	80(SP), DI;LEAL	152(DI), R8;MOVB	SIB, (CX)(R8*1);LEAL	156(DX), SI;MOVL	(SI)(CX*1), SI;ADDL	$156, DI;MOVL	SI, (CX)(DI*1);MOVL	60(SP), CX;ADDL	$-12, CX;MOVL	CX, 72(SP);MOVL	64(AX), BX;MOVL	BX, 88(SP);LEAL	-32(BX), CX;MOVL	CX, 64(AX);ADDL	$-24, BX;LEAL	16(DX), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p162·Fn20996(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), CX;MOVL	88(SP), DX;LEAL	-24(DX), SI;MOVL	(SI)(CX*1), SI;ADDL	$-20, DX;MOVL	(DX)(CX*1), DI;MOVL	72(SP), BX;MOVL	SI, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn45218(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), CX;MOVL	88(SP), DX;MOVL	DX, 64(AX);MOVL	72(SP), DX;MOVL	DX, SI;MOVL	(SI)(CX*1), SI;MOVL	60(SP), DI;LEAL	-1(DI), R8;ADDQ	CX, R8;MOVBQSX	(R8), R8;ADDL	$-8, DI;MOVL	(DI)(CX*1), CX
+MOVL	l0+8(FP), DI
+ADDL	$12, DI;MOVL	DI, DI;MOVQ	DI, 96(SP);TESTL	R8, R8;CMOVLLT	SI, DX;CMOVLLT	CX, R8;MOVL	84(SP), BX;MOVL	DX, CX;MOVL	R8, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p110·Fn19470(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX;MOVQ	96(SP), CX
+MOVQ	m+0(FP), AX
+ADDQ	32(AX), CX;MOVL	60(SP), DX;MOVL	DX, 64(AX);MOVL	(CX), BX;MOVL	80(SP), DX;MOVL	DX, (CX);TESTL	BX, BX;JEQ	a1;MOVL	BX, 68(SP);ADDL	$12, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p167·Fn19471(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45852(SB);a1:
+MOVL	l0+8(FP), BX
+a2:;MOVL	BX, AX
+MOVL AX, r0+16(FP)
+RET
+
+TEXT ·Fn196(SB), $96-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 44(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 68(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 64(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 60(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	60(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	64(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	44(SP), SI;MOVL	68(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 80(SP);LEAL	-16(SI), BX;MOVL	BX, 52(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	68(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	52(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	52(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	80(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	80(SP), CX;MOVL	44(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVL	56(SP), CX;JMP	a6;a5:;LEAL	33(CX), DI;MOVB	$1, (DX)(DI*1);ADDL	$32, CX;MOVB	$0, (DX)(CX*1);LEAL	-20(SI), CX;MOVL	$0, (DX)(CX*1);LEAL	-28(SI), CX;MOVQ	$0, (DX)(CX*1);LEAL	-28(SI), BX;MOVL	BX, 48(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVL	48(SP), CX;a6:;MOVQ	AX, 72(SP)
+MOVQ	m+0(FP), AX
+MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	44(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	72(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn197(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	36(CX), R8;MOVBLZX	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $2;JNE	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn20529(SB), $136-20
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVQ	32(AX), DX;MOVQ	DX, 120(SP);MOVL	DI, AX;SUBL	CX, AX;MOVL	AX, 108(SP);MOVL	$20, BX;MOVL AX, (SP);MOVL BX, 4(SP);CALL Hp0(SB);MOVLQSX 8(SP), AX;MOVL	AX, 92(SP)
+MOVL	l0+8(FP), CX
+LEAL	8(CX), DX;MOVL	DX, 104(SP);MOVQ	120(SP), SI;MOVL	(DX)(SI*1), AX;MOVL	CX, CX;MOVQ	CX, 112(SP);MOVL	(CX)(SI*1), CX;MOVL	CX, 100(SP);SUBL	CX, AX;MOVL	$20, BX;MOVL AX, (SP);MOVL BX, 4(SP);CALL Hp0(SB);MOVLQSX 8(SP), AX;MOVL	92(SP), CX;CMPL	AX, CX;JCC	a4;MOVQ	120(SP), DX;MOVQ	112(SP), R10;MOVL	(R10)(DX*1), BX;TESTL	BX, BX;JNE	a0
+MOVQ	m+0(FP), AX
+JMP	a1;a0:
+MOVL	l0+8(FP), CX
+ADDL	$4, CX;MOVL	BX, (DX)(CX*1)
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45852(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), CX;MOVL	104(SP), DX;MOVL	$0, (CX)(DX*1);MOVQ	112(SP), SI;MOVQ	$0, (CX)(SI*1);a1:
+MOVL	l0+8(FP), BX
+MOVL	92(SP), CX;MOVL	$107374182, DI;MOVL	$20, SI;MOVL	$214748364, R8;MOVL	$214748365, R9;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);MOVL R8, 24(SP);MOVL R9, 28(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p168·Fn46674(SB);MOVLQSX 32(SP), AX;CMPL	AX, $214748365;JCS	a2
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);CALL Fn392(SB);CALL Hp1(SB);JMP	aa;a2:;MOVL	AX, 84(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p173·Fn20528(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX
+MOVL	l0+8(FP), SI
+ADDL	$4, SI;MOVL	AX, (DX)(SI*1);MOVQ	112(SP), DI;MOVL	AX, (DX)(DI*1);MOVL	84(SP), DI;LEAL	(DI)(DI*4), DI;LEAL	(AX)(DI*4), DI;MOVL	104(SP), R8;MOVL	DI, (DX)(R8*1);MOVL	(SI)(DX*1), BX;MOVL	108(SP), DI;TESTL	DI, DI;JEQ	a3;MOVQ	DX, 120(SP);MOVL	SI, 104(SP);MOVL	BX, 76(SP);MOVQ	CX, AX
+MOVL	l1+12(FP), CX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Hp2(SB);MOVQ	120(SP), DX;MOVL	76(SP), BX;MOVL	104(SP), SI;MOVL	108(SP), DI;a3:;LEAL	(BX)(DI*1), AX;MOVL	AX, (DX)(SI*1);JMP	a9;a4:
+MOVL	l0+8(FP), CX
+ADDL	$4, CX;MOVL	CX, 104(SP);MOVQ	120(SP), DX;MOVL	(CX)(DX*1), AX;MOVL	100(SP), CX;SUBL	CX, AX;MOVL	AX, 96(SP);MOVL	$20, BX;MOVL AX, (SP);MOVL BX, 4(SP);CALL Hp0(SB);MOVLQSX 8(SP), AX;MOVL	92(SP), CX;CMPL	AX, CX;JCC	a7;MOVL	96(SP), DI;TESTL	DI, DI;JEQ	a5
+MOVQ	m+0(FP), AX
+MOVL	100(SP), BX
+MOVL	l1+12(FP), CX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Hp2(SB);MOVL	96(SP), DI;a5:
+MOVL	l1+12(FP), DX
+LEAL	(DX)(DI*1), CX
+MOVL	l2+16(FP), DI
+SUBL	CX, DI;MOVQ	120(SP), DX;MOVL	104(SP), SI;MOVL	(SI)(DX*1), BX;TESTL	DI, DI;JEQ	a6;MOVL	BX, 80(SP);MOVL	DI, 88(SP)
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Hp2(SB);MOVQ	120(SP), DX;MOVL	80(SP), BX;MOVL	104(SP), SI;MOVL	88(SP), DI;a6:;LEAL	(DI)(BX*1), AX;MOVL	AX, (DX)(SI*1);JMP	a9;a7:;MOVL	108(SP), DI;TESTL	DI, DI;JEQ	a8
+MOVQ	m+0(FP), AX
+MOVL	100(SP), BX
+MOVL	l1+12(FP), CX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Hp2(SB);MOVL	108(SP), DI;a8:;MOVL	100(SP), AX;ADDL	DI, AX;MOVL	104(SP), CX;MOVQ	120(SP), DX;MOVL	AX, (DX)(CX*1);a9:
+RET
+aa:;JMP	aa
+
+TEXT ·Fn213(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	1(CX), R8;MOVBLZX	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;BTL	$0, R8;JCC	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn22007(SB), $80-20
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVQ	32(AX), CX;MOVL	64(AX), DX;MOVL	DX, 52(SP);LEAL	-128(DX), SI;MOVL	SI, 64(AX);MOVL	DI, SI;ADDL	$4, DI;MOVL	(SI)(CX*1), SI;MOVL	(DI)(CX*1), CX;MOVL	CX, 48(SP);XORL	DI, DI;JMP	a1;a0:;INCL	DI;ADDL	$8, SI;a1:;CMPL	DI, CX;JEQ	a5;CMPL	DI, $1;JHI	a0;MOVL	DI, 68(SP);MOVL	SI, 64(SP);MOVL	SI, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23712(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;LEAL	16(AX), SI;MOVBLZX	(SI)(DX*1), SI;TESTL	SI, SI;JNE	a2;MOVL	64(SP), BX;LEAL	4(BX), SI;MOVL	SI, SI;MOVBLZX	(SI)(DX*1), DX;ANDL	$254, DX;CMPL	DX, $2;JEQ	a3;MOVQ	CX, AX;MOVL	48(SP), CX;MOVL	52(SP), DX;MOVL	BX, SI;MOVL	68(SP), DI
+MOVL	l0+8(FP), BX
+JMP	a0;a2:;MOVL	64(SP), BX;a3:;MOVQ	CX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23712(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;LEAL	100(AX), SI;MOVL	(SI)(DX*1), SI;ADDL	$8, SI;MOVL	(DX)(SI*1), SI;CMPL	SI, $8;JEQ	a4;MOVQ	CX, AX;MOVL	48(SP), CX;MOVL	52(SP), DX
+MOVL	l0+8(FP), BX
+MOVL	64(SP), SI;MOVL	68(SP), DI;JMP	a0;a4:;MOVL	52(SP), SI;LEAL	-36(SI), DI;MOVL	$9, (DX)(DI*1);LEAL	-40(SI), DI;MOVL	$34229266, (DX)(DI*1);LEAL	-80(SI), DX;MOVL	DX, 60(SP);LEAL	-72(SI), DX;MOVL	DX, 56(SP);MOVL	68(SP), BX;INCL	BX;MOVQ	CX, AX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn41679(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	60(SP), DI;MOVL	DI, R8;MOVL	56(SP), R9;MOVL	R9, (SI)(R8*1);MOVL	52(SP), CX;LEAL	-76(CX), R8;SUBL	CX, AX;LEAL	72(AX), R9;MOVL	R9, (SI)(R8*1);LEAL	-116(CX), R8;MOVL	$54, (SI)(R8*1);LEAL	-120(CX), R8;MOVL	$33794249, (SI)(R8*1);LEAL	-40(CX), SI;LEAL	-120(CX), R8;MOVQ	DX, AX
+MOVL	l0+8(FP), BX
+MOVL	SI, CX;MOVL	R8, SI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn41689(SB);JMP	a6;a5:;MOVL	$34412023, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45835(SB);MOVLQSX 16(SP), AX
+MOVL	l0+8(FP), BX
+MOVL	$34412023, CX;MOVL	AX, DI
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn45218(SB);a6:;MOVL	52(SP), AX
+MOVQ	m+0(FP), CX
+MOVL	AX, 64(CX)
+RET
+
+TEXT ·Fn22034(SB), $80-28
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVLQSX l3+20(FP), SI
+MOVLQSX l4+24(FP), R8
+MOVQ	32(AX), R9;MOVL	64(AX), R10;LEAL	-16(R10), R11;MOVL	R11, 64(AX);LEAL	-4(R10), R11;MOVL	R8, (R9)(R11*1);MOVL	64(AX), R11;LEAL	-48(R11), R12;MOVL	R12, 64(AX);LEAL	4(CX), R13;MOVL	R13, R13;MOVL	(R9)(R13*1), R13;LEAL	-8(R11), R15;MOVL	R13, (R9)(R15*1);MOVL	CX, CX;ADDQ	R9, CX;TESTL	$3, R13;JNE	a0;MOVL	R13, DX;JMP	a1;a0:;MOVL	R13, DX;MOVBLZX	(DX)(R9*1), DX;TESTL	DX, DX;JEQ	a2;LEAL	1(R13), DX;TESTL	$3, DX;JEQ	a1;MOVL	DX, R8;MOVBLZX	(R8)(R9*1), R8;TESTL	R8, R8;JEQ	a6;LEAL	2(R13), DX;TESTL	$3, DX;JEQ	a1;MOVL	DX, R8;MOVBLZX	(R8)(R9*1), R8;TESTL	R8, R8;JEQ	a6;LEAL	3(R13), DX;TESTL	$3, DX;JEQ	a1;MOVL	DX, R8;MOVBLZX	(R8)(R9*1), R8;TESTL	R8, R8;JEQ	a6;LEAL	4(R13), DX;TESTL	$3, DX;JNE	a6;a1:;LEAL	-5(DX), R8;ADDL	$-4, DX;JMP	a8;a2:;XORL	DX, DX;a3:;MOVL	R10, 44(SP);MOVL	R11, 40(SP);MOVL	R12, 36(SP);MOVL	R15, 52(SP);MOVLQSX	(CX), R13;MOVQ	R13, 64(SP);LEAL	-4(R11), CX;MOVL	DX, (R9)(CX*1);LEAL	4(DI), CX;MOVL	(R9)(CX*1), CX;LEAL	11(DI), DX;ADDQ	R9, DX;MOVBQSX	(DX), DX;LEAL	-12(R11), R8;MOVL	DI, BX;LEAL	-16(R11), R13;MOVL	SI, AX;LEAL	-24(R11), R15;ADDL	$4, SI;MOVL	SI, 48(SP);LEAL	-20(R11), SI;ADDL	$-4, R10;MOVL	R10, R10;MOVQ	R10, 56(SP);LEAL	-32(R11), R10;ADDL	$-40, R11;MOVL	R12, R12;TESTL	DX, DX;CMOVLLT	CX, DX;MOVL	DX, (R9)(R8*1);MOVL	(R9)(BX*1), CX;CMOVLLT	CX, DI;MOVL	DI, (R9)(R13*1);MOVL	(R9)(AX*1), AX;MOVL	AX, (R9)(R15*1);MOVQ	R12, CX;MOVL	48(SP), R12;MOVL	(R9)(R12*1), R12;SUBL	AX, R12;SARL	$3, R12;MOVL	R12, (R9)(SI*1);MOVL	52(SP), R12;MOVQ	(R12)(R9*1), R12;MOVL	R15, AX;MOVQ	56(SP), R15;MOVL	(R9)(R15*1), R8;MOVQ	R12, (R9)(R10*1);MOVQ	(R13)(R9*1), R10;MOVQ	R10, (R9)(R11*1);MOVQ	(AX)(R9*1), R10;MOVQ	R10, (R9)(CX*1)
+MOVQ	m+0(FP), AX
+MOVQ	48(AX), R9;MOVQ	64(SP), R10;CMPQ	R9, R10;JLS	a5;MOVQ	40(AX), R9;SHLQ	$4, R10;MOVQ	(R9)(R10*1), R11;MOVQ	8(R9)(R10*1), DX;MOVQ	Ty0(SB), BX;CMPQ	R11, BX;JNE	a4;MOVQ	(DX), R9;MOVL	40(SP), CX;LEAL	-32(CX), R10;LEAL	-40(CX), DI
+MOVL	l0+8(FP), BX
+MOVL	R10, CX;MOVL	36(SP), SI;CALL	R9;MOVL	44(SP), R9
+MOVQ	m+0(FP), R10
+MOVL	R9, 64(R10)
+RET
+a4:;MOVQ	R11, AX;MOVQ	Ty1(SB), CX;CALL	Tsig(SB);a5:;CALL	Tbnd(SB);a6:;SUBL	R13, DX;JMP	a3;a7:
+MOVL	l0+8(FP), BX
+a8:;ADDL	$4, R8;ADDL	$4, DX;MOVL	DX, BX;MOVL	(R9)(BX*1), BX;LEAL	-16843008(BX), AX;NEGL	AX;ORL	BX, AX;ANDL	$-2139062144, AX;CMPL	AX, $-2139062144;JEQ	a7;JMP	aa;a9:;INCL	DX;MOVL	AX, R8;aa:;LEAL	1(R8), AX;MOVL	DX, BX;MOVBLZX	(BX)(R9*1), BX;TESTL	BX, BX;JNE	a9
+MOVL	l0+8(FP), BX
+MOVL	AX, DX
+MOVQ	m+0(FP), AX
+JMP	a6
+
+TEXT ·Fn22080(SB), $136-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVLQSX l3+20(FP), SI
+MOVQ	32(AX), DX;MOVL	64(AX), R8;MOVL	R8, 100(SP);LEAL	-32(R8), R9;MOVL	R9, 64(AX);MOVL	CX, R9;MOVL	(R9)(DX*1), R9;CMPL	R9, $1;JNE	a0;MOVL	BX, CX;MOVL	$1, (DX)(CX*1);LEAL	12(BX), CX;MOVL	$0, (DX)(CX*1);MOVL	SI, CX;MOVQ	(CX)(DX*1), CX;LEAL	4(BX), SI;MOVQ	CX, (DX)(SI*1);LEAL	-4(R8), CX;MOVL	$55, (DX)(CX*1);LEAL	-4(R8), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn80(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+JMP	a9;a0:
+MOVL	BX, l0+8(FP)
+MOVL	CX, l1+12(FP)
+MOVL	SI, SI;MOVQ	(SI)(DX*1), SI;LEAL	-16(R8), R9;MOVQ	SI, (DX)(R9*1);LEAL	-24(R8), R9;MOVQ	SI, (DX)(R9*1);MOVL	64(AX), SI;MOVL	SI, 96(SP);LEAL	-48(SI), R9;MOVL	R9, 64(AX);LEAL	-4(SI), R9;MOVL	DI, (DX)(R9*1);LEAL	-24(R8), DI;MOVL	DI, DI;MOVQ	(DI)(DX*1), DI;LEAL	-32(SI), R8;MOVQ	DI, (DX)(R8*1);LEAL	-40(SI), R8;MOVQ	DI, (DX)(R8*1);MOVL	64(AX), BX;MOVL	BX, 92(SP);LEAL	-48(BX), DI;MOVL	DI, 64(AX);ADDL	$-40, SI;MOVL	SI, SI;MOVQ	(SI)(DX*1), SI;MOVQ	SI, 120(SP);LEAL	-24(BX), DI;MOVQ	SI, (DX)(DI*1);LEAL	-40(BX), DI;MOVQ	SI, (DX)(DI*1);LEAL	-16(BX), DX;MOVL	DX, 68(SP);LEAL	-40(BX), CX;MOVL	DX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p174·Fn41431(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	68(SP), BX;MOVL	BX, SI;MOVL	(SI)(DX*1), SI;CMPL	SI, $1;JEQ	a2;MOVL	92(SP), SI;LEAL	-4(SI), DI;MOVL	(DI)(DX*1), DI;TESTL	DI, DI;JNE	a1;MOVL	$160, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX;MOVL	AX, 52(SP);MOVL	AX, BX;XORL	CX, CX;MOVL	$160, DI
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Hp3(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn19462(SB);MOVLQSX 16(SP), AX;MOVL	92(SP), BX;ADDL	$-4, BX;MOVL	BX, 64(SP);MOVL	AX, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn19463(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	64(SP), CX;MOVL	CX, CX;MOVL	(DX)(CX*1), SI;MOVL	$1, (DX)(SI*1);MOVL	(CX)(DX*1), SI;ADDL	$4, SI;MOVL	$0, (DX)(SI*1);MOVL	(CX)(DX*1), DI;MOVL	68(SP), BX;MOVL	92(SP), SI;a1:;ADDL	$152, DI;MOVB	$1, (DX)(DI*1);a2:;MOVL	$34211122, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn4624(SB);MOVLQSX 16(SP), AX;MOVL	96(SP), DX;ADDL	$-20, DX;MOVL	DX, 72(SP);MOVQ	120(SP), DX;SHRQ	$32, DX;MOVL	92(SP), CX;LEAL	-28(CX), SI
+MOVQ	m+0(FP), DI
+ADDQ	32(DI), SI;MOVL	DX, (SI);ADDL	$-28, CX;MOVL	AX, BX;MOVQ	DI, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p165·Fn21956(SB);MOVLQSX 16(SP), AX;MOVL	AX, BX;MOVL	$33888358, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn4624(SB);MOVLQSX 16(SP), AX;MOVL	92(SP), CX;LEAL	-32(CX), DX
+MOVQ	m+0(FP), SI
+ADDQ	32(SI), DX;MOVQ	120(SP), DI;MOVL	DI, (DX);ADDL	$-32, CX;MOVL	AX, BX;MOVQ	SI, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p165·Fn21057(SB);MOVLQSX 16(SP), AX;MOVL	AX, BX;MOVL	$34300405, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn4624(SB);MOVLQSX 16(SP), AX;MOVL	72(SP), BX;MOVL	AX, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL ·Fn19467(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn4628(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	92(SP), SI;MOVL	SI, 64(AX);MOVL	72(SP), BX;MOVL	BX, SI;MOVL	(SI)(DX*1), SI;CMPL	SI, $1;JEQ	a4;MOVL	96(SP), SI;LEAL	-8(SI), DI;MOVL	(DI)(DX*1), DI;TESTL	DI, DI;JNE	a3;MOVL	$160, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX;MOVL	AX, 116(SP);MOVL	AX, BX;XORL	CX, CX;MOVL	$160, DI
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Hp3(SB)
+MOVQ	m+0(FP), AX
+MOVL	116(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn19462(SB);MOVLQSX 16(SP), AX;MOVL	96(SP), BX;ADDL	$-8, BX;MOVL	BX, 112(SP);MOVL	AX, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn19463(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	112(SP), CX;MOVL	CX, CX;MOVL	(CX)(DX*1), DI;MOVL	96(SP), SI;a3:;ADDL	$-4, SI;MOVL	SI, SI;MOVL	(DX)(SI*1), CX;LEAL	12(DI), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p173·Fn19464(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;a4:;MOVL	$34265197, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn4624(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	AX, DI;MOVL	(DI)(SI*1), DI;CMPL	DI, $1;JEQ	a6;MOVL	AX, 60(SP);LEAL	12(AX), DI;MOVL	(DI)(SI*1), SI;TESTL	SI, SI;JNE	a5;MOVQ	DX, AX;MOVL	$160, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX;MOVL	AX, 108(SP);MOVL	AX, BX;XORL	CX, CX;MOVL	$160, DI
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Hp3(SB)
+MOVQ	m+0(FP), AX
+MOVL	108(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn19462(SB);MOVLQSX 16(SP), AX;MOVL	60(SP), BX;ADDL	$12, BX;MOVL	BX, 104(SP);MOVL	AX, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn19463(SB);MOVL	104(SP), CX;MOVL	CX, CX
+MOVQ	m+0(FP), AX
+ADDQ	32(AX), CX;MOVL	(CX), SI;MOVQ	AX, DX;a5:;LEAL	12(SI), BX;MOVQ	DX, AX
+MOVL	l1+12(FP), CX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p168·Fn41422(SB);MOVLQSX 16(SP), AX;MOVL	60(SP), AX
+MOVQ	m+0(FP), DX
+a6:;MOVL	AX, BX;MOVL	$34333946, CX;MOVQ	DX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn4624(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	AX, DI;MOVL	(DI)(SI*1), DI
+MOVL	l0+8(FP), R8
+MOVL	R8, R9;MOVL	DI, (SI)(R9*1);BTL	$0, DI;JCS	a7;MOVL	DI, CX;INCL	(SI)(CX*1);a7:;LEAL	4(AX), CX;MOVQ	(CX)(SI*1), CX;LEAL	12(R8), DI;MOVL	$0, (SI)(DI*1);LEAL	4(R8), DI;MOVQ	CX, (SI)(DI*1);LEAL	12(AX), CX;MOVL	(CX)(SI*1), CX;TESTL	CX, CX;JEQ	a8;MOVL	CX, 80(SP);MOVQ	DX, AX;MOVL	$160, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX;MOVL	AX, 76(SP)
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	64(CX), SI;MOVL	SI, 88(SP);ADDL	$-16, SI;MOVL	SI, 64(CX);MOVL	80(SP), SI;MOVL	SI, DI;MOVL	(DI)(DX*1), DI;MOVL	AX, R8;MOVL	DI, (DX)(R8*1);LEAL	4(SI), DI;MOVL	(DX)(DI*1), DI;LEAL	4(AX), R8;MOVL	DI, (DX)(R8*1);ADDL	$8, SI;MOVL	(SI)(DX*1), SI;LEAL	8(AX), DI;MOVL	SI, (DX)(DI*1);LEAL	12(AX), BX;MOVQ	CX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p161·Fn19469(SB);MOVLQSX 16(SP), AX;MOVL	AX, 84(SP)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), CX;MOVL	80(SP), DX;LEAL	152(DX), SI;MOVBLZX	(CX)(SI*1), SI;MOVL	76(SP), DI;LEAL	152(DI), R8;MOVB	SIB, (CX)(R8*1);LEAL	156(DX), SI;MOVL	(SI)(CX*1), SI;ADDL	$156, DI;MOVL	SI, (CX)(DI*1);MOVL	88(SP), BX;ADDL	$-12, BX;MOVL	BX, 56(SP);LEAL	16(DX), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p167·Fn20995(SB)
+MOVQ	m+0(FP), AX
+MOVL	84(SP), BX;MOVL	56(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p170·Fn19465(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX;MOVL	88(SP), CX
+MOVQ	m+0(FP), AX
+MOVL	CX, 64(AX)
+MOVL	l0+8(FP), BX
+ADDL	$12, BX;MOVL	76(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn19463(SB)
+MOVQ	m+0(FP), DX
+a8:;MOVQ	DX, AX;MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn4628(SB);MOVL	96(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);a9:;MOVL	100(SP), AX;MOVL	AX, 64(DX)
+RET
+
+TEXT ·Fn22138(SB), $88-32
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVLQSX l3+20(FP), SI
+MOVLQSX l4+24(FP), R8
+MOVLQSX l5+28(FP), R9
+MOVL	64(AX), DX;MOVL	DX, 76(SP);LEAL	-64(DX), R9;MOVQ	32(AX), R10;MOVL	R9, 64(AX);TESTL	SI, SI;JEQ	a1;TESTL	R8, R8;JNE	a0;LEAL	-28(DX), SI;MOVL	$33807088, (R10)(SI*1);LEAL	-32(DX), SI;MOVL	$133, (R10)(SI*1);MOVQ	(SI)(R10*1), SI;LEAL	-56(DX), R8;MOVQ	SI, (R10)(R8*1);LEAL	-16(DX), BX;MOVL	BX, 68(SP);LEAL	-56(DX), CX;MOVL	$33642493, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn40474(SB)
+MOVQ	m+0(FP), AX
+MOVL	l0+8(FP), BX
+MOVL	68(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn5163(SB)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn4628(SB);JMP	a2;a0:;MOVL	R8, R9;MOVL	$0, (R10)(R9*1);MOVL	SI, R9;MOVL	$0, (R10)(R9*1);MOVL	DI, R9;MOVQ	(R10)(R9*1), R9;LEAL	-40(DX), R11;MOVQ	R9, (R10)(R11*1);LEAL	-48(DX), R11;MOVQ	R9, (R10)(R11*1);LEAL	-48(DX), DI;MOVL	$33601709, SI;MOVL	$8, R8;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);MOVL R8, 24(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p101·Fn46778(SB);JMP	a2;a1:;LEAL	-20(DX), SI;MOVL	$33807088, (R10)(SI*1);LEAL	-24(DX), SI;MOVL	$132, (R10)(SI*1);MOVQ	(SI)(R10*1), SI;MOVL	R9, R8;MOVQ	SI, (R10)(R8*1);LEAL	-16(DX), BX;MOVL	BX, 72(SP);MOVL	R9, CX;MOVL	$33651681, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn40474(SB)
+MOVQ	m+0(FP), AX
+MOVL	l0+8(FP), BX
+MOVL	72(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn5163(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn4628(SB);a2:;MOVL	76(SP), AX
+MOVQ	m+0(FP), CX
+MOVL	AX, 64(CX)
+RET
+
+TEXT ·Fn23284(SB), $72-16
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;LEAL	4(BX), SI;MOVL	(SI)(DX*1), R8;BTL	$0, R8;JCC	a0;LEAL	-1(R8), R9;MOVL	R9, R9;MOVL	(R9)(DX*1), R8;a0:
+MOVQ	AX, m+0(FP)
+LEAL	8(CX), R9;MOVL	(R9)(DX*1), R9;TESTL	R9, R9;JEQ	a9
+MOVL	BX, l0+8(FP)
+MOVL	CX, l1+12(FP)
+MOVL	R9, 56(SP);BTL	$0, R9;JCC	a1;LEAL	20(CX), R10;MOVL	(DX)(R10*1), R10;TESTL	R10, R10;JEQ	a1;MOVL	SI, 60(SP);ADDL	$16, CX;ADDL	$16, BX;MOVL	R8, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p173·Fn23282(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX
+MOVL	l1+12(FP), CX
+MOVL	l0+8(FP), BX
+MOVL	60(SP), SI;MOVL	56(SP), R9;a1:;BTL	$1, R9;JCC	a5;LEAL	28(CX), R8;MOVL	(DX)(R8*1), R8;MOVL	R8, R10;ANDL	$-4, R8;MOVL	64(AX), R11;LEAL	-32(R11), R12;MOVL	R12, 64(AX);LEAL	4(R8), R12;MOVL	(DX)(R12*1), R12;LEAL	11(R8), R13;ADDQ	DX, R13;MOVBQSX	(R13), R13;ANDL	$-4, R10;MOVL	(DX)(R10*1), R10;MOVL	(DX)(SI*1), SI;TESTL	R13, R13;CMOVLLT	R12, R13;CMOVLLT	R10, R8;BTL	$0, SI;JCC	a2;LEAL	-1(SI), R10;MOVL	R10, R10;MOVL	(DX)(R10*1), SI;a2:;MOVL	R11, 48(SP);LEAL	28(BX), R10;LEAL	-12(R11), R12;MOVL	R13, (DX)(R12*1);LEAL	-16(R11), R12;MOVL	R8, (DX)(R12*1);MOVL	R10, R8;MOVL	(DX)(R8*1), R8;TESTL	$3, R8;JNE	a3;MOVQ	(DX)(R12*1), R8;LEAL	-8(R11), R9;MOVQ	R8, (DX)(R9*1);LEAL	-24(R11), R9;MOVQ	R8, (DX)(R9*1);LEAL	-24(R11), CX;MOVL	R10, BX;MOVL	SI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30998(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;JMP	a4;a3:;ANDL	$-4, R8;LEAL	-16(R11), CX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn19354(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;a4:;MOVL	48(SP), SI;MOVL	SI, 64(AX)
+MOVL	l1+12(FP), CX
+MOVL	l0+8(FP), BX
+MOVL	56(SP), R9;a5:;BTL	$2, R9;JCC	a6;LEAL	32(CX), SI;MOVL	(DX)(SI*1), SI;LEAL	32(BX), DI;MOVL	SI, (DX)(DI*1);a6:;BTL	$3, R9;JCC	a7;LEAL	36(CX), SI;MOVL	(DX)(SI*1), SI;LEAL	36(BX), DI;MOVL	SI, (DX)(DI*1);a7:;BTL	$4, R9;JCC	a8;LEAL	40(CX), SI;MOVL	(DX)(SI*1), SI;LEAL	40(BX), DI;MOVL	SI, (DX)(DI*1);a8:;BTL	$5, R9;JCC	a9;LEAL	44(CX), SI;MOVL	(DX)(SI*1), SI;LEAL	44(BX), DI;MOVL	SI, (DX)(DI*1);a9:;LEAL	8(BX), SI;ORL	R9, (DX)(SI*1);LEAL	4(CX), SI;MOVL	(SI)(DX*1), CX;BTL	$0, CX;JCC	ac;ADDL	$4, BX;MOVL	BX, SI;MOVL	(DX)(SI*1), DX;BTL	$0, DX;JCC	aa;ADDL	$3, DX;JMP	ab;aa:;MOVL	CX, 52(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn31298(SB);MOVLQSX 16(SP), AX;MOVL	52(SP), CX;MOVL	AX, DX
+MOVQ	m+0(FP), AX
+ab:;ADDL	$3, CX;MOVL	DX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn30947(SB);ac:
+RET
+
+TEXT ·Fn236(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 96(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a6;MOVL	64(AX), R8;LEAL	-16(R8), R9;MOVL	R9, 64(AX);LEAL	24(CX), R9;MOVL	(DX)(R9*1), BX;TESTL	BX, BX;JEQ	a5;MOVL	R8, 52(SP);LEAL	-4(R8), SI;MOVL	CX, (DX)(SI*1);LEAL	-4(R8), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn29432(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	96(SP), CX;MOVL	56(SP), SI;MOVL	52(SP), R8;a5:;LEAL	48(CX), R9;MOVL	(DX)(R9*1), DI;MOVL	R8, 64(AX);LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	60(SP), AX;JMP	a7;a6:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 64(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	64(SP), AX;a7:;MOVL	AX, 72(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn23624(SB), $88-16
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVQ	·_consts+16(SB), SI;MOVBLZX	(DX)(SI*1), SI;TESTL	SI, SI;JNE	a3
+MOVQ	AX, m+0(FP)
+MOVL	BX, l0+8(FP)
+MOVL	CX, l1+12(FP)
+MOVL	$24, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX;MOVL	AX, 56(SP)
+MOVQ	m+0(FP), AX
+MOVL	$4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX;MOVL	AX, 52(SP)
+MOVQ	m+0(FP), AX
+MOVL	$120, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;LEAL	100(AX), SI;MOVB	$0, (DX)(SI*1);LEAL	96(AX), SI;MOVB	$0, (DX)(SI*1);LEAL	88(AX), SI;MOVB	$0, (DX)(SI*1);LEAL	72(AX), SI;MOVB	$0, (DX)(SI*1);LEAL	36(AX), SI;MOVL	$34417900, (DX)(SI*1);LEAL	32(AX), SI;MOVL	$28, (DX)(SI*1);LEAL	16(AX), SI;MOVQ	$0, (DX)(SI*1);LEAL	8(AX), SI;MOVQ	$9223372036854775807, DI;MOVQ	DI, (DX)(SI*1);MOVL	AX, SI;MOVQ	$-9223372036854775808, DI;MOVQ	DI, (DX)(SI*1);LEAL	40(AX), SI;MOVQ	$0, (DX)(SI*1);LEAL	48(AX), SI;MOVQ	$0, (DX)(SI*1);LEAL	56(AX), SI;MOVQ	$0, (DX)(SI*1);LEAL	64(AX), SI;MOVL	$0, (DX)(SI*1);LEAL	112(AX), SI;MOVB	$8, (DX)(SI*1);LEAL	108(AX), SI;MOVL	$1, (DX)(SI*1);MOVL	52(SP), SI;MOVL	SI, DI;MOVL	AX, (DX)(DI*1);LEAL	104(AX), DI;MOVL	$16973824, (DX)(DI*1);MOVL	64(CX), DI;MOVL	DI, 68(SP);LEAL	-16(DI), R8;MOVL	R8, 64(CX);MOVL	56(SP), R8;MOVL	R8, R9;MOVL	SI, (DX)(R9*1);ADDL	$4, R8;MOVL	R8, 76(SP);ADDL	$-4, DI;MOVL	DI, 72(SP);MOVL	SI, (DX)(DI*1);MOVQ	CX, AX;MOVL	$16, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;LEAL	12(AX), SI;MOVL	52(SP), DI;MOVL	DI, (DX)(SI*1);MOVL	AX, SI;MOVL	$34509608, (DX)(SI*1);LEAL	4(AX), SI;MOVQ	$0, (DX)(SI*1);MOVL	76(SP), SI;MOVL	AX, (DX)(SI*1);MOVL	72(SP), SI;MOVL	$0, (DX)(SI*1);MOVL	68(SP), SI;LEAL	-4(SI), DI;MOVL	DI, DI;MOVL	(DI)(DX*1), BX;MOVL	$0, (DX)(DI*1);TESTL	BX, BX;JEQ	a0;MOVQ	CX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23688(SB)
+MOVQ	m+0(FP), CX
+MOVL	68(SP), SI;a0:;MOVL	SI, 64(CX);MOVQ	CX, AX;MOVL	$4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX;MOVL	AX, 48(SP)
+MOVQ	m+0(FP), AX
+MOVL	$120, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX;MOVL	56(SP), CX;ADDL	$8, CX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;LEAL	100(AX), DI;MOVB	$0, (SI)(DI*1);LEAL	96(AX), DI;MOVB	$0, (SI)(DI*1);LEAL	88(AX), DI;MOVB	$0, (SI)(DI*1);LEAL	72(AX), DI;MOVB	$0, (SI)(DI*1);LEAL	36(AX), DI;MOVL	$34417900, (SI)(DI*1);LEAL	32(AX), DI;MOVL	$28, (SI)(DI*1);LEAL	16(AX), DI;MOVQ	$0, (SI)(DI*1);LEAL	8(AX), DI;MOVQ	$9223372036854775807, R8;MOVQ	R8, (SI)(DI*1);MOVL	AX, DI;MOVQ	$-9223372036854775808, R8;MOVQ	R8, (SI)(DI*1);LEAL	40(AX), DI;MOVQ	$0, (SI)(DI*1);LEAL	48(AX), DI;MOVQ	$0, (SI)(DI*1);LEAL	56(AX), DI;MOVQ	$0, (SI)(DI*1);LEAL	64(AX), DI;MOVL	$0, (SI)(DI*1);LEAL	112(AX), DI;MOVB	$8, (SI)(DI*1);LEAL	108(AX), DI;MOVL	$1, (SI)(DI*1);MOVL	48(SP), DI;MOVL	DI, R8;MOVL	AX, (SI)(R8*1);LEAL	104(AX), R8;MOVL	$16973826, (SI)(R8*1);MOVL	64(DX), R8;MOVL	R8, 64(SP);LEAL	-16(R8), R9;MOVL	R9, 64(DX);MOVL	CX, CX;MOVL	DI, (SI)(CX*1);LEAL	-4(R8), CX;MOVL	CX, 76(SP);MOVL	DI, (SI)(CX*1);MOVQ	DX, AX;MOVL	$16, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;LEAL	12(AX), SI;MOVL	48(SP), DI;MOVL	DI, (DX)(SI*1);MOVL	AX, SI;MOVL	$34509608, (DX)(SI*1);LEAL	4(AX), SI;MOVQ	$0, (DX)(SI*1);MOVL	56(SP), SI;LEAL	12(SI), DI;MOVL	AX, (DX)(DI*1);MOVL	76(SP), DI;MOVL	$0, (DX)(DI*1);MOVL	64(SP), DI;LEAL	-4(DI), R8;MOVL	R8, R8;MOVL	(R8)(DX*1), BX;MOVL	$0, (DX)(R8*1);TESTL	BX, BX;JEQ	a1;MOVQ	CX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23688(SB)
+MOVQ	m+0(FP), CX
+MOVL	64(SP), DI;a1:;MOVL	DI, 64(CX);MOVQ	CX, AX;MOVL	$4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX;MOVL	AX, 44(SP)
+MOVQ	m+0(FP), AX
+MOVL	$120, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX;MOVL	56(SP), CX;ADDL	$16, CX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;LEAL	100(AX), DI;MOVB	$0, (SI)(DI*1);LEAL	96(AX), DI;MOVB	$0, (SI)(DI*1);LEAL	88(AX), DI;MOVB	$0, (SI)(DI*1);LEAL	72(AX), DI;MOVB	$0, (SI)(DI*1);LEAL	36(AX), DI;MOVL	$34417900, (SI)(DI*1);LEAL	32(AX), DI;MOVL	$28, (SI)(DI*1);LEAL	16(AX), DI;MOVQ	$0, (SI)(DI*1);LEAL	8(AX), DI;MOVQ	$9223372036854775807, R8;MOVQ	R8, (SI)(DI*1);MOVL	AX, DI;MOVQ	$-9223372036854775808, R8;MOVQ	R8, (SI)(DI*1);LEAL	40(AX), DI;MOVQ	$0, (SI)(DI*1);LEAL	48(AX), DI;MOVQ	$0, (SI)(DI*1);LEAL	56(AX), DI;MOVQ	$0, (SI)(DI*1);LEAL	64(AX), DI;MOVL	$0, (SI)(DI*1);LEAL	112(AX), DI;MOVB	$8, (SI)(DI*1);LEAL	108(AX), DI;MOVL	$1, (SI)(DI*1);MOVL	44(SP), DI;MOVL	DI, R8;MOVL	AX, (SI)(R8*1);LEAL	104(AX), R8;MOVL	$16973825, (SI)(R8*1);MOVL	64(DX), R8;MOVL	R8, 60(SP);LEAL	-16(R8), R9;MOVL	R9, 64(DX);MOVL	CX, CX;MOVL	DI, (SI)(CX*1);LEAL	-4(R8), CX;MOVL	CX, 76(SP);MOVL	DI, (SI)(CX*1);MOVQ	DX, AX;MOVL	$16, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;LEAL	12(AX), SI;MOVL	44(SP), DI;MOVL	DI, (DX)(SI*1);MOVL	AX, SI;MOVL	$34509608, (DX)(SI*1);LEAL	4(AX), SI;MOVQ	$0, (DX)(SI*1);MOVL	56(SP), SI;LEAL	20(SI), DI;MOVL	AX, (DX)(DI*1);MOVL	76(SP), DI;MOVL	$0, (DX)(DI*1);MOVL	60(SP), DI;LEAL	-4(DI), R8;MOVL	R8, R8;MOVL	(R8)(DX*1), BX;MOVL	$0, (DX)(R8*1);TESTL	BX, BX;JEQ	a2;MOVQ	CX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23688(SB)
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	56(SP), SI;MOVL	60(SP), DI;a2:;MOVL	DI, 64(CX);MOVQ	·_consts+16(SB), AX;MOVB	$1, (DX)(AX*1);MOVQ	·_consts+24(SB), AX;MOVL	SI, (DX)(AX*1)
+MOVL	l1+12(FP), CX
+MOVL	l0+8(FP), BX
+a3:;MOVQ	·_consts+24(SB), AX;MOVL	(DX)(AX*1), AX;CMPL	CX, $1;JNE	a4;LEAL	16(AX), CX;MOVL	(DX)(CX*1), CX;MOVL	BX, SI;MOVL	CX, (DX)(SI*1);ADDL	$20, AX;MOVL	(DX)(AX*1), AX;JMP	a6;a4:;CMPL	CX, $2;JNE	a5;LEAL	8(AX), CX;MOVL	(DX)(CX*1), CX;MOVL	BX, SI;MOVL	CX, (DX)(SI*1);LEAL	12(AX), CX;MOVL	(DX)(CX*1), AX;JMP	a6;a5:;MOVL	AX, CX;MOVL	(DX)(CX*1), CX;MOVL	BX, SI;MOVL	CX, (DX)(SI*1);LEAL	4(AX), CX;MOVL	(CX)(DX*1), AX;a6:;LEAL	4(BX), CX;MOVL	AX, (DX)(CX*1);TESTL	AX, AX;JEQ	a7;ADDL	$4, AX;INCL	(DX)(AX*1);a7:
+RET
+
+TEXT ·Fn23878(SB), $80-20
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVQ	32(AX), DX;LEAL	20(BX), SI;MOVL	SI, 68(SP);LEAL	16(BX), DI;MOVL	DI, 48(SP);MOVL	(SI)(DX*1), R8;JMP	a1;a0:
+MOVL	l0+8(FP), BX
+MOVL	68(SP), SI;MOVL	48(SP), DI;MOVL	64(SP), R8;a1:;TESTL	R8, R8;JLE	ab;MOVL	R8, 44(SP);LEAL	-1(R8), BX;MOVL	BX, 64(SP);MOVL	(DX)(SI*1), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p170·Fn19287(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	48(SP), SI;MOVL	SI, DI;MOVL	(DI)(DX*1), DI;BTL	$0, DI;JCC	a2;MOVL	44(SP), R8;LEAL	(DI)(R8*4), DI;LEAL	3(DI), DI;JMP	a3;a2:;MOVL	44(SP), R8;MOVL	SI, DI;a3:;MOVL	DI, DI;MOVL	(DI)(DX*1), DI;MOVL	DI, 56(SP);LEAL	8(DI), R9;MOVL	R9, 60(SP);MOVL	(DX)(R9*1), R10;BTL	$0, R10;JCC	a4;LEAL	16(DI), CX;MOVL	(CX)(DX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn44494(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a7;MOVL	60(SP), SI;MOVL	(DX)(SI*1), R10;MOVQ	CX, AX;MOVL	48(SP), SI;MOVL	56(SP), DI;MOVL	44(SP), R8;MOVL	60(SP), R9;a4:;BTL	$1, R10;JCC	a5;LEAL	20(DI), CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23871(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a7;MOVL	60(SP), SI;MOVL	(DX)(SI*1), R10;MOVQ	CX, AX;MOVL	48(SP), SI;MOVL	56(SP), DI;MOVL	44(SP), R8;MOVL	60(SP), R9;a5:;BTL	$2, R10;JCC	a6;LEAL	24(DI), CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL ·Fn23878(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a7;MOVL	60(SP), SI;MOVL	(DX)(SI*1), R10;MOVQ	CX, AX;MOVL	48(SP), SI;MOVL	56(SP), DI;MOVL	44(SP), R8;a6:;BTL	$3, R10;JCC	a9;LEAL	28(DI), CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn44432(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JNE	a8;a7:;MOVQ	CX, AX;MOVL	48(SP), SI;MOVL	44(SP), R8;XORL	CX, CX;JMP	aa;a8:;MOVQ	CX, AX;MOVL	48(SP), SI;MOVL	44(SP), R8;a9:;MOVL	$1, CX;aa:;TESTL	CX, CX;JNE	a0;TESTL	R8, R8
+MOVL	l0+8(FP), BX
+ab:;JLE	ac;XORL	AX, AX;JMP	ak;ac:;LEAL	8(BX), CX;MOVBLZX	(DX)(CX*1), CX;BTL	$1, CX;JCC	aj;LEAL	28(BX), CX;MOVL	(DX)(CX*1), CX;MOVL	CX, 52(SP);LEAL	8(CX), SI;MOVL	SI, 68(SP);MOVL	(DX)(SI*1), DI;BTL	$0, DI;JCC	ad;ADDL	$16, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn44494(SB);MOVLQSX 16(SP), AX;TESTL	AX, AX;JEQ	ag
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	68(SP), CX;MOVL	(DX)(CX*1), DI;MOVL	52(SP), CX;MOVL	68(SP), SI;ad:;BTL	$1, DI;JCC	ae;ADDL	$20, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23871(SB);MOVLQSX 16(SP), AX;TESTL	AX, AX;JEQ	ag
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	68(SP), CX;MOVL	(DX)(CX*1), DI;MOVL	52(SP), CX;MOVL	68(SP), SI;ae:;BTL	$2, DI;JCC	af;ADDL	$24, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL ·Fn23878(SB);MOVLQSX 16(SP), AX;TESTL	AX, AX;JEQ	ag
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	68(SP), CX;MOVL	(DX)(CX*1), DI;MOVL	52(SP), CX;af:;BTL	$3, DI;JCC	ah;ADDL	$28, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn44432(SB);MOVLQSX 16(SP), AX;TESTL	AX, AX;JNE	ah;ag:;XORL	AX, AX;JMP	ai;ah:;MOVL	$1, AX;ai:;TESTL	AX, AX;JNE	aj;XORL	AX, AX;JMP	ak;aj:;MOVL	$1, AX;ak:
+MOVL AX, r0+16(FP)
+RET
+
+TEXT ·Fn23879(SB), $88-20
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVQ	32(AX), DX;LEAL	8(BX), SI;MOVL	SI, 76(SP);MOVL	(SI)(DX*1), DI;BTL	$0, DI;JCC	al;LEAL	16(BX), CX;MOVL	(CX)(DX*1), BX;MOVL	BX, 60(SP);ADDL	$8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p156·Fn31048(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JNE	a0;XORL	AX, AX;JMP	ak;a0:;MOVL	60(SP), BX;LEAL	24(BX), SI;LEAL	20(BX), DI;MOVL	DI, 40(SP);MOVL	(SI)(DX*1), SI;JMP	a2;a1:;MOVQ	DX, CX;MOVL	60(SP), BX;MOVL	40(SP), DI;MOVQ	SI, DX;MOVL	72(SP), SI;a2:;TESTL	SI, SI;JLE	a3;MOVL	SI, 56(SP);LEAL	-1(SI), DX;MOVL	DX, 72(SP);MOVQ	CX, AX;MOVL	DI, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn327(SB);MOVLQSX 16(SP), AX;MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p166·Fn29926(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;TESTL	AX, AX;JNE	a1;MOVL	56(SP), DI;TESTL	DI, DI;MOVQ	DX, CX;MOVL	60(SP), BX;MOVQ	SI, DX;a3:;JLE	a4;XORL	AX, AX;JMP	ak;a4:;LEAL	12(BX), SI;MOVL	SI, 68(SP);MOVL	(DX)(SI*1), DI;BTL	$2, DI;JCC	a6;LEAL	36(BX), SI;MOVL	(DX)(SI*1), BX;MOVQ	CX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn40705(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JNE	a5;XORL	AX, AX;JMP	ak;a5:;MOVL	68(SP), SI;MOVL	(SI)(DX*1), DI;MOVL	60(SP), BX;a6:;BTL	$3, DI;JCC	a8;LEAL	40(BX), SI;MOVL	(DX)(SI*1), BX;MOVQ	CX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn41260(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JNE	a7;XORL	AX, AX;JMP	ak;a7:;MOVL	68(SP), SI;MOVL	(SI)(DX*1), DI;MOVL	60(SP), BX;a8:;BTL	$6, DI;JCC	aa;LEAL	52(BX), SI;MOVL	(DX)(SI*1), BX;MOVQ	CX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn40705(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JNE	a9;XORL	AX, AX;JMP	ak;a9:;MOVL	68(SP), SI;MOVL	(SI)(DX*1), DI;MOVL	60(SP), BX;aa:;BTL	$7, DI;JCC	ac;LEAL	56(BX), SI;MOVL	(DX)(SI*1), BX;MOVQ	CX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn41260(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JNE	ab;XORL	AX, AX;JMP	ak;ab:;MOVL	68(SP), SI;MOVL	(SI)(DX*1), DI;MOVL	60(SP), BX;ac:;BTL	$8, DI;JCC	ae;LEAL	60(BX), SI;MOVL	(DX)(SI*1), BX;MOVQ	CX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p94·Fn44504(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JNE	ad;XORL	AX, AX;JMP	ak;ad:;MOVL	68(SP), SI;MOVL	(SI)(DX*1), DI;MOVL	60(SP), BX;ae:;BTL	$9, DI;JCC	ag;LEAL	64(BX), SI;MOVL	(DX)(SI*1), BX;MOVQ	CX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p94·Fn44501(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JNE	af;XORL	AX, AX;JMP	ak;af:;MOVL	68(SP), SI;MOVL	(SI)(DX*1), DI;MOVL	60(SP), BX;ag:;BTL	$10, DI;JCC	ai;LEAL	68(BX), SI;MOVL	(DX)(SI*1), BX;MOVQ	CX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn40705(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JNE	ah;XORL	AX, AX;JMP	ak;ah:;MOVL	68(SP), SI;MOVL	(SI)(DX*1), DI;MOVL	60(SP), BX;ai:;BTL	$11, DI;JCC	aj;LEAL	72(BX), SI;MOVL	(DX)(SI*1), BX;MOVQ	CX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p94·Fn44497(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JNE	aj;XORL	AX, AX;JMP	ak;aj:;MOVL	$1, AX;ak:;TESTL	AX, AX;JEQ	as;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DI;MOVQ	CX, AX
+MOVL	l0+8(FP), BX
+al:;BTL	$1, DI;JCC	ar;LEAL	20(BX), DI;MOVL	(DX)(DI*1), DI;LEAL	8(DI), R8;MOVL	(DX)(R8*1), R9;BTL	$1, R9;JCC	am;MOVL	DI, 52(SP);MOVL	R8, 68(SP);LEAL	20(DI), CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p168·Fn23861(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	an;MOVL	68(SP), SI;MOVL	(SI)(DX*1), R9;MOVQ	CX, AX
+MOVL	l0+8(FP), BX
+MOVL	76(SP), SI;MOVL	52(SP), DI;am:;BTL	$5, R9;JCC	ap;LEAL	36(DI), CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn44494(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JNE	ao;an:;MOVQ	CX, AX
+MOVL	l0+8(FP), BX
+MOVL	76(SP), SI;XORL	CX, CX;JMP	aq;ao:;MOVQ	CX, AX
+MOVL	l0+8(FP), BX
+MOVL	76(SP), SI;ap:;MOVL	$1, CX;aq:;TESTL	CX, CX;JEQ	as;MOVL	(DX)(SI*1), DI;ar:;BTL	$2, DI;JCC	at;LEAL	24(BX), DI;MOVL	(DX)(DI*1), DI;MOVL	DI, 44(SP);LEAL	20(DI), R8;LEAL	16(DI), R9;MOVL	R9, 64(SP);MOVL	(DX)(R8*1), R8;JMP	ay;as:;XORL	AX, AX
+MOVL AX, r0+16(FP)
+RET
+at:;BTL	$3, DI;JCC	aw;LEAL	28(BX), CX;MOVL	(DX)(CX*1), CX;LEAL	8(CX), SI;MOVBLZX	(DX)(SI*1), SI;BTL	$0, SI;JCC	au;ADDL	$16, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p164·Fn44447(SB);MOVLQSX 16(SP), AX;TESTL	AX, AX;JNE	au;XORL	AX, AX;JMP	av;au:;MOVL	$1, AX;av:;TESTL	AX, AX;JEQ	as;aw:;MOVL	$1, AX
+MOVL AX, r0+16(FP)
+RET
+ax:;MOVQ	DX, AX
+MOVL	l0+8(FP), BX
+MOVL	44(SP), DI;MOVL	64(SP), R9;MOVL	72(SP), R8;MOVQ	SI, DX;MOVL	76(SP), SI;ay:;TESTL	R8, R8;JLE	az;MOVL	R8, 48(SP);LEAL	-1(R8), CX;MOVL	CX, 72(SP);MOVL	R9, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn327(SB);MOVLQSX 16(SP), AX;MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL ·Fn23879(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;TESTL	AX, AX;JNE	ax;MOVL	48(SP), CX;TESTL	CX, CX;MOVQ	DX, AX
+MOVL	l0+8(FP), BX
+MOVL	44(SP), DI;MOVQ	SI, DX;MOVL	76(SP), SI;az:;JLE	b0;XORL	CX, CX;JMP	b3;b0:;LEAL	8(DI), CX;MOVBLZX	(DX)(CX*1), CX;BTL	$1, CX;JCC	b2;LEAL	28(DI), CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL ·Fn23879(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JNE	b1;MOVQ	CX, AX
+MOVL	l0+8(FP), BX
+MOVL	76(SP), SI;XORL	CX, CX;JMP	b3;b1:;MOVQ	CX, AX
+MOVL	l0+8(FP), BX
+MOVL	76(SP), SI;b2:;MOVL	$1, CX;b3:;TESTL	CX, CX;JEQ	as;MOVL	(DX)(SI*1), DI;JMP	at
+
+TEXT ·Fn23892(SB), $104-20
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+TESTB	AL, (AX);TESTL	BX, BX;JEQ	a1;MOVQ	32(AX), DX;MOVQ	·_consts+32(SB), SI;MOVQ	(SI)(DX*1), SI;MOVL	BX, DI;MOVQ	(DX)(DI*1), DI;CMPQ	DI, SI;JNE	a0;MOVQ	·_consts+40(SB), SI;MOVL	(SI)(DX*1), BX;MOVL	$48, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn21621(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;JMP	a2;a0:;MOVL	$48, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn21620(SB);MOVLQSX 16(SP), AX;MOVL	AX, BX;MOVL	$48, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn21621(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;JMP	a2;a1:;MOVL	$48, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), SI;MOVQ	CX, DX;a2:;MOVL	AX, 84(SP);MOVL	AX, R8;MOVL	$34513336, (SI)(R8*1);LEAL	4(AX), R8
+MOVL	l0+8(FP), BX
+MOVL	BX, (SI)(R8*1)
+MOVL	l1+12(FP), CX
+LEAL	4(CX), R8;MOVL	(SI)(R8*1), R8;BTL	$0, R8;JCC	a5;LEAL	4(AX), DI;MOVL	DI, R9;MOVL	(SI)(R9*1), SI;BTL	$0, SI;JCC	a3;ADDL	$3, SI;JMP	a4;a3:;MOVL	R8, 60(SP);MOVQ	DX, AX;MOVL	DI, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn31298(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVL	60(SP), R8;MOVL	AX, SI;a4:;LEAL	3(R8), CX;MOVQ	DX, AX;MOVL	SI, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn30947(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), SI;MOVL	84(SP), AX
+MOVL	l1+12(FP), CX
+MOVQ	m+0(FP), DX
+MOVL	l0+8(FP), BX
+a5:;LEAL	8(CX), R8;MOVL	(SI)(R8*1), R8;LEAL	20(AX), R9;MOVQ	$-51539607552, R10;MOVQ	R10, (SI)(R9*1);LEAL	12(AX), R9;MOVQ	$0, (SI)(R9*1);LEAL	8(AX), R9;MOVL	R8, (SI)(R9*1);LEAL	20(CX), R10;MOVL	(SI)(R10*1), R10;TESTL	R10, R10;JEQ	a6;MOVL	R9, 92(SP);LEAL	16(AX), R8;ADDL	$16, CX;MOVQ	DX, AX;MOVL	BX, DI;MOVL	$4642, SI;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn31368(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), SI;MOVL	92(SP), DX;MOVL	(DX)(SI*1), R8;MOVL	84(SP), AX
+MOVL	l1+12(FP), CX
+MOVQ	m+0(FP), DX
+MOVL	l0+8(FP), BX
+a6:;BTL	$1, R8;JCC	ai;MOVL	R8, 64(SP);LEAL	28(CX), DI;MOVL	(SI)(DI*1), SI;MOVL	SI, 72(SP);TESTL	BX, BX;JEQ	a7;MOVQ	DX, AX;MOVL	$40, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn21641(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;JMP	a8;a7:;MOVQ	DX, AX;MOVL	$40, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), SI;MOVQ	CX, DX;a8:;MOVL	AX, 80(SP);MOVL	AX, DI;MOVL	$34513304, (SI)(DI*1);LEAL	4(AX), DI
+MOVL	l0+8(FP), BX
+MOVL	BX, (SI)(DI*1);MOVL	72(SP), DI;LEAL	4(DI), R8;MOVL	(SI)(R8*1), CX;BTL	$0, CX;JCC	a9;LEAL	4(AX), BX;ADDL	$3, CX;MOVQ	DX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn30619(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), SI;MOVL	80(SP), AX
+MOVQ	m+0(FP), DX
+MOVL	l0+8(FP), BX
+MOVL	72(SP), DI;a9:;LEAL	8(DI), R8;MOVL	(SI)(R8*1), R8;MOVL	R8, 68(SP);LEAL	12(AX), R9;MOVL	$0, (SI)(R9*1);LEAL	8(AX), R9;MOVL	R8, (SI)(R9*1);BTL	$0, R8;JCS	aa;XORL	CX, CX;JMP	ab;aa:;ADDL	$16, DI;MOVL	(SI)(DI*1), CX;MOVQ	DX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p79·Fn23858(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI
+MOVL	l0+8(FP), BX
+MOVL	72(SP), DI;MOVL	68(SP), R8;MOVL	AX, CX;MOVL	80(SP), AX;ab:;LEAL	16(AX), R9;MOVL	CX, (SI)(R9*1);BTL	$1, R8;JCS	ac;XORL	CX, CX;JMP	ad;ac:;ADDL	$20, DI;MOVL	(SI)(DI*1), CX;MOVQ	DX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p126·Fn23884(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI
+MOVL	l0+8(FP), BX
+MOVL	72(SP), DI;MOVL	68(SP), R8;MOVL	AX, CX;MOVL	80(SP), AX;ad:;LEAL	20(AX), R9;MOVL	CX, (SI)(R9*1);BTL	$2, R8;JCS	ae;XORL	CX, CX;JMP	af;ae:;ADDL	$24, DI;MOVL	(SI)(DI*1), CX;MOVQ	DX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p106·Fn23885(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI
+MOVL	l0+8(FP), BX
+MOVL	72(SP), DI;MOVL	68(SP), R8;MOVL	AX, CX;MOVL	80(SP), AX;af:;LEAL	24(AX), R9;MOVL	CX, (SI)(R9*1);BTL	$3, R8;JCS	ag;XORL	CX, CX;JMP	ah;ag:;ADDL	$28, DI;MOVL	(SI)(DI*1), CX;MOVQ	DX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p159·Fn23860(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI
+MOVL	l0+8(FP), BX
+MOVL	72(SP), DI;MOVL	AX, CX;MOVL	80(SP), AX;ah:;LEAL	28(AX), R8;MOVL	CX, (SI)(R8*1);ADDL	$32, DI;MOVQ	(SI)(DI*1), DI;LEAL	32(AX), R8;MOVQ	DI, (SI)(R8*1);MOVL	84(SP), AX
+MOVL	l1+12(FP), CX
+MOVL	64(SP), R8;MOVL	80(SP), DI;JMP	aj;ai:;XORL	DI, DI;aj:;LEAL	28(AX), R9;MOVL	DI, (SI)(R9*1);BTL	$2, R8;JCC	aq;LEAL	32(CX), DI;MOVL	(SI)(DI*1), SI;MOVL	SI, 76(SP);TESTL	BX, BX;JEQ	ak;MOVQ	DX, AX;MOVL	$56, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn21641(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;JMP	al;ak:;MOVQ	DX, AX;MOVL	$56, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), SI;MOVQ	CX, DX;al:;MOVL	AX, 88(SP);MOVL	AX, R8;MOVL	$34513080, (SI)(R8*1);LEAL	4(AX), R8
+MOVL	l0+8(FP), DI
+MOVL	DI, (SI)(R8*1);MOVL	76(SP), CX;LEAL	4(CX), R8;MOVL	(SI)(R8*1), R8;BTL	$0, R8;JCC	am;LEAL	4(AX), BX;LEAL	3(R8), CX;MOVQ	DX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn30619(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), SI;MOVL	88(SP), AX;MOVL	76(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	l0+8(FP), DI
+am:;LEAL	8(CX), R8;MOVL	(SI)(R8*1), R8;LEAL	20(AX), R9;MOVQ	$-51539607552, R10;MOVQ	R10, (SI)(R9*1);LEAL	12(AX), R9;MOVQ	$0, (SI)(R9*1);LEAL	8(AX), R9;MOVL	R9, 92(SP);MOVL	R8, (SI)(R9*1);LEAL	20(CX), R8;MOVL	(SI)(R8*1), R8;TESTL	R8, R8;JEQ	an;LEAL	16(AX), BX;ADDL	$16, CX;MOVQ	DX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p173·Fn23998(SB);MOVL	88(SP), AX;MOVL	76(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	l0+8(FP), DI
+an:;LEAL	28(AX), BX;LEAL	28(CX), SI;MOVQ	DX, AX;MOVL	$-24, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn23999(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	92(SP), R8;MOVBLZX	(DX)(R8*1), R8;BTL	$2, R8;JCS	ao;XORL	AX, AX;JMP	ap;ao:;MOVL	76(SP), SI;ADDL	$44, SI;MOVL	(SI)(DX*1), CX
+MOVL	l0+8(FP), BX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p157·Fn23855(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), DX;ap:;MOVL	88(SP), CX;LEAL	44(CX), BX;MOVL	AX, (DX)(BX*1);MOVL	76(SP), BX;LEAL	48(BX), SI;MOVL	(DX)(SI*1), SI;LEAL	48(CX), DI;MOVL	SI, (DX)(DI*1);ADDL	$52, BX;MOVBLZX	(DX)(BX*1), BX;LEAL	52(CX), SI;MOVB	BL, (DX)(SI*1);MOVL	84(SP), AX
+MOVL	l1+12(FP), CX
+MOVQ	DX, SI;MOVL	88(SP), DX;JMP	ar;aq:;XORL	DX, DX;ar:;LEAL	32(AX), BX;MOVL	DX, (SI)(BX*1);ADDL	$40, CX;MOVQ	(SI)(CX*1), CX;LEAL	40(AX), DX;MOVQ	CX, (SI)(DX*1)
+MOVL AX, r0+16(FP)
+RET
+
+TEXT ·Fn23995(SB), $72-20
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVQ	32(AX), CX;LEAL	8(BX), DX;MOVL	(DX)(CX*1), DX;MOVL	DX, SI;ANDL	$24, DX;MOVBLZX	Popcnt(SB), DI;TESTL	DI, DI;JEQ	a0;POPCNTL	DX, DX;JMP	a1;a0:
+MOVL	BX, l0+8(FP)
+MOVQ	CX, 56(SP);MOVL	SI, 52(SP);MOVL	DX, AX;MOVL AX, (SP);CALL ·gcasmBitsOnesCount32(SB);MOVQ 8(SP), AX;MOVQ	56(SP), CX
+MOVL	l0+8(FP), BX
+MOVL	52(SP), SI;MOVQ	AX, DX
+MOVQ	m+0(FP), AX
+a1:;LEAL	(DX)(DX*1), DI;TESTL	$7, SI;JEQ	a4;BTL	$0, SI;JCC	ac;LEAL	20(BX), R8;MOVL	(R8)(CX*1), R8;TESTL	R8, R8;JEQ	ac;LEAL	16(BX), DI;MOVL	(DI)(CX*1), DI;BTL	$0, DI;JCC	a2;ADDL	$7, DI;JMP	a3;a2:;LEAL	16(BX), DI;a3:;LEAL	(R8)(DX*2), DX;SHLL	$2, R8;JMP	af;a4:;LEAL	4(BX), DX;MOVBLZX	(CX)(DX*1), SI;LEAL	12(BX), R8;BTL	$0, SI;JCS	a7;TESTL	DI, DI;JNE	a5;MOVL	R8, DX;MOVL	(DX)(CX*1), DX;TESTL	DX, DX;JEQ	a6;a5:;MOVL	R8, DX;MOVL	DI, (CX)(DX*1);JMP	ab;a6:;XORL	DI, DI;JMP	ab;a7:;MOVL	R8, 44(SP);MOVL	DI, 48(SP);MOVL	(DX)(CX*1), CX;LEAL	3(CX), DX;TESTL	$1, CX;MOVL	$34717500, BX;CMOVLNE	DX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn30965(SB);MOVLQSX 16(SP), AX;MOVL	48(SP), CX;ADDL	AX, CX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), DX;TESTL	CX, CX;JNE	a8;MOVL	44(SP), BX;MOVL	BX, SI;MOVL	(SI)(DX*1), SI;TESTL	SI, SI;JEQ	aa;JMP	a9;a8:;MOVL	44(SP), BX;a9:;MOVL	BX, BX;MOVL	CX, (DX)(BX*1);aa:;MOVL	CX, DI;ab:;MOVL	DI, AX
+MOVL AX, r0+16(FP)
+RET
+ac:;BTL	$1, SI;JCC	ad;LEAL	28(BX), DX;MOVL	(DX)(CX*1), DX;ANDL	$-4, DX;LEAL	4(DX), R8;MOVL	(R8)(CX*1), R8;ADDL	$11, DX;ADDQ	CX, DX;MOVBQSX	(DX), DX;TESTL	DX, DX;CMOVLLT	R8, DX;MOVL	DX, R8;LEAQ	(R8)(R8*1), R8;LEAQ	1(R8), R8;BSRQ	R8, R8;ADDQ	$-32, R8;NEGQ	R8;NEGL	R8;LEAL	(R8)(R8*8), R8;LEAL	352(R8), R8;SHRL	$6, R8;ADDL	R8, DX;LEAL	(DI)(DX*1), DI;LEAL	1(DI), DI;ad:;BTL	$2, SI;JCC	a4;LEAL	32(BX), DX;ADDQ	CX, DX;MOVLQSX	(DX), DX;BSRQ	DX, DX;MOVQ	$-1, SI;CMOVQEQ	SI, DX;ADDQ	$-63, DX;NEGQ	DX;NEGL	DX;LEAL	(DX)(DX*8), DX;LEAL	640(DX), DX;SHRL	$6, DX;LEAL	(DI)(DX*1), DI;LEAL	1(DI), DI;JMP	a4;ae:;MOVL	DI, R9;MOVL	(R9)(CX*1), R9;LEAL	4(R9), R10;MOVL	(R10)(CX*1), R10;ADDL	$11, R9;ADDQ	CX, R9;MOVBQSX	(R9), R9;ADDL	$4, DI;ADDL	$-4, R8;TESTL	R9, R9;CMOVLLT	R10, R9;MOVL	R9, R10;LEAQ	(R10)(R10*1), R10;LEAQ	1(R10), R10;BSRQ	R10, R10;ADDQ	$-32, R10;NEGQ	R10;NEGL	R10;LEAL	(R10)(R10*8), R10;LEAL	352(R10), R10;SHRL	$6, R10;ADDL	R10, R9;ADDL	R9, DX;af:;TESTL	R8, R8;JNE	ae;MOVL	DX, DI;JMP	ac
+
+TEXT ·Fn242(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 96(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a8;MOVL	64(AX), R8;LEAL	-16(R8), R9;MOVL	R9, 64(AX);LEAL	2(CX), R9;MOVBLZX	(DX)(R9*1), R9;CMPL	R9, $14;JNE	a6;LEAL	24(CX), R9;MOVL	(DX)(R9*1), BX;TESTL	BX, BX;JEQ	a5;MOVL	R8, 52(SP);LEAL	-4(R8), SI;MOVL	CX, (DX)(SI*1);LEAL	-4(R8), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn29432(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	96(SP), CX;MOVL	56(SP), SI;MOVL	52(SP), R8;a5:;LEAL	32(CX), R9;MOVL	(R9)(DX*1), R9;JMP	a7;a6:;XORL	R9, R9;a7:;MOVL	R8, 64(AX);LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	R9, DI;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	60(SP), AX;JMP	a9;a8:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 64(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	64(SP), AX;a9:;MOVL	AX, 72(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn24889(SB), $112-20
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;LEAL	-48(SI), R8;MOVL	R8, 64(AX);LEAL	12(BX), R9;MOVL	(R9)(DX*1), R9;LEAL	16(BX), R10;MOVL	(DX)(R10*1), DX;CMPL	DX, R9;JNE	a0;XORL	CX, CX;JMP	aa;a0:
+MOVQ	AX, m+0(FP)
+MOVL	BX, l0+8(FP)
+MOVL	SI, 56(SP);MOVL	R8, 76(SP);LEAL	-24(SI), DX;MOVL	BX, CX;XORL	DI, DI;MOVL	DX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn24869(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	56(SP), SI;LEAL	-24(SI), R8;MOVQ	(R8)(DX*1), R8;LEAL	-16(SI), R9;MOVQ	R8, (DX)(R9*1);MOVQ	$-4294967296, R10;ANDQ	R8, R10;MOVQ	$25769803776, R8;CMPQ	R8, R10;JEQ	a1;XORL	CX, CX;JMP	aa;a1:;MOVL	R9, 92(SP);LEAL	-4(SI), R8;MOVL	R8, 88(SP);MOVL	$6, (DX)(R8*1);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVL	$33847830, (DX)(R8*1);MOVQ	(R8)(DX*1), R8;LEAL	-40(SI), R9;MOVQ	R8, (DX)(R9*1);LEAL	-16(SI), R8;LEAL	-40(SI), R9;MOVL	R8, R8;MOVQ	R8, 96(SP);MOVL	(R8)(DX*1), BX;MOVL	R9, R8;MOVL	(R8)(DX*1), CX;LEAL	-36(SI), R8;MOVL	(R8)(DX*1), R8;MOVL	R8, 72(SP);ADDL	$-12, SI;MOVL	SI, 80(SP);MOVL	(SI)(DX*1), DI;MOVL	DI, 68(SP);CMPL	DI, R8;MOVL	DI, DX;CMOVLHI	R8, DX;MOVL	DX, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn45831(SB);MOVLQSX 24(SP), AX;TESTL	AX, AX;JEQ	a2;MOVL	AX, DI;JMP	a4;a2:;MOVL	68(SP), DX;MOVL	72(SP), SI;CMPL	DX, SI;JNE	a3;XORL	DI, DI;JMP	a4;a3:;MOVL	$1, DI;MOVL	$-1, DX;CMOVLCS	DX, DI;a4:;TESTL	DI, DI;JEQ	a5
+MOVQ	m+0(FP), AX
+MOVL	56(SP), SI;XORL	CX, CX;JMP	aa;a5:;MOVL	56(SP), BX;ADDL	$-32, BX
+MOVQ	m+0(FP), AX
+MOVL	l0+8(FP), CX
+MOVL	$1, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn24869(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	56(SP), SI;LEAL	-32(SI), R8;MOVQ	(R8)(DX*1), R8;MOVL	92(SP), R9;MOVQ	R8, (DX)(R9*1);MOVQ	$-4294967296, R9;ANDQ	R9, R8;MOVQ	$17179869184, R9;CMPQ	R9, R8;JEQ	a6;XORL	CX, CX;JMP	aa;a6:;MOVL	88(SP), R8;MOVL	$4, (DX)(R8*1);MOVL	84(SP), R8;MOVL	$33881686, (DX)(R8*1);MOVQ	(R8)(DX*1), R8;MOVL	76(SP), R9;MOVL	R9, R9;MOVQ	R8, (DX)(R9*1);MOVQ	96(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	(R9)(DX*1), CX;ADDL	$-44, SI;MOVL	(SI)(DX*1), SI;MOVL	SI, 64(SP);MOVL	80(SP), R8;MOVL	(R8)(DX*1), DI;MOVL	DI, 60(SP);CMPL	DI, SI;MOVL	DI, DX;CMOVLHI	SI, DX;MOVL	DX, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn45831(SB);MOVLQSX 24(SP), AX;TESTL	AX, AX;JEQ	a7;MOVL	AX, CX;JMP	a9;a7:;MOVL	60(SP), CX;MOVL	64(SP), DX;CMPL	CX, DX;JNE	a8;XORL	CX, CX;JMP	a9;a8:;MOVL	$1, CX;MOVL	$-1, DX;CMOVLCS	DX, CX;a9:;TESTL	CX, CX;SETEQ	CL;MOVBLZX	CL, CX
+MOVQ	m+0(FP), AX
+MOVL	56(SP), SI;aa:;MOVL	SI, 64(AX);MOVL	CX, AX
+MOVL AX, r0+16(FP)
+RET
+
+TEXT ·Fn259(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 96(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a8;MOVL	64(AX), R8;LEAL	-16(R8), R9;MOVL	R9, 64(AX);LEAL	2(CX), R9;MOVBLZX	(DX)(R9*1), R9;ANDL	$254, R9;CMPL	R9, $10;JNE	a6;LEAL	24(CX), R9;MOVL	(DX)(R9*1), BX;TESTL	BX, BX;JEQ	a5;MOVL	R8, 52(SP);LEAL	-4(R8), SI;MOVL	CX, (DX)(SI*1);LEAL	-4(R8), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn29432(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	96(SP), CX;MOVL	56(SP), SI;MOVL	52(SP), R8;a5:;LEAL	32(CX), R9;MOVL	(R9)(DX*1), R9;JMP	a7;a6:;XORL	R9, R9;a7:;MOVL	R8, 64(AX);LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	R9, DI;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	60(SP), AX;JMP	a9;a8:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 64(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	64(SP), AX;a9:;MOVL	AX, 72(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn26034(SB), $120-16
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;LEAL	4(BX), SI;MOVL	(SI)(DX*1), R8;BTL	$0, R8;JCC	a0;LEAL	-1(R8), R9;MOVL	R9, R9;MOVL	(R9)(DX*1), R8;a0:
+MOVQ	AX, m+0(FP)
+LEAL	8(CX), R9;MOVL	(R9)(DX*1), R9;TESTL	R9, R9;JEQ	b1
+MOVL	BX, l0+8(FP)
+MOVL	CX, l1+12(FP)
+MOVL	R9, 68(SP);MOVL	R8, 76(SP);BTL	$0, R9;JCC	a4;LEAL	16(CX), R10;MOVL	(R10)(DX*1), R10;MOVL	R10, R11;ANDL	$-4, R10;MOVL	64(AX), R12;LEAL	-32(R12), R13;MOVL	R13, 64(AX);LEAL	4(R10), R13;MOVL	(R13)(DX*1), R13;LEAL	11(R10), R15;ADDQ	DX, R15;MOVBQSX	(R15), R15;ANDL	$-4, R11;MOVL	(R11)(DX*1), R11;MOVL	(SI)(DX*1), DI;TESTL	R15, R15;CMOVLLT	R13, R15;CMOVLLT	R11, R10;BTL	$0, DI;JCC	a1;LEAL	-1(DI), R11;MOVL	R11, R11;MOVL	(R11)(DX*1), DI;a1:;MOVL	SI, 108(SP);MOVL	R12, 92(SP);LEAL	16(BX), R11;LEAL	-12(R12), R13;MOVL	R15, (DX)(R13*1);LEAL	-16(R12), R13;MOVL	R10, (DX)(R13*1);MOVL	R11, R10;MOVL	(R10)(DX*1), R10;TESTL	$3, R10;JNE	a2;MOVQ	(R13)(DX*1), SI;LEAL	-8(R12), R8;MOVQ	SI, (DX)(R8*1);LEAL	-24(R12), R8;MOVQ	SI, (DX)(R8*1);LEAL	-24(R12), CX;MOVL	R11, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30998(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;JMP	a3;a2:;ANDL	$-4, R10;LEAL	-16(R12), CX;MOVL	R10, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn19354(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;a3:;MOVL	92(SP), SI;MOVL	SI, 64(AX)
+MOVL	l1+12(FP), CX
+MOVL	l0+8(FP), BX
+MOVL	108(SP), SI;MOVL	76(SP), R8;MOVL	68(SP), R9;a4:;BTL	$1, R9;JCC	a8;LEAL	20(CX), R10;MOVL	(DX)(R10*1), R10;MOVL	R10, R11;ANDL	$-4, R10;MOVL	64(AX), R12;LEAL	-32(R12), R13;MOVL	R13, 64(AX);LEAL	4(R10), R13;MOVL	(DX)(R13*1), R13;LEAL	11(R10), R15;ADDQ	DX, R15;MOVBQSX	(R15), R15;ANDL	$-4, R11;MOVL	(DX)(R11*1), R11;MOVL	(DX)(SI*1), SI;TESTL	R15, R15;CMOVLLT	R13, R15;CMOVLLT	R11, R10;BTL	$0, SI;JCC	a5;LEAL	-1(SI), R11;MOVL	R11, R11;MOVL	(DX)(R11*1), SI;a5:;MOVL	R12, 88(SP);LEAL	20(BX), R11;LEAL	-12(R12), R13;MOVL	R15, (DX)(R13*1);LEAL	-16(R12), R13;MOVL	R10, (DX)(R13*1);MOVL	R11, R10;MOVL	(DX)(R10*1), R10;TESTL	$3, R10;JNE	a6;MOVQ	(DX)(R13*1), R8;LEAL	-8(R12), R9;MOVQ	R8, (DX)(R9*1);LEAL	-24(R12), R9;MOVQ	R8, (DX)(R9*1);LEAL	-24(R12), CX;MOVL	R11, BX;MOVL	SI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30998(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;JMP	a7;a6:;ANDL	$-4, R10;LEAL	-16(R12), CX;MOVL	R10, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn19354(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;a7:;MOVL	88(SP), SI;MOVL	SI, 64(AX)
+MOVL	l1+12(FP), CX
+MOVL	l0+8(FP), BX
+MOVL	76(SP), R8;MOVL	68(SP), R9;a8:;BTL	$2, R9;JCC	b0;LEAL	24(CX), SI;LEAL	24(BX), DI;MOVL	(DX)(DI*1), R10;MOVL	(DX)(SI*1), DX;TESTL	R10, R10;JNE	ay;MOVL	DX, 80(SP);MOVL	DI, 108(SP);TESTL	R8, R8;JEQ	a9;MOVL	R8, BX;MOVL	$80, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn21641(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;JMP	aa;a9:;MOVL	$80, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), SI;MOVQ	CX, DX;aa:;MOVL	AX, 84(SP);MOVL	AX, R8;MOVL	$36357056, (SI)(R8*1);LEAL	4(AX), R8;MOVL	76(SP), CX;MOVL	CX, (SI)(R8*1);MOVL	80(SP), BX;LEAL	4(BX), R8;MOVL	R8, 104(SP);MOVL	(SI)(R8*1), R9;BTL	$0, R9;JCC	ab;LEAL	4(AX), BX;LEAL	3(R9), CX;MOVQ	DX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn30619(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), SI;MOVL	84(SP), AX;MOVL	76(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	80(SP), BX;MOVL	104(SP), R8;ab:;LEAL	8(AX), R9;MOVL	$36885016, (SI)(R9*1);LEAL	12(BX), R9;MOVL	(SI)(R9*1), R9;LEAL	24(AX), R10;MOVQ	$-68719476736, R11;MOVQ	R11, (SI)(R10*1);LEAL	16(AX), R10;MOVQ	$0, (SI)(R10*1);LEAL	12(AX), R10;MOVL	R10, 100(SP);MOVL	R9, (SI)(R10*1);LEAL	24(BX), R9;MOVL	(SI)(R9*1), SI;TESTL	SI, SI;JEQ	ac;LEAL	20(AX), SI;LEAL	20(BX), R8;MOVQ	DX, AX;MOVL	SI, BX;MOVL	CX, DI;MOVL	R8, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn44517(SB);MOVL	76(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	80(SP), BX;ac:;ADDL	$32, BX;MOVQ	DX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn21185(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	84(SP), BX;LEAL	32(BX), DI;MOVL	AX, (SI)(DI*1);MOVL	104(SP), DI;MOVL	(DI)(SI*1), DI;BTL	$0, DI;JCC	ad;LEAL	-1(DI), R9;MOVL	R9, R9;MOVL	(R9)(SI*1), DI;ad:;LEAL	8(BX), R9;MOVL	80(SP), SI;ADDL	$8, SI;MOVQ	DX, AX;MOVL	76(SP), CX;MOVL	DI, R8;MOVL	BX, DI;MOVL	R9, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);MOVL R8, 24(SP);CALL Fn31039(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	100(SP), R9;MOVL	(R9)(DX*1), R9;MOVL	R9, 72(SP);BTL	$2, R9;JCS	ae;XORL	CX, CX;JMP	af;ae:;MOVL	80(SP), SI;ADDL	$36, SI;MOVL	(SI)(DX*1), CX;MOVL	76(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn44507(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	72(SP), R9;MOVQ	SI, DX;MOVL	AX, CX
+MOVQ	m+0(FP), AX
+af:;MOVL	84(SP), SI;LEAL	36(SI), DI;MOVL	CX, (DX)(DI*1);BTL	$3, R9;JCS	ag;XORL	CX, CX;JMP	ah;ag:;MOVL	80(SP), SI;ADDL	$40, SI;MOVL	(DX)(SI*1), CX;MOVL	76(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn44508(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	72(SP), R9;MOVQ	SI, DX;MOVL	AX, CX
+MOVQ	m+0(FP), AX
+MOVL	84(SP), SI;ah:;LEAL	40(SI), DI;MOVL	CX, (DX)(DI*1);BTL	$4, R9;JCS	ai;XORL	CX, CX;JMP	aj;ai:;MOVL	80(SP), SI;ADDL	$44, SI;MOVL	(DX)(SI*1), CX;MOVL	76(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn40702(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	72(SP), R9;MOVQ	SI, DX;MOVL	AX, CX
+MOVQ	m+0(FP), AX
+MOVL	84(SP), SI;aj:;LEAL	44(SI), DI;MOVL	CX, (DX)(DI*1);BTL	$5, R9;JCS	ak;XORL	CX, CX;JMP	al;ak:;MOVL	80(SP), SI;ADDL	$48, SI;MOVL	(DX)(SI*1), CX;MOVL	76(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn44509(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	72(SP), R9;MOVQ	SI, DX;MOVL	AX, CX
+MOVQ	m+0(FP), AX
+MOVL	84(SP), SI;al:;LEAL	48(SI), DI;MOVL	CX, (DX)(DI*1);BTL	$6, R9;JCS	am;XORL	CX, CX;JMP	an;am:;MOVL	80(SP), SI;ADDL	$52, SI;MOVL	(DX)(SI*1), CX;MOVL	76(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn44510(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	72(SP), R9;MOVQ	SI, DX;MOVL	AX, CX
+MOVQ	m+0(FP), AX
+MOVL	84(SP), SI;an:;LEAL	52(SI), DI;MOVL	CX, (DX)(DI*1);BTL	$7, R9;JCS	ao;XORL	CX, CX;JMP	ap;ao:;MOVL	80(SP), SI;ADDL	$56, SI;MOVL	(DX)(SI*1), CX;MOVL	76(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn44503(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	72(SP), R9;MOVQ	SI, DX;MOVL	AX, CX
+MOVQ	m+0(FP), AX
+MOVL	84(SP), SI;ap:;LEAL	56(SI), DI;MOVL	CX, (DX)(DI*1);BTL	$8, R9;JCS	aq;XORL	CX, CX;JMP	ar;aq:;MOVL	80(SP), SI;ADDL	$60, SI;MOVL	(DX)(SI*1), CX;MOVL	76(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn44511(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	72(SP), R9;MOVQ	SI, DX;MOVL	AX, CX
+MOVQ	m+0(FP), AX
+MOVL	84(SP), SI;ar:;LEAL	60(SI), DI;MOVL	CX, (DX)(DI*1);BTL	$9, R9;JCS	as;XORL	CX, CX;JMP	at;as:;MOVL	80(SP), SI;ADDL	$64, SI;MOVL	(DX)(SI*1), CX;MOVL	76(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn44512(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	72(SP), R9;MOVQ	SI, DX;MOVL	AX, CX
+MOVQ	m+0(FP), AX
+MOVL	84(SP), SI;at:;LEAL	64(SI), DI;MOVL	CX, (DX)(DI*1);BTL	$10, R9;JCS	au;XORL	CX, CX;JMP	av;au:;MOVL	80(SP), SI;ADDL	$68, SI;MOVL	(DX)(SI*1), CX;MOVL	76(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn44513(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	72(SP), R9;MOVQ	SI, DX;MOVL	AX, CX
+MOVQ	m+0(FP), AX
+MOVL	84(SP), SI;av:;LEAL	68(SI), DI;MOVL	CX, (DX)(DI*1);BTL	$11, R9;JCS	aw;XORL	CX, CX;JMP	ax;aw:;MOVL	80(SP), SI;ADDL	$72, SI;MOVL	(DX)(SI*1), CX;MOVL	76(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn44514(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVQ	SI, DX;MOVL	AX, CX
+MOVQ	m+0(FP), AX
+MOVL	84(SP), SI;ax:;LEAL	72(SI), DI;MOVL	CX, (DX)(DI*1);MOVL	80(SP), DI;ADDL	$76, DI;MOVL	(DX)(DI*1), DI;LEAL	76(SI), R8;MOVL	DI, (DX)(R8*1);MOVL	108(SP), DI;MOVL	SI, (DX)(DI*1);JMP	az;ay:;MOVL	R10, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn44496(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;az:
+MOVL	l1+12(FP), CX
+MOVL	l0+8(FP), BX
+MOVL	68(SP), R9;b0:;BTL	$3, R9;JCC	b1;LEAL	28(CX), SI;MOVBLZX	(DX)(SI*1), SI;LEAL	28(BX), DI;MOVB	SIB, (DX)(DI*1);b1:;LEAL	8(BX), SI;ORL	R9, (DX)(SI*1);LEAL	4(CX), SI;MOVL	(DX)(SI*1), CX;BTL	$0, CX;JCC	b4;ADDL	$4, BX;MOVL	BX, SI;MOVL	(DX)(SI*1), DX;BTL	$0, DX;JCC	b2;ADDL	$3, DX;JMP	b3;b2:;MOVL	CX, 96(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn31298(SB);MOVLQSX 16(SP), AX;MOVL	96(SP), CX;MOVL	AX, DX
+MOVQ	m+0(FP), AX
+b3:;ADDL	$3, CX;MOVL	DX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn30947(SB);b4:
+RET
+
+TEXT ·Fn26254(SB), $56-12
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVQ	32(AX), DX;MOVL	64(AX), CX;LEAL	-16(CX), SI;MOVL	SI, 64(AX);LEAL	8(BX), SI;MOVL	(SI)(DX*1), SI;LEAL	12(BX), DI;MOVL	(DX)(DI*1), DI;CMPL	DI, SI;JNE	a0
+MOVQ	AX, m+0(FP)
+MOVL	BX, l0+8(FP)
+MOVL	CX, 36(SP);LEAL	-4(CX), SI;MOVL	$0, (DX)(SI*1);ADDL	$8, BX;MOVL	BX, 40(SP);ADDL	$-4, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn660(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	36(SP), CX;LEAL	-8(CX), SI;MOVL	SI, 44(SP);MOVL	$0, (DX)(SI*1)
+MOVL	l0+8(FP), BX
+XORL	DI, DI;JMP	a2;a0:;MOVL	CX, 64(AX)
+RET
+a1:;MOVL	(DX)(SI*1), DI;a2:;LEAL	4(BX), R8;MOVL	(DX)(R8*1), R8;CMPL	DI, R8;JCC	a0;MOVL	BX, R9;MOVL	(DX)(R9*1), R9;LEAL	(DI)(R9*1), R10;MOVL	R10, R10;MOVBLZX	(DX)(R10*1), R10;LEAL	1(DI), R11;CMPL	R10, $10;JEQ	a5;CMPL	R10, $13;JEQ	a3;MOVL	R11, (DX)(SI*1);JMP	a1;a3:;CMPL	R8, R11;JLS	a4;LEAL	(DI)(R9*1), R8;LEAL	1(R8), R8;MOVL	R8, R8;MOVBLZX	(DX)(R8*1), R8;ADDL	$2, DI;CMPL	R8, $10;CMOVLEQ	DI, R11;a4:;MOVL	R11, (DX)(SI*1);ADDL	$-8, CX;MOVL	40(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn660(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	36(SP), CX
+MOVL	l0+8(FP), BX
+MOVL	44(SP), SI;JMP	a1;a5:;MOVL	R11, (DX)(SI*1);ADDL	$-8, CX;MOVL	40(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn660(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	36(SP), CX
+MOVL	l0+8(FP), BX
+MOVL	44(SP), SI;JMP	a1
+
+TEXT ·Fn28393(SB), $104-16
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), BX;MOVL	BX, 56(SP);LEAL	-48(BX), SI;MOVL	SI, 64(AX);LEAL	-12(BX), SI;MOVL	SI, 92(SP);MOVL	$0, (DX)(SI*1);LEAL	-16(BX), SI;MOVL	CX, (DX)(SI*1);LEAL	-4(BX), SI;MOVB	$0, (DX)(SI*1);LEAL	60(CX), SI;MOVL	(SI)(DX*1), SI;LEAL	-8(BX), DI;MOVL	DI, 88(SP);SHRL	$1, SI;MOVL	SI, (DX)(DI*1);ADDL	$-16, BX;MOVL	BX, 76(SP);ADDL	$80, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn28166(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 84(SP);ADDL	$-32, SI;MOVL	SI, 80(SP);MOVL	SI, 64(AX);MOVL	92(SP), SI;MOVL	(SI)(DX*1), BX;MOVL	88(SP), SI;MOVL	(SI)(DX*1), CX;MOVL	$33813967, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn21354(SB);MOVLQSX 24(SP), AX;MOVL	56(SP), BX;LEAL	-36(BX), DX
+MOVQ	m+0(FP), SI
+MOVQ	32(SI), DI;TESTL	AX, AX;JNE	a1;MOVL	92(SP), CX;MOVL	(CX)(DI*1), R8;LEAL	1(R8), R9;MOVL	R9, (DI)(CX*1);MOVL	76(SP), R9;MOVL	R9, R10;MOVL	(DI)(R10*1), R10;LEAL	64(R10), R11;LEAL	60(R10), R12;MOVL	(DI)(R12*1), R12;MOVL	(R11)(DI*1), R11;BTL	$0, R12;JCS	a0;LEAL	64(R10), R11;a0:;LEAL	(R11)(R8*4), R8;MOVL	R8, R8;MOVL	(R8)(DI*1), R8;MOVL	DX, R10;MOVL	$1, (DI)(R10*1)
+MOVL	l1+12(FP), R10
+LEAL	84(R10), R11;MOVL	R11, R11;MOVL	R8, (DI)(R11*1);JMP	a2;a1:;MOVL	DX, 72(SP);MOVL	84(SP), BX;LEAL	-20(BX), DX;MOVL	$33732818, (DI)(DX*1);LEAL	-24(BX), DX;MOVL	$373, (DI)(DX*1);MOVQ	(DI)(DX*1), DX;MOVL	80(SP), CX;MOVL	CX, R8;MOVQ	DX, (DI)(R8*1);ADDL	$-16, BX;MOVL	BX, 68(SP);MOVL	AX, DI;MOVQ	SI, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn40473(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	68(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn5163(SB)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn4628(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DI;MOVL	72(SP), DX;MOVL	56(SP), BX;MOVQ	AX, SI;a2:;MOVL	84(SP), CX;MOVL	CX, 64(SI);LEAL	-20(BX), CX;MOVL	$0, (DI)(CX*1);LEAL	-24(BX), CX;MOVL	$33733128, (DI)(CX*1);LEAL	-28(BX), CX;MOVL	$12599, (DI)(CX*1);LEAL	-32(BX), CX;LEAL	-36(BX), R8;MOVL	(R8)(DI*1), R9;MOVL	R9, 64(SP);MOVL	R9, (DI)(CX*1);MOVL	$55, (DI)(R8*1);MOVQ	SI, AX;MOVL	DX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn80(SB);MOVLQSX 16(SP), AX;MOVL	64(SP), CX;CMPL	CX, $1;JEQ	a3;MOVL	56(SP), CX;ADDL	$-32, CX;MOVL	CX, 60(SP)
+MOVQ	m+0(FP), AX
+MOVL	l0+8(FP), BX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn5163(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn4628(SB);JMP	a8;a3:;MOVL	56(SP), BX;ADDL	$-32, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn4628(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), CX;MOVL	92(SP), DX;MOVL	(DX)(CX*1), SI;MOVL	88(SP), DI;MOVL	(DI)(CX*1), DI;CMPL	DI, SI;JGT	a4;MOVL	76(SP), DI;JMP	a7;a4:;MOVL	76(SP), DI;MOVL	DI, R8;MOVL	(CX)(R8*1), R8;LEAL	64(R8), R9;LEAL	60(R8), R10;MOVBLZX	(CX)(R10*1), R11;MOVL	(R9)(CX*1), R12;ADDL	$64, R8;BTL	$0, R11;JCS	a5;MOVL	R8, R12;a5:;LEAL	(R12)(SI*4), R11;MOVL	R11, R11;MOVL	(CX)(R11*1), R11;ADDL	$4, R11;MOVL	(R11)(CX*1), R11;CMPL	R11, $156;JNE	a7;LEAL	1(SI), R11;MOVL	R11, (CX)(DX*1);MOVL	(CX)(R10*1), DX;MOVL	(R9)(CX*1), R9;BTL	$0, DX;JCS	a6;MOVL	R8, R9;a6:;LEAL	(R9)(SI*4), DX;MOVL	DX, DX;MOVL	(DX)(CX*1), DX
+MOVL	l1+12(FP), SI
+ADDL	$88, SI;MOVL	SI, SI;MOVL	DX, (CX)(SI*1);a7:
+MOVL	l0+8(FP), BX
+MOVL	DI, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn5162(SB);a8:;MOVL	56(SP), AX
+MOVQ	m+0(FP), CX
+MOVL	AX, 64(CX)
+RET
+
+TEXT ·Fn28431(SB), $104-16
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-48(SI), DI;MOVL	DI, 64(AX);LEAL	-12(SI), DI;MOVL	DI, 92(SP);MOVL	$0, (DX)(DI*1);LEAL	-4(SI), R8;MOVB	$0, (DX)(R8*1);LEAL	-16(SI), R8;MOVL	CX, (DX)(R8*1);LEAL	60(CX), R8;MOVL	(R8)(DX*1), R8;LEAL	-8(SI), R9;MOVL	R9, 88(SP);SHRL	$1, R8;MOVL	R8, (DX)(R9*1);MOVL	(DI)(DX*1), R8;MOVL	(R9)(DX*1), R10;LEAL	-16(SI), R11;CMPL	R10, R8;JLE	a2;MOVL	R11, R10;MOVL	(DX)(R10*1), R10;LEAL	64(R10), R12;LEAL	60(R10), R13;MOVBLZX	(DX)(R13*1), R15;MOVL	(R12)(DX*1), BX;ADDL	$64, R10;BTL	$0, R15;JCS	a0;MOVL	R10, BX;a0:;LEAL	(BX)(R8*4), R15;MOVL	R15, R15;MOVL	(R15)(DX*1), R15;ADDL	$4, R15;MOVL	(R15)(DX*1), R15;CMPL	R15, $438;JNE	a2;LEAL	1(R8), R15;MOVL	R15, (DX)(DI*1);MOVL	(DX)(R13*1), R13;MOVL	(R12)(DX*1), R12;BTL	$0, R13;JCS	a1;MOVL	R10, R12;a1:;LEAL	(R12)(R8*4), R8;MOVL	R8, R8;MOVL	(R8)(DX*1), R8;LEAL	80(CX), R10;MOVL	R10, R10;MOVL	R8, (DX)(R10*1);a2:
+MOVQ	AX, m+0(FP)
+MOVL	CX, l1+12(FP)
+MOVL	R11, 80(SP);ADDL	$88, CX;MOVL	R11, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn28166(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 84(SP);ADDL	$-32, SI;MOVL	SI, 76(SP);MOVL	SI, 64(AX);MOVL	92(SP), SI;MOVL	(SI)(DX*1), BX;MOVL	88(SP), SI;MOVL	(SI)(DX*1), CX;MOVL	$33813967, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn21354(SB);MOVLQSX 24(SP), AX;MOVL	56(SP), BX;LEAL	-36(BX), DX
+MOVQ	m+0(FP), SI
+MOVQ	32(SI), DI;TESTL	AX, AX;JNE	a4;MOVL	92(SP), CX;MOVL	(CX)(DI*1), R8;LEAL	1(R8), R9;MOVL	R9, (DI)(CX*1);MOVL	80(SP), CX;MOVL	CX, R9;MOVL	(DI)(R9*1), R9;LEAL	64(R9), R10;LEAL	60(R9), R11;MOVL	(DI)(R11*1), R11;MOVL	(R10)(DI*1), R10;BTL	$0, R11;JCS	a3;LEAL	64(R9), R10;a3:;LEAL	(R10)(R8*4), R8;MOVL	R8, R8;MOVL	(DI)(R8*1), R8;MOVL	DX, R9;MOVL	$1, (DI)(R9*1)
+MOVL	l1+12(FP), R9
+ADDL	$84, R9;MOVL	R9, R9;MOVL	R8, (DI)(R9*1);JMP	a5;a4:;MOVL	DX, 72(SP);MOVL	84(SP), BX;LEAL	-20(BX), DX;MOVL	$33732818, (DI)(DX*1);LEAL	-24(BX), DX;MOVL	$373, (DI)(DX*1);MOVQ	(DI)(DX*1), DX;MOVL	76(SP), CX;MOVL	CX, R8;MOVQ	DX, (DI)(R8*1);ADDL	$-16, BX;MOVL	BX, 68(SP);MOVL	AX, DI;MOVQ	SI, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn40473(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	68(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn5163(SB)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn4628(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DI;MOVL	72(SP), DX;MOVL	56(SP), BX;MOVQ	AX, SI;a5:;MOVL	84(SP), CX;MOVL	CX, 64(SI);LEAL	-20(BX), CX;MOVL	$0, (DI)(CX*1);LEAL	-24(BX), CX;MOVL	$33733128, (DI)(CX*1);LEAL	-28(BX), CX;MOVL	$14146, (DI)(CX*1);LEAL	-32(BX), CX;LEAL	-36(BX), R8;MOVL	(R8)(DI*1), R9;MOVL	R9, 64(SP);MOVL	R9, (DI)(CX*1);MOVL	$55, (DI)(R8*1);MOVQ	SI, AX;MOVL	DX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn80(SB);MOVLQSX 16(SP), AX;MOVL	64(SP), CX;CMPL	CX, $1;JEQ	a6;MOVL	56(SP), CX;ADDL	$-32, CX;MOVL	CX, 60(SP)
+MOVQ	m+0(FP), AX
+MOVL	l0+8(FP), BX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn5163(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn4628(SB);JMP	a7;a6:;MOVL	56(SP), BX;ADDL	$-32, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn4628(SB)
+MOVQ	m+0(FP), AX
+MOVL	l0+8(FP), BX
+MOVL	80(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn5162(SB);a7:;MOVL	56(SP), AX
+MOVQ	m+0(FP), CX
+MOVL	AX, 64(CX)
+RET
+
+TEXT ·Fn28626(SB), $120-12
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;LEAL	-80(SI), DI;MOVL	DI, 64(AX);LEAL	25(BX), R8;MOVB	$0, (DX)(R8*1);LEAL	32(BX), R8;MOVL	(R8)(DX*1), R8;LEAL	4(R8), R9;LEAL	11(R8), R10;LEAQ	(R10)(DX*1), R11;MOVBQSX	(R11), R11;MOVL	(R9)(DX*1), R12;TESTL	R11, R11;JLT	a0;MOVL	R11, R12;a0:;MOVL	R8, 68(SP);MOVL	R9, 92(SP);MOVL	R10, 88(SP);TESTL	R12, R12;JEQ	a2;MOVL	R8, R13;MOVL	(R13)(DX*1), R13;TESTL	R11, R11;JLT	a1;MOVL	R8, R13;a1:;LEAL	(R13)(R12*1), R11;LEAL	-1(R11), R11;MOVL	R11, R11;MOVBLZX	(R11)(DX*1), R11;CMPL	R11, $10;JNE	a3;a2:;LEAL	16(BX), R11;MOVL	(DX)(R11*1), R11;LEAL	23(BX), R12;ADDQ	DX, R12;MOVBQSX	(R12), R12;TESTL	R12, R12;MOVL	R12, R13;CMOVLLT	R11, R12;TESTL	R12, R12;JNE	a4;JMP	af;a3:;LEAL	23(BX), R13;LEAL	16(BX), R15;MOVBLZX	(R13)(DX*1), R12;MOVL	(DX)(R15*1), R11;MOVL	R12, R13;a4:
+MOVQ	AX, m+0(FP)
+MOVL	BX, l0+8(FP)
+MOVL	SI, 72(SP);LEAL	-36(SI), R8;MOVL	R8, 84(SP);LEAL	12(BX), R9;LEAL	12(BX), R10;MOVL	R10, 64(SP);LEAL	-40(SI), R12;ADDL	$-76, SI;MOVL	SI, 80(SP);MOVL	DI, DI;MOVQ	DI, 96(SP);MOVBQSX	R13B, R15;TESTL	R15, R15;CMOVLLT	R11, R13;MOVL	R13, (DX)(R8*1);MOVL	(R9)(DX*1), R9;CMOVLLT	R9, R10;MOVL	R10, (DX)(R12*1);MOVL	$1, (DX)(SI*1);MOVL	$34412020, (DX)(DI*1);MOVL	(R8)(DX*1), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn41693(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	92(SP), DI;MOVL	(DI)(SI*1), DI;MOVL	88(SP), R8;LEAQ	(SI)(R8*1), R9;MOVBQSX	(R9), R9;TESTL	R9, R9;MOVL	R9, R10;CMOVLLT	DI, R9;LEAL	-2147483638(R9), DI;NEGL	DI;CMPL	AX, DI;JHI	ag;MOVL	68(SP), BX;LEAL	8(BX), DI;LEAL	(AX)(R9*1), CX;MOVL	(DI)(SI*1), SI;TESTL	R10, R10;JGE	a5;ANDL	$2147483647, SI;DECL	SI;JMP	a6;a5:;MOVL	$10, SI;a6:;MOVL	R9, 56(SP);MOVL	CX, 60(SP);CMPL	SI, CX;JCC	a9;LEAL	-2147483638(SI), DI;NEGL	DI;CMPL	SI, DI;JHI	a7;ADDL	SI, SI;CMPL	SI, CX;JLS	a9;JMP	a8;a7:;MOVL	$2147483638, SI;a8:;MOVQ	DX, AX;MOVL	SI, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn45235(SB);MOVL	60(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	68(SP), BX;MOVL	88(SP), R8;MOVL	56(SP), R9;a9:;CMPL	CX, $2147483639;JCS	aa;MOVQ	DX, AX;MOVL	$33743534, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn19268(SB);CALL Hp1(SB);JMP	ai;aa:;MOVQ	DX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn19383(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	68(SP), BX;MOVL	BX, SI;MOVL	(DX)(SI*1), SI;MOVL	88(SP), DI;ADDQ	DX, DI;MOVBQSX	(DI), DI;MOVL	84(SP), R8;MOVL	(R8)(DX*1), R8;TESTL	DI, DI;MOVL	BX, DI;CMOVLLT	SI, DI;MOVL	56(SP), SI;ADDL	DI, SI;TESTL	R8, R8;JEQ	ab;MOVQ	DX, 104(SP);MOVL	SI, 76(SP);MOVL	R8, 52(SP);MOVL	72(SP), R9;ADDL	$-40, R9;MOVL	R9, R9;MOVL	(R9)(DX*1), CX;MOVL	SI, BX;MOVL	R8, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Hp2(SB)
+MOVQ	m+0(FP), AX
+MOVQ	104(SP), DX;MOVL	68(SP), BX;MOVL	76(SP), SI;MOVL	52(SP), R8;ab:;MOVL	80(SP), R9;MOVL	(R9)(DX*1), DI;TESTL	DI, DI;JEQ	ac;MOVQ	96(SP), R9;MOVL	(R9)(DX*1), CX;LEAL	(SI)(R8*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Hp2(SB)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;ac:;MOVL	60(SP), CX;MOVL	$-1, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL ·Fn19384(SB)
+MOVL	l0+8(FP), DX
+LEAL	23(DX), SI
+MOVQ	m+0(FP), R8
+MOVQ	32(R8), R9;LEAQ	(R9)(SI*1), R10;MOVBQSX	(R10), R10;TESTL	R10, R10;JGE	ad;MOVL	64(SP), AX;MOVL	AX, AX;MOVL	(R9)(AX*1), AX;MOVB	$0, (R9)(AX*1);LEAL	16(DX), AX;MOVL	$0, (R9)(AX*1);JMP	ae;ad:;MOVB	$0, (R9)(SI*1);MOVL	64(SP), AX;MOVL	AX, AX;MOVB	$0, (R9)(AX*1);ae:;MOVQ	R8, AX;MOVL	72(SP), SI;af:;MOVL	SI, 64(AX)
+RET
+ag:;MOVQ	DX, AX;MOVL	$33743565, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn19268(SB);CALL Hp1(SB);ah:;XCHGL	AX, AX;JMP	ah;ai:;JMP	ai
+
+TEXT ·Fn28680(SB), $112-20
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 60(SP);LEAL	-48(SI), R8;MOVL	R8, 64(AX);LEAL	-12(SI), R8;MOVL	R8, 92(SP);MOVL	$1, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 88(SP);MOVL	$34211789, (DX)(R9*1);MOVQ	(R9)(DX*1), R10;LEAL	-24(SI), R11;MOVQ	R10, (DX)(R11*1);MOVL	64(AX), R10;LEAL	-16(R10), R11;MOVL	R11, 64(AX);LEAL	-20(SI), R12;MOVL	(R12)(DX*1), R12;LEAL	4(BX), R13;MOVL	R13, 76(SP);TESTL	R12, R12;JNE	a0;LEAL	29(BX), R12;MOVBLZX	(R12)(DX*1), R12;BTL	$0, R12;JCS	a1;a0:;MOVL	R10, 56(SP);ADDL	$-24, SI;MOVL	SI, SI;MOVQ	(SI)(DX*1), SI;LEAL	-8(R10), DI;MOVQ	SI, (DX)(DI*1);MOVL	R11, DI;MOVQ	SI, (DX)(DI*1);MOVL	R13, BX;MOVL	R11, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn28630(SB)
+MOVQ	m+0(FP), AX
+MOVL	76(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL ·Fn28626(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX
+MOVL	l0+8(FP), BX
+MOVL	60(SP), SI;MOVL	56(SP), R10;MOVL	76(SP), R13;a1:;LEAL	29(BX), R8;MOVL	R8, 84(SP);MOVB	$0, (DX)(R8*1);MOVL	R10, 64(AX);ADDL	$-4, SI;MOVL	R13, (DX)(SI*1);MOVL	64(AX), BX;MOVL	BX, 72(SP);LEAL	-64(BX), DX;MOVL	DX, 64(AX);ADDL	$-52, BX;MOVL	BX, 68(SP);MOVL	$2, CX;MOVL	$32, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p161·Fn45219(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	72(SP), CX;LEAL	-48(CX), SI;MOVL	(SI)(DX*1), SI;LEAL	-41(CX), R8;ADDQ	DX, R8;MOVBQSX	(R8), R8;LEAL	-36(CX), R9;LEAL	-52(CX), R10;LEAL	-40(CX), R11;ADDL	$-40, CX;MOVL	60(SP), R12;ADDL	$-16, R12;MOVL	R12, 64(SP)
+MOVL	l0+8(FP), R12
+MOVL	R12, R12;MOVQ	R12, 96(SP);TESTL	R8, R8;CMOVLLT	SI, R8;MOVL	R8, (DX)(R9*1);MOVL	(R10)(DX*1), SI;MOVL	68(SP), R8;CMOVLLT	SI, R8;MOVL	R8, (DX)(R11*1);MOVL	76(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p142·Fn41694(SB)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX;MOVL	72(SP), DX
+MOVQ	m+0(FP), AX
+MOVL	DX, 64(AX);MOVL	$33935983, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45835(SB);MOVLQSX 16(SP), AX;MOVL	64(SP), BX;MOVL	$33935983, CX;MOVL	AX, DI
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn45218(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	96(SP), SI;MOVL	(SI)(DX*1), SI;ADDL	$2232, SI;ADDQ	SI, DX;MOVLQSX	(DX), DX;MOVQ	48(AX), SI;CMPQ	SI, DX;JLS	a5;MOVQ	40(AX), R9;SHLQ	$4, DX;MOVQ	(R9)(DX*1), R10;MOVQ	8(R9)(DX*1), DX;MOVQ	Ty0(SB), BX;CMPQ	R10, BX;JNE	a4;MOVQ	(DX), R9
+MOVL	l0+8(FP), BX
+MOVL	l1+12(FP), CX
+MOVL	l2+16(FP), DI
+MOVL	64(SP), SI;MOVL	$1, R8;ADJSP $-24;CALL	R9;ADJSP $24
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX;MOVL	60(SP), R9;ADDL	$-4, R9;MOVL	R9, R9
+MOVQ	m+0(FP), AX
+ADDQ	32(AX), R9;MOVL	(R9), BX;MOVL	$2, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p158·Fn28629(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), R9;MOVL	92(SP), R10;MOVL	$0, (R9)(R10*1);MOVL	88(SP), R11;MOVL	$34412023, (R9)(R11*1);MOVQ	(R11)(R9*1), R12;MOVL	60(SP), CX;LEAL	-32(CX), R13;MOVQ	R12, (R9)(R13*1);MOVL	64(AX), R12;LEAL	-16(R12), R13;MOVL	R13, 64(AX);LEAL	-28(CX), R15;MOVL	(R15)(R9*1), R15;TESTL	R15, R15;JNE	a2;MOVL	84(SP), DX;MOVBLZX	(DX)(R9*1), SI;BTL	$0, SI;JCS	a3;a2:;MOVL	R12, 80(SP);LEAL	-32(CX), DX;MOVL	DX, DX;MOVQ	(DX)(R9*1), DX;LEAL	-8(R12), SI;MOVQ	DX, (R9)(SI*1);MOVL	R13, SI;MOVQ	DX, (R9)(SI*1);MOVL	76(SP), BX;MOVL	R13, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn28630(SB)
+MOVQ	m+0(FP), AX
+MOVL	76(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL ·Fn28626(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), R9;MOVL	60(SP), CX;MOVL	84(SP), DX;MOVL	92(SP), R10;MOVL	88(SP), R11;MOVL	80(SP), R12;a3:;MOVB	$0, (R9)(DX*1);MOVL	R12, 64(AX);MOVL	$1, (R9)(R10*1);MOVL	$34207740, (R9)(R11*1);MOVQ	(R9)(R11*1), DX;LEAL	-40(CX), SI;MOVQ	DX, (R9)(SI*1);ADDL	$-40, CX;MOVL	76(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn28630(SB);MOVL	60(SP), DX
+MOVQ	m+0(FP), SI
+MOVL	DX, 64(SI)
+RET
+a4:;MOVQ	R10, AX;MOVQ	Ty1(SB), CX;CALL	Tsig(SB);a5:;CALL	Tbnd(SB);XCHGL	AX, AX
+
+TEXT ·Fn28830(SB), $80-20
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVQ	32(AX), SI;MOVL	64(AX), R8;LEAL	-32(R8), R9;MOVL	R9, 64(AX);LEAL	80(CX), R10;MOVL	(R10)(SI*1), R10;MOVL	R10, R11;MOVL	(R11)(SI*1), R11;ADDL	$20, R11;ADDQ	R11, SI;MOVLQSX	(SI), SI;MOVQ	48(AX), R11;CMPQ	R11, SI;JLS	a3;MOVQ	40(AX), R11;SHLQ	$4, SI;MOVQ	(R11)(SI*1), R12;MOVQ	8(R11)(SI*1), DX;MOVQ	Ty2(SB), SI;CMPQ	R12, SI;JNE	a2
+MOVQ	AX, m+0(FP)
+MOVL	BX, l0+8(FP)
+MOVL	CX, l1+12(FP)
+MOVL	DI, l2+16(FP)
+MOVL	R8, 48(SP);MOVL	R9, 56(SP);MOVQ	(DX), SI;MOVL	BX, CX;MOVL	R10, BX;ADJSP $-24;CALL	SI;ADJSP $24
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), SI
+MOVL	l1+12(FP), R8
+LEAL	84(R8), R9;MOVL	(R9)(SI*1), R10;TESTL	R10, R10;JEQ	a0;MOVL	R9, 68(SP);MOVL	48(SP), CX;LEAL	-4(CX), DX;MOVL	$3, (SI)(DX*1);LEAL	-8(CX), DX;MOVL	$34266367, (SI)(DX*1);MOVQ	(DX)(SI*1), DX;LEAL	-16(CX), DI;MOVQ	DX, (SI)(DI*1)
+MOVL	l0+8(FP), BX
+ADDL	$4, BX;ADDL	$-16, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn28630(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	68(SP), SI;MOVL	(SI)(DX*1), BX
+MOVL	l0+8(FP), CX
+MOVL	l2+16(FP), DI
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn26318(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), SI
+MOVL	l1+12(FP), R8
+a0:;LEAL	88(R8), DX;MOVL	(DX)(SI*1), DI;TESTL	DI, DI;JEQ	a1;MOVL	DX, 68(SP);MOVL	48(SP), CX;LEAL	-4(CX), DX;MOVL	DX, 64(SP);LEAL	-8(CX), DI;MOVL	DI, 60(SP);MOVL	$34211571, (SI)(DI*1);MOVL	$4, (SI)(DX*1);MOVQ	(SI)(DI*1), DX;LEAL	-24(CX), DI;MOVQ	DX, (SI)(DI*1)
+MOVL	l0+8(FP), BX
+ADDL	$4, BX;MOVL	BX, 52(SP);ADDL	$-24, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn28630(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	68(SP), SI;MOVL	(SI)(DX*1), BX
+MOVL	l0+8(FP), CX
+MOVL	l2+16(FP), DI
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p172·Fn26320(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	64(SP), SI;MOVL	$1, (DX)(SI*1);MOVL	60(SP), SI;MOVL	$34207740, (DX)(SI*1);MOVQ	(SI)(DX*1), SI;MOVL	56(SP), CX;MOVL	CX, DI;MOVQ	SI, (DX)(DI*1);MOVL	52(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn28630(SB)
+MOVQ	m+0(FP), AX
+a1:;MOVL	48(SP), CX;MOVL	CX, 64(AX)
+RET
+a2:;MOVQ	R12, AX;MOVQ	SI, BX;MOVQ	Ty1(SB), CX;CALL	Tsig(SB);a3:;CALL	Tbnd(SB);XCHGL	AX, AX
+
+TEXT ·Fn29065(SB), $88-20
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 60(SP);LEAL	-48(SI), R8;MOVL	R8, 64(AX);LEAL	-4(SI), R8;MOVL	R8, 76(SP);MOVL	$0, (DX)(R8*1);LEAL	-8(SI), R9;MOVL	R9, 72(SP);MOVL	$34412023, (DX)(R9*1);MOVQ	(R9)(DX*1), R10;LEAL	-16(SI), R11;MOVQ	R10, (DX)(R11*1);MOVL	64(AX), R10;LEAL	-16(R10), R11;MOVL	R11, 64(AX);LEAL	-12(SI), R12;MOVL	(R12)(DX*1), R12;LEAL	4(BX), R13;MOVL	R13, 64(SP);TESTL	R12, R12;JNE	a0;LEAL	29(BX), R12;MOVBLZX	(R12)(DX*1), R12;BTL	$0, R12;JCS	a1;a0:;MOVL	R10, 56(SP);ADDL	$-16, SI;MOVL	SI, SI;MOVQ	(SI)(DX*1), SI;LEAL	-8(R10), DI;MOVQ	SI, (DX)(DI*1);MOVL	R11, DI;MOVQ	SI, (DX)(DI*1);MOVL	R13, BX;MOVL	R11, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn28630(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL ·Fn28626(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX
+MOVL	l0+8(FP), BX
+MOVL	60(SP), SI;MOVL	76(SP), R8;MOVL	72(SP), R9;MOVL	56(SP), R10;MOVL	64(SP), R13;a1:;LEAL	29(BX), DI;MOVL	DI, 68(SP);MOVB	$0, (DX)(DI*1);MOVL	R10, 64(AX);MOVL	$5, (DX)(R8*1);MOVL	$33846752, (DX)(R9*1);MOVQ	(DX)(R9*1), DI;LEAL	-24(SI), R8;MOVQ	DI, (DX)(R8*1);LEAL	-24(SI), CX;MOVL	R13, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn28630(SB)
+MOVL	l1+12(FP), DX
+ADDL	$80, DX
+MOVQ	m+0(FP), AX
+ADDQ	32(AX), DX;MOVL	(DX), BX
+MOVL	l0+8(FP), CX
+MOVL	l2+16(FP), DI
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn26566(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	76(SP), SI;MOVL	$0, (DX)(SI*1);MOVL	72(SP), DI;MOVL	$34412023, (DX)(DI*1);MOVQ	(DI)(DX*1), R8;MOVL	60(SP), CX;LEAL	-32(CX), R9;MOVQ	R8, (DX)(R9*1);MOVL	64(AX), R8;LEAL	-16(R8), R9;MOVL	R9, 64(AX);LEAL	-28(CX), R10;MOVL	(R10)(DX*1), R10;TESTL	R10, R10;JNE	a2;MOVL	68(SP), R10;MOVBLZX	(R10)(DX*1), R11;BTL	$0, R11;JCS	a3;a2:;MOVL	R8, 52(SP);LEAL	-32(CX), SI;MOVL	SI, SI;MOVQ	(SI)(DX*1), SI;LEAL	-8(R8), DI;MOVQ	SI, (DX)(DI*1);MOVL	R9, DI;MOVQ	SI, (DX)(DI*1);MOVL	64(SP), BX;MOVL	R9, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn28630(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL ·Fn28626(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	60(SP), CX;MOVL	76(SP), SI;MOVL	72(SP), DI;MOVL	52(SP), R8;MOVL	68(SP), R10;a3:;MOVB	$0, (DX)(R10*1);MOVL	R8, 64(AX);MOVL	$6, (DX)(SI*1);MOVL	$33846742, (DX)(DI*1);MOVQ	(DX)(DI*1), SI;LEAL	-40(CX), DI;MOVQ	SI, (DX)(DI*1);ADDL	$-40, CX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn28630(SB)
+MOVL	l1+12(FP), DX
+ADDL	$84, DX
+MOVQ	m+0(FP), AX
+ADDQ	32(AX), DX;MOVL	(DX), BX
+MOVL	l0+8(FP), CX
+MOVL	l2+16(FP), DI
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn26566(SB);MOVL	60(SP), DX
+MOVQ	m+0(FP), SI
+MOVL	DX, 64(SI)
+RET
+
+TEXT ·Fn291(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 76(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 72(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 68(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	72(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	48(SP), SI;MOVL	76(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), CX
+MOVL	52(SP), SI;JMP	a6;a5:;MOVQ	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn29951(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	48(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (DX)(SI*1);MOVL	AX, DX;LEAL	-28(BX), SI;TESTQ	DX, DX;JEQ	a6;MOVL	SI, 64(SP);MOVQ	DX, 88(SP);MOVQ	CX, AX;MOVL	SI, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ	88(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), CX
+MOVL	48(SP), BX;MOVL	64(SP), SI;a6:;MOVL	SI, 60(SP);MOVQ	CX, AX;MOVL	SI, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn29102(SB), $80-20
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), DI;MOVL	DI, 56(SP);MOVL	DI, 64(AX);LEAL	-16(SI), DI;ADDL	$4, BX;MOVL	BX, 52(SP);LEAL	-16(SI), R8;LEAL	80(CX), R9;MOVL	R9, 68(SP);LEAL	-4(SI), R9;MOVL	R9, 64(SP);MOVL	$3, (DX)(R9*1);ADDL	$-8, SI;MOVL	SI, 60(SP);MOVL	$33856061, (DX)(SI*1);MOVQ	(SI)(DX*1), SI;MOVQ	SI, (DX)(DI*1);MOVL	R8, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn28630(SB);MOVL	68(SP), DX
+MOVQ	m+0(FP), AX
+ADDQ	32(AX), DX;MOVL	(DX), BX
+MOVL	l0+8(FP), CX
+MOVL	l2+16(FP), DI
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn26318(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	64(SP), SI;MOVL	$3, (DX)(SI*1);MOVL	60(SP), SI;MOVL	$34266680, (DX)(SI*1);MOVQ	(SI)(DX*1), SI;MOVL	48(SP), CX;LEAL	-24(CX), DI;MOVQ	SI, (DX)(DI*1);ADDL	$-24, CX;MOVL	52(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn28630(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX
+MOVL	l1+12(FP), SI
+LEAL	84(SI), DI;MOVL	(DI)(DX*1), BX;MOVL	BX, DI;MOVL	(DI)(DX*1), DI;ADDL	$20, DI;ADDQ	DI, DX;MOVLQSX	(DX), DX;MOVQ	48(AX), DI;CMPQ	DI, DX;JLS	a2;MOVQ	40(AX), R8;SHLQ	$4, DX;MOVQ	(R8)(DX*1), R9;MOVQ	8(R8)(DX*1), DX;MOVQ	Ty2(SB), R8;CMPQ	R9, R8;JNE	a1;MOVQ	(DX), SI
+MOVL	l0+8(FP), CX
+MOVL	l2+16(FP), DI
+ADJSP $-24;CALL	SI;ADJSP $24
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), SI
+MOVL	l1+12(FP), R8
+ADDL	$88, R8;MOVL	(SI)(R8*1), R9;TESTL	R9, R9;JEQ	a0;MOVL	R8, 68(SP);MOVL	64(SP), DX;MOVL	$11, (SI)(DX*1);MOVL	60(SP), DX;MOVL	$33851101, (SI)(DX*1);MOVQ	(DX)(SI*1), DX;MOVL	56(SP), CX;MOVL	CX, DI;MOVQ	DX, (SI)(DI*1);MOVL	52(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn28630(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	68(SP), SI;MOVL	(SI)(DX*1), SI;ADDL	$80, SI;MOVL	(SI)(DX*1), BX;TESTL	BX, BX;JEQ	a0
+MOVL	l0+8(FP), CX
+MOVL	l2+16(FP), DI
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p172·Fn26319(SB)
+MOVQ	m+0(FP), AX
+a0:;MOVL	48(SP), CX;MOVL	CX, 64(AX)
+RET
+a1:;MOVQ	R9, AX;MOVQ	R8, BX;MOVQ	Ty1(SB), CX;CALL	Tsig(SB);a2:;CALL	Tbnd(SB);XCHGL	AX, AX
+
+TEXT ·Fn29513(SB), $144-16
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 84(SP);LEAL	-16(SI), R8;MOVL	R8, 64(AX);LEAL	-1(SI), R8;MOVB	$0, (DX)(R8*1);LEAL	-3(SI), R8;MOVW	$0, (DX)(R8*1);MOVL	64(AX), R8;LEAL	-64(R8), R9;MOVL	R9, 64(AX);LEAL	8(BX), R9;MOVL	R9, 116(SP);MOVL	$0, (DX)(R9*1);MOVL	BX, R10;MOVQ	R10, 120(SP);MOVQ	$0, (DX)(R10*1);LEAL	1(CX), R11;MOVL	R11, 112(SP);MOVBLZX	(R11)(DX*1), R12;BTL	$3, R12;JCC	a0
+MOVL	CX, l1+12(FP)
+MOVL	R12, 108(SP);LEAL	-4(R8), R9;MOVL	$13, (DX)(R9*1);LEAL	-8(R8), R9;MOVL	$34334350, (DX)(R9*1);LEAL	28(CX), R10;MOVL	(R10)(DX*1), R10;LEAL	8(R10), R11;MOVL	(R11)(DX*1), R11;LEAL	(R10)(R11*1), R12;LEAL	(R10)(R11*1), R10;LEAL	10(R10), R10;MOVL	R10, R10;MOVWLZX	(DX)(R10*1), R10;LEAL	-44(R8), R11;MOVL	R10, (DX)(R11*1);MOVQ	(R9)(DX*1), R9;LEAL	-56(R8), R11;MOVQ	R9, (DX)(R11*1);LEAL	-48(R8), R9;NOTL	R10;LEAL	(R10)(R12*1), R10;LEAL	8(R10), R10;MOVL	R10, (DX)(R9*1);MOVL	64(AX), CX;MOVL	CX, 80(SP);LEAL	-32(CX), R9;MOVL	R9, 64(AX);LEAL	-48(R8), R9;MOVL	R9, R9;MOVQ	(R9)(DX*1), R9;LEAL	-8(CX), R10;MOVQ	R9, (DX)(R10*1);ADDL	$-56, R8;MOVL	R8, R8;MOVQ	(R8)(DX*1), R8;LEAL	-24(CX), R9;MOVQ	R8, (DX)(R9*1);LEAL	-16(CX), R9;MOVQ	R8, (DX)(R9*1);LEAL	-24(CX), DX;LEAL	-8(CX), DI;MOVL	DX, CX;MOVL	$1, SI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p90·Fn41706(SB);MOVL	80(SP), DX
+MOVQ	m+0(FP), AX
+MOVL	DX, 64(AX);MOVL	108(SP), DX;BTL	$3, DX
+MOVL	l1+12(FP), CX
+MOVL	l0+8(FP), BX
+MOVL	84(SP), SI;a0:;SETCS	DL;MOVBLZX	DL, DX;ADDL	$-3, SI;MOVL	BX, DI;MOVL	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p66·Fn29500(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	112(SP), R8;MOVBLZX	(R8)(DX*1), R8;BTL	$3, R8;JCC	a7
+MOVL	l0+8(FP), CX
+LEAL	11(CX), SI;MOVL	SI, 112(SP);LEAQ	(SI)(DX*1), DI;MOVBQSX	(DI), DI;MOVL	DI, 108(SP);MOVL	116(SP), R8;MOVL	(R8)(DX*1), R8;TESTL	DI, DI;JGE	a1;ANDL	$2147483647, R8;DECL	R8;JMP	a2;a1:;MOVL	$10, R8;a2:;MOVL	R8, 92(SP);ADDL	$4, CX;MOVL	CX, 116(SP);MOVL	(CX)(DX*1), CX;MOVL	CX, 104(SP);MOVL	$34334285, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45835(SB);MOVLQSX 16(SP), AX;MOVL	108(SP), R8;TESTL	R8, R8;MOVL	104(SP), CX;MOVL	R8, SI;CMOVLLT	CX, SI;MOVL	92(SP), CX;MOVL	CX, DX;SUBL	SI, DX;CMPL	AX, DX;JHI	a5;TESTL	AX, AX;JEQ	a6;MOVL	AX, 96(SP);MOVL	SI, 100(SP)
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), R9;MOVQ	R9, 128(SP);MOVQ	120(SP), R10;MOVL	(R10)(R9*1), R9;TESTL	R8, R8
+MOVL	l0+8(FP), R8
+CMOVLLT	R9, R8;MOVL	R8, 88(SP);LEAL	(R8)(SI*1), BX;MOVL	$34334285, CX;MOVL	AX, DI;MOVQ	DX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Hp2(SB);MOVL	112(SP), DX;MOVQ	128(SP), SI;LEAQ	(SI)(DX*1), R8;MOVBQSX	(R8), R8;MOVL	96(SP), R9;MOVL	100(SP), R10;ADDL	R10, R9;TESTL	R8, R8;JGE	a3;MOVL	116(SP), AX;MOVL	R9, (SI)(AX*1);JMP	a4;a3:;MOVL	R9, AX;ANDL	$127, R9;MOVB	R9B, (SI)(DX*1);MOVL	AX, R9;a4:;MOVL	88(SP), AX;ADDL	R9, AX;MOVL	AX, AX;MOVB	$0, (SI)(AX*1);JMP	a6;a5:;LEAL	(SI)(AX*1), DI;SUBL	CX, DI
+MOVL	l0+8(FP), BX
+MOVL	SI, R8;XORL	R9, R9;MOVL	AX, R10;MOVL	$34334285, R11
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);MOVL R8, 24(SP);MOVL R9, 28(SP);MOVL R10, 32(SP);MOVL R11, 36(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p130·Fn45226(SB);a6:
+MOVQ	m+0(FP), AX
+a7:;MOVL	84(SP), CX;MOVL	CX, 64(AX)
+RET
+
+TEXT ·Fn29860(SB), $128-16
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;LEAL	4(BX), SI;MOVL	(SI)(DX*1), R8;BTL	$0, R8;JCC	a0;LEAL	-1(R8), R9;MOVL	R9, R9;MOVL	(R9)(DX*1), R8;a0:
+MOVQ	AX, m+0(FP)
+LEAL	8(CX), R9;MOVL	(R9)(DX*1), R9;TESTL	R9, R9;JEQ	ad
+MOVL	BX, l0+8(FP)
+MOVL	CX, l1+12(FP)
+MOVL	SI, 116(SP);MOVL	R9, 80(SP);MOVL	R8, 60(SP);BTL	$0, R9;JCC	a2;LEAL	16(BX), R10;LEAL	16(CX), R11;CMPL	R11, R10;JEQ	a1;LEAL	20(CX), R12;MOVL	(R12)(DX*1), R12;TESTL	R12, R12;JEQ	a2;MOVL	R10, 88(SP);MOVL	R11, 76(SP);MOVL	R12, 68(SP);MOVL	R11, SI;MOVL	(SI)(DX*1), SI;MOVL	SI, 104(SP);LEAL	20(BX), SI;MOVL	SI, 112(SP);MOVL	(SI)(DX*1), BX;MOVL	R12, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn19277(SB);MOVLQSX 16(SP), AX;MOVL	AX, 56(SP);MOVL	88(SP), BX;MOVL	AX, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn24008(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	112(SP), SI;MOVL	(SI)(DX*1), DI;MOVL	56(SP), R8;MOVL	R8, (DX)(SI*1)
+MOVL	l1+12(FP), SI
+ADDL	$24, SI;MOVL	(SI)(DX*1), SI
+MOVL	l0+8(FP), R8
+ADDL	$24, R8;MOVL	(R8)(DX*1), R8;MOVL	88(SP), R9;MOVL	R9, R10;MOVL	(R10)(DX*1), DX;MOVL	104(SP), R10;TESTL	$1, R10;MOVL	76(SP), BX;CMOVLNE	SI, BX;ADDL	$8, BX;TESTL	$1, DX;CMOVLNE	R8, R9;LEAL	(R9)(DI*4), DI;LEAL	8(DI), DI;MOVL	68(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn24009(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX
+MOVL	l1+12(FP), CX
+MOVL	l0+8(FP), BX
+MOVL	116(SP), SI;MOVL	60(SP), R8;MOVL	80(SP), R9;JMP	a2;a1:;MOVQ AX, (SP);CALL Fn31361(SB);CALL Hp1(SB);JMP	ai;a2:;BTL	$1, R9;JCC	a4;LEAL	32(BX), R10;LEAL	32(CX), R11;CMPL	R11, R10;JNE	a3;MOVQ AX, (SP);CALL Fn31361(SB);CALL Hp1(SB);JMP	ah;a3:;LEAL	36(CX), R12;MOVL	(DX)(R12*1), R12;TESTL	R12, R12;JEQ	a4;MOVL	R10, 84(SP);MOVL	R11, 72(SP);MOVL	R12, 64(SP);MOVL	R11, SI;MOVL	(DX)(SI*1), SI;MOVL	SI, 100(SP);LEAL	36(BX), SI;MOVL	SI, 112(SP);MOVL	(DX)(SI*1), BX;MOVL	R12, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn19277(SB);MOVLQSX 16(SP), AX;MOVL	AX, 52(SP);MOVL	84(SP), BX;MOVL	AX, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn24008(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	112(SP), SI;MOVL	(SI)(DX*1), DI;MOVL	52(SP), R8;MOVL	R8, (DX)(SI*1)
+MOVL	l1+12(FP), SI
+ADDL	$40, SI;MOVL	(SI)(DX*1), SI
+MOVL	l0+8(FP), R8
+ADDL	$40, R8;MOVL	(R8)(DX*1), R8;MOVL	84(SP), R9;MOVL	R9, R10;MOVL	(R10)(DX*1), DX;MOVL	100(SP), R10;TESTL	$1, R10;MOVL	72(SP), BX;CMOVLNE	SI, BX;ADDL	$8, BX;TESTL	$1, DX;CMOVLNE	R8, R9;LEAL	(R9)(DI*4), DI;LEAL	8(DI), DI;MOVL	64(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn24009(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX
+MOVL	l1+12(FP), CX
+MOVL	l0+8(FP), BX
+MOVL	116(SP), SI;MOVL	60(SP), R8;MOVL	80(SP), R9;a4:;BTL	$2, R9;JCC	a5;LEAL	52(CX), R10;MOVL	(DX)(R10*1), R10;TESTL	R10, R10;JEQ	a5;ADDL	$48, CX;ADDL	$48, BX;MOVL	R8, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn31366(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX
+MOVL	l1+12(FP), CX
+MOVL	l0+8(FP), BX
+MOVL	116(SP), SI;MOVL	80(SP), R9;a5:;BTL	$3, R9;JCC	a9;LEAL	60(CX), R8;MOVL	(DX)(R8*1), R8;MOVL	R8, R10;ANDL	$-4, R8;MOVL	64(AX), R11;LEAL	-32(R11), R12;MOVL	R12, 64(AX);LEAL	4(R8), R12;MOVL	(DX)(R12*1), R12;LEAL	11(R8), R13;ADDQ	DX, R13;MOVBQSX	(R13), R13;ANDL	$-4, R10;MOVL	(DX)(R10*1), R10;MOVL	(DX)(SI*1), R15;TESTL	R13, R13;CMOVLLT	R12, R13;CMOVLLT	R10, R8;BTL	$0, R15;JCC	a6;LEAL	-1(R15), R10;MOVL	R10, R10;MOVL	(DX)(R10*1), R15;a6:;MOVL	R11, 96(SP);LEAL	60(BX), R10;LEAL	-12(R11), R12;MOVL	R13, (DX)(R12*1);LEAL	-16(R11), R12;MOVL	R8, (DX)(R12*1);MOVL	R10, R8;MOVL	(DX)(R8*1), R8;TESTL	$3, R8;JNE	a7;MOVQ	(DX)(R12*1), SI;LEAL	-8(R11), R8;MOVQ	SI, (DX)(R8*1);LEAL	-24(R11), R8;MOVQ	SI, (DX)(R8*1);LEAL	-24(R11), CX;MOVL	R10, BX;MOVL	R15, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30998(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;JMP	a8;a7:;ANDL	$-4, R8;LEAL	-16(R11), CX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn19354(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;a8:;MOVL	96(SP), SI;MOVL	SI, 64(AX)
+MOVL	l1+12(FP), CX
+MOVL	l0+8(FP), BX
+MOVL	116(SP), SI;MOVL	80(SP), R9;a9:;BTL	$4, R9;JCC	ad;LEAL	64(CX), R8;MOVL	(DX)(R8*1), R8;MOVL	R8, R10;ANDL	$-4, R8;MOVL	64(AX), R11;LEAL	-32(R11), R12;MOVL	R12, 64(AX);LEAL	4(R8), R12;MOVL	(DX)(R12*1), R12;LEAL	11(R8), R13;ADDQ	DX, R13;MOVBQSX	(R13), R13;ANDL	$-4, R10;MOVL	(DX)(R10*1), R10;MOVL	(DX)(SI*1), SI;TESTL	R13, R13;CMOVLLT	R12, R13;CMOVLLT	R10, R8;BTL	$0, SI;JCC	aa;LEAL	-1(SI), R10;MOVL	R10, R10;MOVL	(DX)(R10*1), SI;aa:;MOVL	R11, 92(SP);LEAL	64(BX), R10;LEAL	-12(R11), R12;MOVL	R13, (DX)(R12*1);LEAL	-16(R11), R12;MOVL	R8, (DX)(R12*1);MOVL	R10, R8;MOVL	(DX)(R8*1), R8;TESTL	$3, R8;JNE	ab;MOVQ	(DX)(R12*1), R8;LEAL	-8(R11), R9;MOVQ	R8, (DX)(R9*1);LEAL	-24(R11), R9;MOVQ	R8, (DX)(R9*1);LEAL	-24(R11), CX;MOVL	R10, BX;MOVL	SI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30998(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;JMP	ac;ab:;ANDL	$-4, R8;LEAL	-16(R11), CX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn19354(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;ac:;MOVL	92(SP), SI;MOVL	SI, 64(AX)
+MOVL	l1+12(FP), CX
+MOVL	l0+8(FP), BX
+MOVL	80(SP), R9;ad:;LEAL	8(BX), SI;ORL	R9, (DX)(SI*1);LEAL	4(CX), SI;MOVL	(DX)(SI*1), CX;BTL	$0, CX;JCC	ag;ADDL	$4, BX;MOVL	BX, SI;MOVL	(DX)(SI*1), DX;BTL	$0, DX;JCC	ae;ADDL	$3, DX;JMP	af;ae:;MOVL	CX, 108(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn31298(SB);MOVLQSX 16(SP), AX;MOVL	108(SP), CX;MOVL	AX, DX
+MOVQ	m+0(FP), AX
+af:;ADDL	$3, CX;MOVL	DX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn30947(SB);ag:
+RET
+ah:;JMP	ah;ai:;JMP	ai
+
+TEXT ·Fn30038(SB), $152-20
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVQ	32(AX), DX;LEAL	8(BX), SI;MOVL	(SI)(DX*1), SI;TESTL	SI, SI;JEQ	a3
+MOVL	BX, l0+8(FP)
+BTL	$0, SI;JCC	a2;LEAL	16(BX), R8;MOVL	(R8)(DX*1), R8;BTL	$0, R8;JCC	a0;ADDL	$7, R8;JMP	a1;a0:;LEAL	16(BX), R8;a1:;MOVL	SI, 104(SP);LEAL	20(BX), R9;MOVL	(R9)(DX*1), R9;MOVL	R9, R10;SHLL	$2, R9;JMP	ak;a2:;XORL	CX, CX;JMP	ab;a3:;XORL	CX, CX;a4:;LEAL	4(BX), SI;MOVBLZX	(DX)(SI*1), DI;LEAL	12(BX), R8;BTL	$0, DI;JCS	a7;TESTL	CX, CX;JNE	a5;MOVL	R8, BX;MOVL	(DX)(BX*1), BX;TESTL	BX, BX;JEQ	a6;a5:;MOVL	R8, BX;MOVL	CX, (DX)(BX*1);JMP	aa;a6:;XORL	CX, CX;JMP	aa;a7:;MOVL	R8, 100(SP);MOVL	CX, 108(SP);MOVL	(DX)(SI*1), CX;LEAL	3(CX), DX;TESTL	$1, CX;MOVL	$34717500, BX;CMOVLNE	DX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn30965(SB);MOVLQSX 16(SP), AX;MOVL	108(SP), CX;ADDL	AX, CX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), DX;TESTL	CX, CX;JNE	a8;MOVL	100(SP), BX;MOVL	BX, SI;MOVL	(SI)(DX*1), SI;TESTL	SI, SI;JEQ	aa;JMP	a9;a8:;MOVL	100(SP), BX;a9:;MOVL	BX, BX;MOVL	CX, (DX)(BX*1);aa:;MOVL	CX, AX
+MOVL AX, r0+16(FP)
+RET
+ab:;BTL	$1, SI;JCC	ac;LEAL	28(BX), DI;MOVL	(DX)(DI*1), DI;ANDL	$-4, DI;LEAL	4(DI), R8;MOVL	(DX)(R8*1), R8;ADDL	$11, DI;ADDQ	DX, DI;MOVBQSX	(DI), DI;TESTL	DI, DI;CMOVLLT	R8, DI;MOVL	DI, R8;LEAQ	(R8)(R8*1), R8;LEAQ	1(R8), R8;BSRQ	R8, R8;ADDQ	$-32, R8;NEGQ	R8;NEGL	R8;LEAL	(R8)(R8*8), R8;LEAL	352(R8), R8;SHRL	$6, R8;ADDL	R8, DI;LEAL	(CX)(DI*1), CX;LEAL	1(CX), CX;ac:;BTL	$2, SI;JCC	a4;MOVL	CX, 72(SP);LEAL	32(BX), CX;MOVL	(DX)(CX*1), BX;MOVL	BX, 120(SP);ADDL	$8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn31054(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	120(SP), DI;LEAL	12(DI), SI;MOVL	(SI)(DX*1), SI;MOVL	SI, R8;SHLL	$29, SI;SARL	$31, SI;ANDL	$3, SI;ADDL	AX, SI;TESTL	$3, R8;JEQ	af;BTL	$0, R8;JCC	ag;LEAL	20(DI), R9;MOVL	(R9)(DX*1), R9;BTL	$0, R9;JCC	ad;ADDL	$7, R9;JMP	ae;ad:;LEAL	20(DI), R9;ae:;MOVL	R8, 124(SP);LEAL	24(DI), R10;MOVL	(R10)(DX*1), R10;LEAL	(SI)(R10*2), SI;SHLL	$2, R10;JMP	ai;af:;LEAL	16(DI), DX;MOVQ	CX, AX;MOVL	DI, BX;MOVL	SI, CX;MOVL	DX, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX;MOVL	AX, DX;LEAQ	(DX)(DX*1), DX;LEAQ	1(DX), DX
+MOVQ	m+0(FP), SI
+MOVQ	32(SI), R8;BSRQ	DX, DX;ADDQ	$-32, DX;NEGQ	DX;NEGL	DX;LEAL	(DX)(DX*8), DX;LEAL	352(DX), DX;SHRL	$6, DX;ADDL	AX, DX;MOVL	72(SP), R9;LEAL	(R9)(DX*1), CX;LEAL	1(CX), CX;MOVQ	SI, AX
+MOVL	l0+8(FP), BX
+MOVQ	R8, DX;JMP	a4;ag:;BTL	$1, R8;JCC	af;MOVL	SI, 56(SP);LEAL	32(DI), SI;MOVL	(DX)(SI*1), BX;MOVQ	CX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p171·Fn29995(SB);MOVLQSX 16(SP), AX;MOVL	56(SP), CX;LEAL	(CX)(AX*1), SI;LEAL	2(SI), SI
+MOVQ	m+0(FP), CX
+MOVL	120(SP), DI;JMP	af;ah:;MOVL	R10, 60(SP);MOVL	SI, 68(SP);MOVL	R9, 64(SP);MOVL	R9, SI;MOVL	(DX)(SI*1), BX;MOVQ	CX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p171·Fn29994(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	68(SP), SI;ADDL	AX, SI;MOVL	64(SP), R9;ADDL	$4, R9;MOVL	60(SP), R10;ADDL	$-4, R10;MOVL	120(SP), DI;MOVL	124(SP), R8;ai:;TESTL	R10, R10;JNE	ah;JMP	ag;aj:;LEAL	12(DI), DX;MOVL	DI, BX;MOVL	R15, CX;MOVL	DX, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX;MOVL	AX, DX;LEAQ	(DX)(DX*1), DX;LEAQ	1(DX), DX
+MOVQ	m+0(FP), SI
+MOVQ	32(SI), R8;MOVL	92(SP), R9;ADDL	$4, R9;MOVL	88(SP), R10;ADDL	$-4, R10;BSRQ	DX, DX;ADDQ	$-32, DX;NEGQ	DX;NEGL	DX;LEAL	(DX)(DX*8), DX;LEAL	352(DX), DX;SHRL	$6, DX;ADDL	AX, DX;MOVL	96(SP), R11;ADDL	R11, DX;MOVQ	SI, AX
+MOVL	l0+8(FP), BX
+MOVL	104(SP), SI;MOVL	R9, CX;MOVL	R10, R9;MOVL	DX, R10;MOVQ	R8, DX;MOVL	CX, R8;ak:;TESTL	R9, R9;JEQ	aq;MOVL	R9, 88(SP);MOVL	R10, 96(SP);MOVL	R8, 92(SP);MOVL	R8, R11;MOVL	(DX)(R11*1), DI;MOVL	DI, 116(SP);LEAL	8(DI), R11;MOVL	(DX)(R11*1), R11;MOVL	R11, 112(SP);MOVL	R11, R12;ANDL	$48, R11;MOVBLZX	Popcnt(SB), R13;TESTL	R13, R13;JEQ	al;POPCNTL	R11, R11;JMP	am;al:;MOVQ	DX, 136(SP);MOVL	R11, AX;MOVL AX, (SP);CALL ·gcasmBitsOnesCount32(SB);MOVQ 8(SP), AX;MOVQ	136(SP), DX
+MOVL	l0+8(FP), BX
+MOVL	104(SP), SI;MOVL	116(SP), DI;MOVL	92(SP), R8;MOVL	88(SP), R9;MOVL	96(SP), R10;MOVL	112(SP), R12;MOVBLZX	Popcnt(SB), R13;MOVQ	AX, R11
+MOVQ	m+0(FP), AX
+am:;LEAL	(R11)(R11*1), R15;TESTL	$15, R12;JEQ	aj;BTL	$0, R12;JCC	an;MOVQ	R11, 128(SP);LEAL	16(DI), CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVQ	128(SP), SI;LEAL	(AX)(SI*2), R15;LEAL	1(R15), R15;MOVQ	CX, AX
+MOVL	l0+8(FP), BX
+MOVL	104(SP), SI;MOVL	116(SP), DI;MOVL	92(SP), R8;MOVL	88(SP), R9;MOVL	96(SP), R10;MOVL	112(SP), R12;MOVBLZX	Popcnt(SB), R13;an:;BTL	$1, R12;JCC	ao;MOVL	R15, 84(SP);LEAL	20(DI), CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	84(SP), SI;LEAL	(SI)(AX*1), R15;LEAL	1(R15), R15;MOVQ	CX, AX
+MOVL	l0+8(FP), BX
+MOVL	104(SP), SI;MOVL	116(SP), DI;MOVL	92(SP), R8;MOVL	88(SP), R9;MOVL	96(SP), R10;MOVL	112(SP), R12;MOVBLZX	Popcnt(SB), R13;ao:;BTL	$2, R12;JCC	ap;MOVL	R15, 80(SP);LEAL	24(DI), CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	80(SP), SI;LEAL	(SI)(AX*1), R15;LEAL	1(R15), R15;MOVQ	CX, AX
+MOVL	l0+8(FP), BX
+MOVL	104(SP), SI;MOVL	116(SP), DI;MOVL	92(SP), R8;MOVL	88(SP), R9;MOVL	96(SP), R10;MOVL	112(SP), R12;MOVBLZX	Popcnt(SB), R13;ap:;BTL	$3, R12;JCC	aj;MOVL	R15, 76(SP);LEAL	28(DI), CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p146·Fn30102(SB);MOVLQSX 16(SP), AX;MOVL	AX, CX;LEAQ	(CX)(CX*1), CX;LEAQ	1(CX), CX;BSRQ	CX, CX;ADDQ	$-32, CX;NEGQ	CX;NEGL	CX;LEAL	(CX)(CX*8), CX;LEAL	352(CX), CX;SHRL	$6, CX;ADDL	AX, CX;MOVL	76(SP), DX;LEAL	(DX)(CX*1), R15;LEAL	1(R15), R15
+MOVQ	m+0(FP), AX
+MOVL	116(SP), DI;JMP	aj;aq:;MOVL	R10, CX;JMP	ab
+
+TEXT ·Fn30860(SB), $104-28
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVLQSX l3+20(FP), SI
+MOVLQSX l4+24(FP), R8
+MOVQ	32(AX), R9;MOVL	64(AX), CX;MOVL	CX, 68(SP);LEAL	-16(CX), R10;MOVL	R10, 64(AX);LEAL	1(SI), R11;MOVL	R11, 84(SP);MOVBLZX	(R11)(R9*1), R12;BTL	$3, R12;JCC	a6;MOVL	R8, R10;MOVL	(R10)(R9*1), R12;ADDL	$24, R12;ADDQ	R12, R9;MOVLQSX	(R9), R9;MOVQ	48(AX), R12;CMPQ	R12, R9;JLS	at;MOVQ	40(AX), R12;SHLQ	$4, R9;MOVQ	(R9)(R12*1), R13;MOVQ	8(R9)(R12*1), DX;MOVQ	Ty2(SB), BX;CMPQ	R13, BX;JNE	as;MOVQ	R10, 88(SP);MOVQ	(DX), SI;MOVL	R8, BX;MOVL	$33843455, CX;MOVL	$1, DI;ADJSP $-24;CALL	SI;ADJSP $24
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), SI;MOVL	84(SP), R8;MOVBLZX	(R8)(SI*1), R8;BTL	$3, R8;JCS	a0
+MOVL	l3+20(FP), BX
+JMP	a3;a0:
+MOVL	l3+20(FP), BX
+LEAL	28(BX), R9;MOVL	(R9)(SI*1), R9;LEAL	20(R9), R10;MOVL	(R10)(SI*1), R10;TESTL	R10, R10;JEQ	a1;LEAL	(R9)(R10*1), R9;LEAL	20(R9), R9;JMP	a2;a1:;MOVL	$36431992, R9;a2:;ADDL	$24, R9;MOVBLZX	(R9)(SI*1), R9;CMPL	R9, $1;JNE	a3;LEAL	2(BX), R9;MOVBLZX	(SI)(R9*1), R9;ANDL	$32, R8;CMPL	R9, $11;SETNE	R9B;MOVBLZX	R9B, R9;ORL	R9, R8;TESTL	R8, R8;JNE	a3;LEAL	40(BX), R8;MOVL	(R8)(SI*1), R8;ADDL	$20, R8;MOVL	(R8)(SI*1), R8;CMPL	R8, $3;JEQ	a3;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn244(SB);MOVLQSX 16(SP), AX;MOVL	AX, 64(SP)
+MOVQ	m+0(FP), AX
+MOVL	l3+20(FP), BX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn29428(SB);MOVLQSX 16(SP), AX;MOVL	64(SP), CX;CMPL	AX, CX;JEQ	a4
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), SI
+MOVL	l3+20(FP), BX
+a3:;LEAL	8(BX), R8;MOVL	(SI)(R8*1), R8;LEAL	(R8)(BX*1), R8;LEAL	8(R8), R8;JMP	a5;a4:
+MOVQ	m+0(FP), AX
+MOVL	l3+20(FP), BX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn29428(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), SI;LEAL	8(AX), DX;MOVL	(DX)(SI*1), DX;LEAL	(DX)(AX*1), R8;LEAL	8(R8), R8;MOVQ	CX, AX;a5:;MOVL	68(SP), R9;LEAL	-8(R9), R10;LEAL	2(R8), R11;MOVWLZX	(R11)(SI*1), R11;LEAL	-4(R9), R12;MOVL	R11, (SI)(R12*1);MOVL	R10, R10;NOTL	R11;ADDL	R11, R8;MOVL	R8, (SI)(R10*1);LEAL	-8(R9), R8;MOVQ	88(SP), R10;MOVL	(SI)(R10*1), R11;ADDL	$24, R11;ADDQ	SI, R11;MOVLQSX	(R11), R11;MOVQ	48(AX), R13;MOVL	(R8)(SI*1), CX;MOVL	(SI)(R12*1), DI;CMPQ	R13, R11;JLS	ar;MOVQ	40(AX), SI;SHLQ	$4, R11;MOVQ	(R11)(SI*1), R8;MOVQ	8(R11)(SI*1), DX;MOVQ	Ty2(SB), BX;CMPQ	R8, BX;JNE	aq;MOVQ	(DX), SI
+MOVL	l4+24(FP), BX
+ADJSP $-24;CALL	SI;ADJSP $24
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), SI;MOVQ	88(SP), R8;MOVL	(R8)(SI*1), R8;ADDL	$24, R8;ADDQ	R8, SI;MOVLQSX	(SI), SI;MOVQ	48(AX), R8;CMPQ	R8, SI;JLS	ap;MOVQ	40(AX), R8;SHLQ	$4, SI;MOVQ	(SI)(R8*1), R9;MOVQ	8(SI)(R8*1), DX;MOVQ	Ty2(SB), BX;CMPQ	R9, BX;JNE	ao;MOVQ	(DX), SI
+MOVL	l4+24(FP), BX
+MOVL	$33842404, CX;MOVL	$1, DI;ADJSP $-24;CALL	SI;ADJSP $24;JMP	aj;a6:;MOVL	R10, 56(SP);LEAL	-80(CX), R12;MOVL	R12, 64(AX);LEAL	2(SI), R12;MOVBLZX	(R9)(R12*1), R13;CMPL	R13, $10;JEQ	a7;XORL	DX, DX;JMP	ae;a7:;MOVL	R12, 80(SP);LEAL	8(SI), CX;MOVL	(R9)(CX*1), CX;LEAL	(CX)(SI*1), DX;MOVL	DX, 76(SP);LEAL	(CX)(SI*1), CX;LEAL	8(CX), CX;MOVL	CX, CX;MOVWLZX	(CX)(R9*1), CX;MOVL	CX, 72(SP);MOVL	SI, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn29428(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;LEAL	8(AX), SI;MOVL	(SI)(DX*1), SI;LEAL	(AX)(SI*1), DI;LEAL	(SI)(AX*1), SI;LEAL	8(SI), SI;MOVL	SI, SI;MOVWLZX	(SI)(DX*1), SI;MOVL	68(SP), BX;LEAL	-48(BX), R8;MOVL	SI, (DX)(R8*1);NOTL	SI;LEAL	(DI)(SI*1), SI;LEAL	8(SI), SI;LEAL	-52(BX), DI;MOVL	SI, (DX)(DI*1);MOVQ	(DI)(DX*1), SI;LEAL	-64(BX), DI;MOVQ	SI, (DX)(DI*1);LEAL	-44(BX), DX;MOVL	DX, 52(SP);LEAL	-64(BX), SI;MOVQ	CX, AX;MOVL	DX, BX;MOVL	SI, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p161·Fn19381(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), CX;MOVL	68(SP), BX;LEAL	-44(BX), DX;LEAL	-40(BX), SI;MOVL	(SI)(CX*1), SI;LEAL	-33(BX), DI;ADDQ	CX, DI;MOVBQSX	(DI), DI;LEAL	-28(BX), R8;LEAL	-32(BX), R9;MOVL	72(SP), R10;MOVL	R10, R11;NOTL	R10;MOVL	76(SP), R12;LEAL	(R12)(R10*1), R10;LEAL	8(R10), R10;MOVL	(DX)(CX*1), DX;MOVL	R11, (CX)(R8*1);MOVL	R10, (CX)(R9*1);TESTL	DI, DI;MOVL	DI, R8;CMOVLLT	SI, DI;CMPL	R11, DI;JNE	ad;TESTL	R8, R8;MOVL	52(SP), SI;CMOVLLT	DX, SI;LEAL	-20(BX), DX;MOVL	R11, (CX)(DX*1);LEAL	-24(BX), DX;MOVL	SI, (CX)(DX*1);MOVQ	(DX)(CX*1), DX;LEAL	-72(BX), SI;MOVQ	DX, (CX)(SI*1);LEAL	-32(BX), DX;LEAL	-72(BX), CX;MOVL	DX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn136(SB);MOVLQSX 16(SP), AX;MOVL	AX, 60(SP)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX;MOVL	60(SP), DX;TESTL	DX, DX;JEQ	a8
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), R9;MOVL	68(SP), CX
+MOVL	l3+20(FP), SI
+MOVL	l4+24(FP), R8
+MOVL	56(SP), R10;MOVL	80(SP), R12;XORL	DX, DX;JMP	ae;a8:
+MOVQ	m+0(FP), AX
+MOVL	l3+20(FP), BX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn29428(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;LEAL	12(AX), SI;MOVL	(SI)(DX*1), SI
+MOVL	l3+20(FP), BX
+LEAL	12(BX), DI;MOVL	(DI)(DX*1), DI;LEAL	(SI)(AX*1), SI;LEAL	12(SI), SI;LEAL	(DI)(BX*1), DI;LEAL	12(DI), DI;CMPL	DI, SI;JEQ	a9;MOVQ	CX, AX;MOVL	68(SP), CX;MOVL	BX, SI
+MOVL	l4+24(FP), R8
+MOVL	56(SP), R10;MOVL	80(SP), R12;MOVQ	DX, R9;XORL	DX, DX;JMP	ae;a9:;MOVL	84(SP), SI;MOVBLZX	(SI)(DX*1), DX;MOVL	DX, 76(SP);MOVQ	CX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn29428(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;LEAL	16(AX), SI;MOVL	(SI)(DX*1), SI;TESTL	SI, SI;JEQ	aa;LEAL	(AX)(SI*1), SI;LEAL	16(SI), SI;JMP	ab;aa:;XORL	SI, SI;ab:;MOVL	76(SP), R8;BTL	$3, R8;JCS	ac
+MOVL	l3+20(FP), R8
+LEAL	28(R8), R10;MOVL	(R10)(DX*1), R10;CMPL	R10, SI;SETEQ	SIB;MOVBLZX	SIB, SI;MOVQ	CX, AX;MOVL	68(SP), CX
+MOVL	l4+24(FP), R8
+MOVL	56(SP), R10;MOVL	80(SP), R12;MOVQ	DX, R9;MOVL	SI, DX
+MOVL	l3+20(FP), SI
+JMP	ae;ac:;MOVL	SI, 48(SP);MOVQ	CX, AX
+MOVL	l3+20(FP), BX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn244(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), R9;MOVL	48(SP), DX;CMPL	AX, DX;SETEQ	DL;MOVBLZX	DL, SI;MOVQ	CX, AX;MOVL	68(SP), CX
+MOVL	l4+24(FP), R8
+MOVL	56(SP), R10;MOVL	80(SP), R12;MOVL	SI, DX
+MOVL	l3+20(FP), SI
+JMP	ae;ad:;MOVL	52(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), R9;MOVL	68(SP), CX
+MOVL	l3+20(FP), SI
+MOVL	l4+24(FP), R8
+MOVL	56(SP), R10;MOVL	80(SP), R12;XORL	DX, DX;ae:;MOVL	R10, 64(AX);TESTL	DX, DX;JEQ	ai;LEAL	-32(CX), R11;MOVL	R11, 64(AX);MOVBLZX	(R9)(R12*1), R11;ANDL	$254, R11;CMPL	R11, $10;JNE	ag;LEAL	24(SI), R11;MOVL	(R9)(R11*1), BX;TESTL	BX, BX;JEQ	af;LEAL	-20(CX), DX;MOVL	SI, (R9)(DX*1);ADDL	$-20, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn29432(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), R9;MOVL	68(SP), CX
+MOVL	l3+20(FP), SI
+MOVL	l4+24(FP), R8
+MOVL	56(SP), R10;af:;ADDL	$32, SI;MOVL	(SI)(R9*1), SI;JMP	ah;ag:;XORL	SI, SI;ah:;MOVL	R10, 64(AX);LEAL	8(SI), R10;MOVL	(R10)(R9*1), R10;LEAL	(R10)(SI*1), R11;LEAL	8(R11), R11;MOVL	R11, R11;MOVL	R8, R12;MOVL	(R9)(R12*1), R12;ADDL	$24, R12;ADDQ	R9, R12;MOVLQSX	(R12), R12;MOVQ	48(AX), R13;ADDL	R10, SI;MOVWLZX	(R9)(R11*1), DI;CMPQ	R13, R12;JLS	an;MOVQ	40(AX), R9;SHLQ	$4, R12;MOVQ	(R12)(R9*1), R10;MOVQ	8(R12)(R9*1), DX;MOVQ	Ty2(SB), BX;CMPQ	R10, BX;JNE	am;MOVQ	(DX), R9;MOVL	DI, R10;NOTL	R10;LEAL	(SI)(R10*1), CX;LEAL	8(CX), CX;MOVL	R8, BX;ADJSP $-24;CALL	R9;ADJSP $24;JMP	aj;ai:;LEAL	8(SI), R10;MOVL	(R9)(R10*1), R10;LEAL	(R10)(SI*1), R11;LEAL	8(R11), R11;MOVL	R11, R11;MOVL	R8, R12;MOVL	(R9)(R12*1), R12;ADDL	$24, R12;ADDQ	R9, R12;MOVLQSX	(R12), R12;MOVQ	48(AX), R13;ADDL	R10, SI;MOVWLZX	(R9)(R11*1), DI;CMPQ	R13, R12;JLS	al;MOVQ	40(AX), R9;SHLQ	$4, R12;MOVQ	(R12)(R9*1), R10;MOVQ	8(R12)(R9*1), DX;MOVQ	Ty2(SB), BX;CMPQ	R10, BX;JNE	ak;MOVQ	(DX), R9;MOVL	DI, R10;NOTL	R10;LEAL	(SI)(R10*1), CX;LEAL	8(CX), CX;MOVL	R8, BX;ADJSP $-24;CALL	R9;ADJSP $24;aj:;MOVL	68(SP), AX
+MOVQ	m+0(FP), CX
+MOVL	AX, 64(CX)
+RET
+ak:;MOVQ	R10, AX;MOVQ	Ty1(SB), CX;CALL	Tsig(SB);al:;CALL	Tbnd(SB);am:;MOVQ	R10, AX;MOVQ	Ty1(SB), CX;CALL	Tsig(SB);an:;CALL	Tbnd(SB);ao:;MOVQ	R9, AX;MOVQ	Ty1(SB), CX;CALL	Tsig(SB);ap:;CALL	Tbnd(SB);aq:;MOVQ	R8, AX;MOVQ	Ty1(SB), CX;CALL	Tsig(SB);ar:;CALL	Tbnd(SB);as:;MOVQ	R13, AX;MOVQ	Ty1(SB), CX;CALL	Tsig(SB);at:;CALL	Tbnd(SB);XCHGL	AX, AX
+
+TEXT ·Fn31333(SB), $80-28
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 60(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-20(SI), R8;MOVL	DI, (DX)(R8*1);LEAL	-20(SI), R9;MOVL	64(AX), R10;LEAL	-16(R10), R11;MOVL	R11, 64(AX);MOVL	R9, R9;MOVL	(R9)(DX*1), R11;MOVL	R11, R12;ADDQ	DX, R12;MOVBQSX	(R12), R12;LEAL	1(R11), R13;MOVBLZX	R12B, R15;TESTL	R12, R12;JGE	a1;MOVL	R13, R13;ADDQ	DX, R13;MOVBQSX	(R13), R13;TESTL	R13, R13;JGE	a0
+MOVL	CX, l1+12(FP)
+MOVL	R8, 68(SP);LEAL	1(R11), R12;MOVBLZX	(R12)(DX*1), R12;SHLL	$7, R12;LEAL	2(R11), R13;LEAL	(R15)(R12*1), R12;LEAL	-128(R12), R12;MOVL	$14, DI;JMP	aa;a0:;ADDL	$2, R11;MOVL	R11, (DX)(R9*1);ANDL	$127, R12;SHLL	$7, R13;ORL	R13, R12;JMP	a2;a1:;MOVL	R13, (DX)(R9*1);MOVL	R15, R12;a2:;MOVL	R10, 64(AX);MOVL	(R8)(DX*1), R8;TESTL	R8, R8;JNE	a3;XORL	R8, R8;JMP	a5;a3:;LEAL	68(BX), R9;MOVL	(R9)(DX*1), R10;TESTL	R10, R10;JGT	a4;XORL	R8, R8;JMP	a5;a4:;LEAL	16(BX), R10;MOVL	(R10)(DX*1), R11;LEAL	4(BX), R13;MOVL	(R13)(DX*1), R13;MOVL	R8, R15;SUBL	R13, R15;ADDL	R15, R12;MOVL	R12, (DX)(R10*1);MOVL	BX, R10;MOVL	R12, R15;SARL	$31, R12;ANDL	R15, R12;ADDL	R13, R12;MOVL	R12, (DX)(R10*1);LEAL	-4(SI), R10;MOVL	R10, R10;SUBL	R15, R11;MOVL	R11, (DX)(R10*1);DECL	(DX)(R9*1);a5:;LEAL	-16(SI), DX;MOVL	DX, 64(AX);TESTL	R8, R8;JNE	a6;XORL	CX, CX;JMP	a8;a6:
+MOVQ	AX, m+0(FP)
+MOVL	BX, l0+8(FP)
+MOVL	BX, DI;MOVL	CX, BX;MOVL	R8, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p156·Fn31306(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI
+MOVL	l0+8(FP), R8
+LEAL	68(R8), R9;INCL	(SI)(R9*1);MOVL	60(SP), R9;LEAL	-4(R9), R10;MOVL	R10, R10;MOVL	(R10)(SI*1), R10;LEAL	16(R8), R11;ADDL	(SI)(R11*1), R10;MOVL	R10, (SI)(R11*1);LEAL	60(R8), R11;MOVL	(R11)(SI*1), R11;TESTL	R11, R11;JNE	a7;LEAL	4(R8), CX;MOVL	R8, BX;MOVL	R10, DI;SARL	$31, R10;ANDL	DI, R10;ADDL	(SI)(CX*1), R10;MOVL	R10, (SI)(BX*1);TESTL	R11, R11;a7:;MOVL	$0, CX;CMOVLEQ	AX, CX;MOVQ	DX, AX;MOVL	R9, SI;a8:;MOVL	SI, 64(AX);MOVL	CX, AX
+MOVL AX, r0+24(FP)
+RET
+a9:;ADDL	$7, DI
+MOVL	l1+12(FP), CX
+MOVQ	SI, R12;MOVL	R8, R13;MOVL	60(SP), SI;MOVL	68(SP), R8;aa:;CMPL	DI, $28;JEQ	ab;MOVL	R13, R15;ADDQ	DX, R15;MOVBQSX	(R15), R15;MOVBLZX	R15B, CX;DECL	CX;MOVL	CX, 64(SP);MOVLQSX	DI, SI;MOVQ	SI, CX;MOVL	64(SP), R8;SHLL	CX, R8;MOVLQSX	R8, SI;MOVLQSX	R12, R8;ADDQ	R8, SI;LEAL	1(R13), R8;TESTL	R15, R15;JLT	a9
+MOVL	l1+12(FP), CX
+MOVQ	SI, R12;MOVL	R8, R11;MOVL	60(SP), SI;MOVL	68(SP), R8;JMP	ad;ab:;LEAL	4(R11), R13;MOVBLZX	(R13)(DX*1), R13;CMPL	R13, $7;JLS	ac;XORL	R12, R12;XORL	R11, R11;JMP	ad;ac:;SHLL	$28, R13;LEAL	(R13)(R12*1), R12;LEAL	-268435456(R12), R12;ADDL	$5, R11;CMPL	R12, $2147483631;MOVL	$0, R13;CMOVLHI	R13, R12;CMOVLHI	R13, R11;ad:;LEAL	-8(R10), R13;LEAL	-4(R10), R15;MOVL	R12, (DX)(R15*1);MOVL	R13, R13;MOVL	R11, (DX)(R13*1);LEAL	-8(R10), R11;MOVL	(R11)(DX*1), R11;MOVL	R11, (DX)(R9*1);MOVL	(R15)(DX*1), R12;JMP	a2
+
+TEXT ·Fn31699(SB), $0-20
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	CX, CX;MOVL	(DX)(CX*1), CX;CMPL	CX, $127;JLS	a2;CMPL	CX, $2047;JLS	a1;CMPL	CX, $1114111;MOVL	$65533, SI;CMOVLHI	SI, CX;CMPL	CX, $65535;JHI	a0;MOVL	CX, SI;ANDL	$63, CX;ORL	$128, CX;LEAL	2(BX), DI;MOVB	CL, (DX)(DI*1);MOVL	SI, CX;SHRL	$12, SI;ORL	$224, SI;MOVL	BX, DI;MOVB	SIB, (DX)(DI*1);SHRL	$6, CX;ANDL	$63, CX;ORL	$128, CX;INCL	BX;MOVB	CL, (DX)(BX*1);MOVL	$3, AX
+MOVL AX, r0+16(FP)
+RET
+a0:;MOVL	CX, SI;ANDL	$63, CX;ORL	$128, CX;LEAL	3(BX), DI;MOVB	CL, (DX)(DI*1);MOVL	SI, CX;SHRL	$18, SI;ORL	$240, SI;MOVL	BX, DI;MOVB	SIB, (DX)(DI*1);MOVL	CX, SI;SHRL	$6, CX;ANDL	$63, CX;ORL	$128, CX;LEAL	2(BX), DI;MOVB	CL, (DX)(DI*1);SHRL	$12, SI;ANDL	$63, SI;ORL	$128, SI;LEAL	1(BX), CX;MOVB	SIB, (DX)(CX*1);MOVL	$4, AX
+MOVL AX, r0+16(FP)
+RET
+a1:;MOVL	CX, SI;ANDL	$63, CX;ORL	$128, CX;LEAL	1(BX), DI;MOVB	CL, (DX)(DI*1);SHRL	$6, SI;ORL	$192, SI;MOVL	BX, CX;MOVB	SIB, (DX)(CX*1);MOVL	$2, AX
+MOVL AX, r0+16(FP)
+RET
+a2:;MOVL	BX, BX;MOVB	CL, (DX)(BX*1);MOVL	$1, AX
+MOVL AX, r0+16(FP)
+RET
+
+TEXT ·Fn31956(SB), $80-36
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVLQSX l3+20(FP), SI
+MOVLQSX l4+24(FP), R8
+MOVL	64(AX), CX;MOVL	CX, 52(SP);ADDL	$-32, CX;MOVL	CX, 60(SP);MOVL	CX, 64(AX);MOVL	$76, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX;MOVL	AX, 64(SP)
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX
+MOVL	l3+20(FP), SI
+MOVL	SI, DI;MOVL	(DI)(DX*1), R8;MOVL	$0, (DX)(DI*1);ADDL	$4, SI;MOVQ	(SI)(DX*1), DI;MOVQ	$0, (DX)(SI*1)
+MOVL	l2+16(FP), SI
+MOVL	SI, SI;MOVQ	(SI)(DX*1), SI;MOVL	52(SP), R9;LEAL	-8(R9), R10;MOVQ	SI, (DX)(R10*1);LEAL	-20(R9), R10;MOVL	R8, (DX)(R10*1);LEAL	-16(R9), R8;MOVL	R8, 68(SP);MOVQ	DI, (DX)(R8*1);LEAL	-20(R9), DI;MOVL	DI, 56(SP);LEAL	16(AX), DI;LEAL	12(AX), R8;LEAL	4(AX), R10;LEAL	24(AX), R11;MOVL	AX, R12;MOVL	60(SP), R13;MOVL	R13, R13;MOVQ	SI, (DX)(R13*1);MOVQ	$0, (DX)(DI*1)
+MOVL	l0+8(FP), SI
+MOVL	SI, (DX)(R8*1);MOVQ	$0, (DX)(R10*1)
+MOVL	l1+12(FP), SI
+MOVL	SI, (DX)(R11*1);MOVL	$34821792, (DX)(R12*1);MOVL	(R13)(DX*1), SI;LEAL	-28(R9), DI;MOVL	(DI)(DX*1), DI;LEAL	28(AX), BX;MOVQ	CX, AX;MOVL	SI, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn45218(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), CX;MOVL	64(SP), DX;LEAL	40(DX), SI;LEAL	48(DX), DI;MOVL	$0, (CX)(DI*1);MOVL	SI, SI;MOVQ	$0, (CX)(SI*1);LEAL	44(DX), R8;MOVL	52(SP), R9;ADDL	$-12, R9;MOVL	56(SP), R10;MOVL	R10, R11;MOVL	(R11)(CX*1), R12;MOVL	R12, (CX)(SI*1);MOVL	68(SP), SI;MOVL	(SI)(CX*1), SI;MOVL	SI, (CX)(R8*1);MOVL	(R9)(CX*1), SI;MOVL	SI, (CX)(DI*1);MOVL	$0, (CX)(R9*1);MOVQ	$0, (CX)(R11*1)
+MOVL	l4+24(FP), SI
+LEAL	16(SI), DI;MOVL	(DI)(CX*1), DI;LEAL	68(DX), R8;MOVL	DI, (CX)(R8*1);LEAL	8(SI), DI;MOVQ	(DI)(CX*1), DI;LEAL	60(DX), R8;MOVQ	DI, (CX)(R8*1);MOVL	SI, SI;MOVQ	(SI)(CX*1), SI;LEAL	52(DX), DI;MOVQ	SI, (CX)(DI*1);ADDL	$72, DX;MOVL	$0, (CX)(DX*1);MOVL	64(AX), BX;LEAL	-16(BX), DX;MOVL	DX, 64(AX);LEAL	-4(BX), DX;MOVL	R10, (CX)(DX*1);ADDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p169·Fn16588(SB);MOVL	52(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVL	64(SP), AX
+MOVL AX, r0+32(FP)
+RET
+
+TEXT ·Fn32102(SB), $72-16
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-16(SI), DI;MOVL	DI, 64(AX);MOVL	CX, DI;MOVL	(DI)(DX*1), DI;LEAL	4(CX), R8;MOVL	DI, (DX)(R8*1);LEAL	260(BX), DI;LEAL	256(BX), R8;MOVL	(DI)(DX*1), DI;MOVL	DI, 44(SP);MOVL	(R8)(DX*1), R8;JMP	a1;a0:;MOVL	R8, 60(SP);MOVL	R8, DI;MOVL	(DX)(DI*1), DI;LEAL	-4(SI), R8;MOVL	DI, (DX)(R8*1);LEAL	-4(SI), DX;MOVL	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn660(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	60(SP), R8;ADDL	$4, R8
+MOVL	l1+12(FP), CX
+MOVL	l0+8(FP), BX
+MOVL	48(SP), SI;MOVL	44(SP), DI;a1:;CMPL	R8, DI;JNE	a0;LEAL	272(BX), DI;LEAL	268(BX), R8;MOVL	(DX)(DI*1), DI;MOVL	DI, 40(SP);MOVL	(DX)(R8*1), R8;JMP	a3;a2:;MOVL	R8, 56(SP);MOVL	R8, DI;MOVL	(DX)(DI*1), DI;LEAL	-8(SI), R8;MOVL	DI, (DX)(R8*1);LEAL	-8(SI), DX;MOVL	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn660(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	56(SP), R8;ADDL	$4, R8
+MOVL	l1+12(FP), CX
+MOVL	l0+8(FP), BX
+MOVL	48(SP), SI;MOVL	40(SP), DI;a3:;CMPL	R8, DI;JNE	a2;LEAL	288(BX), DI;LEAL	284(BX), R8;MOVL	(DX)(DI*1), DI;MOVL	DI, 36(SP);MOVL	(DX)(R8*1), R8;JMP	a5;a4:;MOVL	R8, 52(SP);MOVL	R8, DI;MOVL	(DX)(DI*1), DI;LEAL	-12(SI), R8;MOVL	DI, (DX)(R8*1);LEAL	-12(SI), DX;MOVL	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn660(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	52(SP), R8;ADDL	$4, R8
+MOVL	l1+12(FP), CX
+MOVL	48(SP), SI;MOVL	36(SP), DI;a5:;CMPL	R8, DI;JNE	a4;MOVL	SI, 64(AX)
+RET
+
+TEXT ·Fn32948(SB), $88-28
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVLQSX l3+20(FP), SI
+MOVQ	32(AX), CX;MOVL	64(AX), DX;MOVL	DX, 52(SP);LEAL	-16(DX), R8;MOVL	R8, 64(AX);LEAL	-8(DX), R8;MOVL	R8, 76(SP);MOVL	SI, (CX)(R8*1);ADDL	$-4, DX;MOVL	DX, 72(SP);MOVL	DI, (CX)(DX*1);MOVL	$56, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX;MOVL	AX, 68(SP)
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;MOVL	$0, (DX)(SI*1);MOVL	72(SP), SI;MOVL	$0, (DX)(SI*1);MOVL	64(CX), SI;MOVL	SI, 48(SP);LEAL	-16(SI), DI;MOVL	DI, 64(CX);LEAL	4(AX), CX;MOVQ	$0, (DX)(CX*1);LEAL	12(AX), CX;MOVQ	$0, (DX)(CX*1);LEAL	20(AX), CX;MOVQ	$0, (DX)(CX*1);LEAL	28(AX), CX
+MOVL	l0+8(FP), DI
+MOVB	DIB, (DX)(CX*1);MOVL	AX, CX;MOVL	$34807556, (DX)(CX*1);LEAL	-8(SI), CX;MOVL	CX, 76(SP)
+MOVL	l3+20(FP), DI
+MOVL	DI, (DX)(CX*1);LEAL	-4(SI), CX;MOVL	CX, 72(SP)
+MOVL	l2+16(FP), SI
+MOVL	SI, (DX)(CX*1);LEAL	32(AX), CX;MOVL	CX, 64(SP);LEAL	40(AX), SI;MOVL	$0, (DX)(SI*1);MOVL	CX, CX;MOVQ	$0, (DX)(CX*1)
+MOVL	l1+12(FP), CX
+MOVL	CX, SI;MOVL	(SI)(DX*1), SI;MOVL	SI, 60(SP);ADDL	$4, CX;MOVL	(CX)(DX*1), AX;MOVL	AX, 56(SP);MOVL	AX, CX;SUBL	SI, CX;MOVL	CX, AX;MOVL	$12, BX;MOVL AX, (SP);MOVL BX, 4(SP);CALL Hp0(SB);MOVLQSX 8(SP), AX;MOVL	64(SP), BX;MOVL	60(SP), CX;MOVL	56(SP), DI;MOVL	AX, SI
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn19643(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), CX;MOVL	68(SP), DX;LEAL	44(DX), SI
+MOVL	l2+16(FP), DI
+MOVL	DI, (CX)(SI*1);LEAL	52(DX), SI;MOVL	$0, (CX)(SI*1);ADDL	$48, DX
+MOVL	l3+20(FP), SI
+MOVL	SI, (CX)(DX*1);MOVL	72(SP), DX;MOVL	$0, (CX)(DX*1);MOVL	76(SP), DX;MOVL	$0, (CX)(DX*1);MOVL	48(SP), BX;ADDL	$-8, BX;XORL	CX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn11466(SB);MOVL	48(SP), BX;ADDL	$-4, BX
+MOVQ	m+0(FP), AX
+XORL	CX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn11463(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), AX
+MOVL	CX, 64(AX);MOVL	52(SP), BX;ADDL	$-8, BX;XORL	CX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn11466(SB);MOVL	52(SP), BX;ADDL	$-4, BX
+MOVQ	m+0(FP), AX
+XORL	CX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn11463(SB);MOVL	52(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVL	68(SP), AX
+MOVL AX, r0+24(FP)
+RET
+
+TEXT ·Fn33925(SB), $280-16
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 140(SP);LEAL	-48(SI), DI;MOVL	DI, 64(AX);LEAL	4(BX), DI;MOVL	(DI)(DX*1), DI;TESTL	DI, DI;JEQ	a0;LEAL	-44(SI), BX;MOVL	BX, 72(SP);MOVL	DI, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn6494(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	140(SP), SI;LEAL	-45(SI), DI;MOVB	$0, (DX)(DI*1);LEAL	-46(SI), DI;MOVB	$0, (DX)(DI*1);LEAL	-45(SI), DX;LEAL	-46(SI), R8
+MOVL	l1+12(FP), BX
+MOVL	$33708517, CX;MOVL	72(SP), DI;MOVL	DX, SI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);MOVL R8, 24(SP);CALL Fn31964(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX
+MOVL	l1+12(FP), CX
+MOVL	l0+8(FP), BX
+MOVL	140(SP), SI;a0:;LEAL	8(BX), DI;MOVL	(DI)(DX*1), DI;TESTL	DI, DI;JEQ	a1;LEAL	-44(SI), BX;MOVL	BX, 68(SP);MOVL	DI, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn6494(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	140(SP), SI;LEAL	-45(SI), DI;MOVB	$0, (DX)(DI*1);LEAL	-46(SI), DI;MOVB	$0, (DX)(DI*1);LEAL	-45(SI), DX;LEAL	-46(SI), R8
+MOVL	l1+12(FP), BX
+MOVL	$33708532, CX;MOVL	68(SP), DI;MOVL	DX, SI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);MOVL R8, 24(SP);CALL Fn31964(SB)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX
+MOVL	l1+12(FP), CX
+MOVL	l0+8(FP), BX
+MOVL	140(SP), SI;a1:;LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-1(SI), DI;MOVB	$0, (DX)(DI*1);LEAL	16(BX), R8;MOVL	(DX)(R8*1), R9;LEAL	23(BX), R10;ADDQ	DX, R10;MOVBQSX	(R10), R11;TESTL	R11, R11;CMOVLLT	R9, R11;TESTL	R11, R11;JEQ	a4;MOVL	DI, 260(SP);LEAL	-16(SI), DI;MOVL	DI, 96(SP);LEAL	12(BX), R9;MOVL	64(AX), R11;MOVL	R11, 136(SP);LEAL	-16(R11), R12;MOVL	R12, 64(AX);MOVL	(DX)(R8*1), R8;MOVBQSX	(R10), R10;LEAL	-4(R11), R13;MOVL	R9, R15;ADDL	$-8, R11;MOVL	R12, AX;ADDL	$36, BX;MOVL	BX, 256(SP);LEAL	-17(SI), BX;MOVL	BX, 252(SP);LEAL	-17(SI), BX;MOVL	BX, 220(SP);DECL	SI;MOVL	SI, 216(SP);LEAL	4(CX), SI;MOVL	SI, 248(SP);LEAL	8(CX), SI;MOVL	SI, 244(SP);TESTL	R10, R10;CMOVLLT	R8, R10;MOVL	R10, (DX)(R13*1);MOVL	(R15)(DX*1), SI;CMOVLLT	SI, R9;MOVL	R9, (DX)(R11*1);MOVQ	(DX)(R11*1), SI;MOVQ	SI, (DX)(AX*1)
+MOVQ	m+0(FP), AX
+MOVL	DI, BX;MOVL	R12, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn41714(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	136(SP), SI;MOVL	SI, 64(AX);MOVL	256(SP), SI;MOVBLZX	(DX)(SI*1), SI;ANDL	$1, SI;MOVL	252(SP), DI;MOVB	SIB, (DX)(DI*1);MOVL	64(AX), SI;MOVL	SI, 92(SP);LEAL	-64(SI), DI;MOVL	DI, 64(AX);MOVL	248(SP), DI;MOVL	(DX)(DI*1), R8;MOVL	R8, 212(SP);LEAL	-52(SI), R9;MOVL	R9, 256(SP);MOVL	R8, (DX)(R9*1);LEAL	-32(SI), R10;MOVL	R10, 252(SP);LEAL	-36(SI), R11;MOVL	R11, 240(SP);LEAL	-40(SI), R12;MOVL	R12, 236(SP);LEAL	-44(SI), R13;LEAL	-48(SI), R15;LEAL	-4(SI), CX;LEAL	-8(SI), BX;LEAL	-12(SI), DI;LEAL	-16(SI), R9;LEAL	-20(SI), AX;LEAL	-52(SI), R8;MOVL	R8, 208(SP);LEAL	-28(SI), R8;ADDL	$-24, SI;MOVL	SI, 232(SP);MOVL	244(SP), SI;MOVL	(DX)(SI*1), SI;MOVL	SI, 244(SP)
+MOVL	l1+12(FP), SI
+MOVL	SI, (DX)(R10*1);MOVL	216(SP), R10;MOVL	R10, (DX)(R11*1);MOVL	220(SP), R11;MOVL	R11, (DX)(R12*1);MOVL	96(SP), R12;MOVL	R12, (DX)(R13*1);MOVL	$33702060, (DX)(R15*1);MOVL	SI, (DX)(CX*1);MOVL	R10, (DX)(BX*1);MOVL	R11, (DX)(DI*1);MOVL	R12, (DX)(R9*1);MOVL	$33702060, (DX)(AX*1);MOVL	208(SP), R10;MOVL	R10, (DX)(R8*1);MOVL	232(SP), R11;MOVL	R10, (DX)(R11*1);MOVL	244(SP), R10;MOVL	212(SP), R11;CMPL	R10, R11;JLS	a2;MOVL	R8, 244(SP);MOVL	92(SP), R9;ADDL	$-48, R9;MOVL	252(SP), R10;MOVL	(DX)(R10*1), BX;MOVL	R9, R9;MOVL	(DX)(R9*1), CX;MOVL	(DX)(R13*1), DI;MOVL	236(SP), R9;MOVL	(DX)(R9*1), SI;MOVL	240(SP), R9;MOVL	(DX)(R9*1), R8
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);MOVL R8, 24(SP);CALL Fn35667(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	244(SP), R9;MOVL	(R9)(DX*1), R9;ADDL	$40, (DX)(R9*1);JMP	a3;a2:;MOVL	92(SP), SI;ADDL	$-24, SI;MOVL	SI, 104(SP);MOVL	(DX)(CX*1), CX;MOVL	CX, 112(SP);MOVL	(DX)(AX*1), SI;MOVL	SI, 192(SP);MOVL	(DX)(R9*1), SI;MOVL	SI, 188(SP);MOVL	(DX)(DI*1), SI;MOVL	SI, 184(SP);MOVL	(DX)(BX*1), SI;MOVL	SI, 180(SP)
+MOVQ	m+0(FP), SI
+MOVL	64(SI), DI;MOVL	DI, 176(SP);ADDL	$-16, DI;MOVL	DI, 228(SP);MOVL	DI, 64(SI);MOVL	CX, SI;MOVQ	SI, 264(SP);ADDL	$4, CX;MOVL	CX, 252(SP);MOVL	(DX)(CX*1), AX;SUBL	(DX)(SI*1), AX;MOVL	$40, BX;MOVL AX, (SP);MOVL BX, 4(SP);CALL Hp0(SB);MOVLQSX 8(SP), AX;LEAL	1(AX), CX
+MOVQ	m+0(FP), AX
+MOVL	112(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn19696(SB);MOVLQSX 16(SP), AX;MOVL	AX, 172(SP)
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), CX;MOVL	252(SP), DX;MOVL	(CX)(DX*1), AX;MOVQ	264(SP), DX;SUBL	(CX)(DX*1), AX;MOVL	$40, BX;MOVL AX, (SP);MOVL BX, 4(SP);CALL Hp0(SB);MOVLQSX 8(SP), AX;MOVL	228(SP), BX;MOVL	172(SP), CX;MOVL	AX, DI
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn19697(SB);MOVLQSX 24(SP), AX;MOVL	AX, 88(SP)
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;LEAL	8(AX), SI;MOVL	SI, 244(SP);MOVL	(SI)(DX*1), BX;MOVL	BX, 204(SP);MOVQ	CX, AX;MOVL	192(SP), CX;MOVL	188(SP), DI;MOVL	184(SP), SI;MOVL	180(SP), R8;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);MOVL R8, 24(SP);CALL Fn35668(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), CX;MOVL	204(SP), DX;ADDL	$40, DX;MOVL	244(SP), SI;MOVL	DX, (CX)(SI*1);MOVL	112(SP), BX;MOVL	88(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn35670(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), CX;MOVL	252(SP), DX;MOVL	(CX)(DX*1), CX;MOVL	CX, 168(SP);MOVL	88(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn35671(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	176(SP), CX;MOVL	CX, 64(AX);MOVL	104(SP), CX;MOVL	CX, CX;MOVL	(CX)(DX*1), CX;MOVL	168(SP), SI;MOVL	SI, (DX)(CX*1);a3:;MOVL	256(SP), CX;MOVL	(DX)(CX*1), CX;MOVL	248(SP), SI;MOVL	CX, (DX)(SI*1);MOVL	92(SP), CX;MOVL	CX, 64(AX);MOVL	96(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX
+MOVL	l1+12(FP), CX
+MOVL	l0+8(FP), BX
+MOVL	140(SP), SI;MOVL	260(SP), DI;a4:;MOVB	$0, (DX)(DI*1);LEAL	28(BX), DI;MOVL	(DX)(DI*1), R8;LEAL	35(BX), R9;ADDQ	DX, R9;MOVBQSX	(R9), R10;TESTL	R10, R10;CMOVLLT	R8, R10;TESTL	R10, R10;JEQ	a7;LEAL	-16(SI), R8;MOVL	R8, 84(SP);LEAL	24(BX), R10;MOVL	64(AX), R11;MOVL	R11, 164(SP);LEAL	-16(R11), R12;MOVL	R12, 64(AX);MOVL	(DX)(DI*1), DI;MOVBQSX	(R9), R9;LEAL	-4(R11), R13;MOVL	R10, R15;ADDL	$-8, R11;MOVL	R12, AX;ADDL	$36, BX;MOVL	BX, 260(SP);LEAL	-17(SI), BX;MOVL	BX, 256(SP);LEAL	-17(SI), BX;MOVL	BX, 160(SP);DECL	SI;MOVL	SI, 156(SP);LEAL	4(CX), SI;MOVL	SI, 252(SP);LEAL	8(CX), SI;MOVL	SI, 248(SP);TESTL	R9, R9;CMOVLLT	DI, R9;MOVL	R9, (DX)(R13*1);MOVL	(R15)(DX*1), SI;CMOVLLT	SI, R10;MOVL	R10, (DX)(R11*1);MOVQ	(DX)(R11*1), SI;MOVQ	SI, (DX)(AX*1)
+MOVQ	m+0(FP), AX
+MOVL	R8, BX;MOVL	R12, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn41714(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	164(SP), SI;MOVL	SI, 64(AX);MOVL	260(SP), SI;MOVBLZX	(DX)(SI*1), SI;SHRL	$1, SI;ANDL	$1, SI;MOVL	256(SP), DI;MOVB	SIB, (DX)(DI*1);MOVL	64(AX), SI;MOVL	SI, 80(SP);LEAL	-64(SI), DI;MOVL	DI, 64(AX);MOVL	252(SP), DI;MOVL	(DX)(DI*1), R8;MOVL	R8, 152(SP);LEAL	-52(SI), R9;MOVL	R9, 260(SP);MOVL	R8, (DX)(R9*1);LEAL	-32(SI), R10;MOVL	R10, 256(SP);LEAL	-36(SI), R11;MOVL	R11, 244(SP);LEAL	-40(SI), R12;MOVL	R12, 240(SP);LEAL	-44(SI), R13;LEAL	-48(SI), R15;LEAL	-4(SI), CX;LEAL	-8(SI), BX;LEAL	-12(SI), DI;LEAL	-16(SI), R9;LEAL	-20(SI), AX;LEAL	-52(SI), R8;MOVL	R8, 148(SP);LEAL	-28(SI), R8;ADDL	$-24, SI;MOVL	SI, 236(SP);MOVL	248(SP), SI;MOVL	(DX)(SI*1), SI;MOVL	SI, 248(SP)
+MOVL	l1+12(FP), SI
+MOVL	SI, (DX)(R10*1);MOVL	156(SP), R10;MOVL	R10, (DX)(R11*1);MOVL	160(SP), R11;MOVL	R11, (DX)(R12*1);MOVL	84(SP), R12;MOVL	R12, (DX)(R13*1);MOVL	$33565809, (DX)(R15*1);MOVL	SI, (DX)(CX*1);MOVL	R10, (DX)(BX*1);MOVL	R11, (DX)(DI*1);MOVL	R12, (DX)(R9*1);MOVL	$33565809, (DX)(AX*1);MOVL	148(SP), SI;MOVL	SI, (DX)(R8*1);MOVL	236(SP), R10;MOVL	SI, (DX)(R10*1);MOVL	248(SP), SI;MOVL	152(SP), R10;CMPL	SI, R10;JLS	a5;MOVL	R8, 248(SP);MOVL	80(SP), R9;ADDL	$-48, R9;MOVL	256(SP), R10;MOVL	(DX)(R10*1), BX;MOVL	R9, R9;MOVL	(DX)(R9*1), CX;MOVL	(DX)(R13*1), DI;MOVL	240(SP), R9;MOVL	(DX)(R9*1), SI;MOVL	244(SP), R9;MOVL	(DX)(R9*1), R8
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);MOVL R8, 24(SP);CALL Fn35667(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	248(SP), R9;MOVL	(R9)(DX*1), R9;ADDL	$40, (DX)(R9*1);JMP	a6;a5:;MOVL	80(SP), SI;ADDL	$-24, SI;MOVL	SI, 100(SP);MOVL	(DX)(CX*1), CX;MOVL	CX, 108(SP);MOVL	(DX)(AX*1), SI;MOVL	SI, 200(SP);MOVL	(DX)(R9*1), SI;MOVL	SI, 196(SP);MOVL	(DX)(DI*1), SI;MOVL	SI, 132(SP);MOVL	(DX)(BX*1), SI;MOVL	SI, 128(SP)
+MOVQ	m+0(FP), SI
+MOVL	64(SI), DI;MOVL	DI, 124(SP);ADDL	$-16, DI;MOVL	DI, 224(SP);MOVL	DI, 64(SI);MOVL	CX, SI;MOVQ	SI, 264(SP);ADDL	$4, CX;MOVL	CX, 256(SP);MOVL	(DX)(CX*1), AX;SUBL	(DX)(SI*1), AX;MOVL	$40, BX;MOVL AX, (SP);MOVL BX, 4(SP);CALL Hp0(SB);MOVLQSX 8(SP), AX;LEAL	1(AX), CX
+MOVQ	m+0(FP), AX
+MOVL	108(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn19696(SB);MOVLQSX 16(SP), AX;MOVL	AX, 120(SP)
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), CX;MOVL	256(SP), DX;MOVL	(CX)(DX*1), AX;MOVQ	264(SP), DX;SUBL	(CX)(DX*1), AX;MOVL	$40, BX;MOVL AX, (SP);MOVL BX, 4(SP);CALL Hp0(SB);MOVLQSX 8(SP), AX;MOVL	224(SP), BX;MOVL	120(SP), CX;MOVL	AX, DI
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn19697(SB);MOVLQSX 24(SP), AX;MOVL	AX, 76(SP)
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;LEAL	8(AX), SI;MOVL	SI, 248(SP);MOVL	(SI)(DX*1), BX;MOVL	BX, 144(SP);MOVQ	CX, AX;MOVL	200(SP), CX;MOVL	196(SP), DI;MOVL	132(SP), SI;MOVL	128(SP), R8;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);MOVL R8, 24(SP);CALL Fn35668(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), CX;MOVL	144(SP), DX;ADDL	$40, DX;MOVL	248(SP), SI;MOVL	DX, (CX)(SI*1);MOVL	108(SP), BX;MOVL	76(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn35670(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), CX;MOVL	256(SP), DX;MOVL	(CX)(DX*1), CX;MOVL	CX, 116(SP);MOVL	76(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn35671(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	124(SP), CX;MOVL	CX, 64(AX);MOVL	100(SP), CX;MOVL	CX, CX;MOVL	(CX)(DX*1), CX;MOVL	116(SP), SI;MOVL	SI, (DX)(CX*1);a6:;MOVL	260(SP), CX;MOVL	(DX)(CX*1), CX;MOVL	252(SP), SI;MOVL	CX, (DX)(SI*1);MOVL	80(SP), CX;MOVL	CX, 64(AX);MOVL	84(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVL	140(SP), SI;a7:;MOVL	SI, 64(AX)
+RET
+
+TEXT ·Fn3579(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 76(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 72(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 68(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	72(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	48(SP), SI;MOVL	76(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;JMP	a6;a5:;MOVL	$20, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;LEAL	12(AX), SI;MOVQ	$0, (DX)(SI*1);MOVL	AX, SI;MOVL	$34845720, (DX)(SI*1);LEAL	4(AX), SI;MOVL	$0, (DX)(SI*1);MOVL	48(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (DX)(SI*1);ADDL	$-28, BX;MOVL	BX, 52(SP);MOVL	AX, DI;MOVQ	CX, AX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;a6:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn362(SB), $136-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 88(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 100(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 96(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 92(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	92(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	96(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	88(SP), SI;MOVL	100(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 112(SP);CMPL	R9, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	100(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	112(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	88(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	60(SP), R8;JMP	a9;a5:;LEAL	8(CX), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn31054(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVQ	112(SP), DI;LEAL	12(DI), SI;MOVBLZX	(DX)(SI*1), SI;BTL	$0, SI;JCC	a8;LEAL	20(DI), SI;MOVL	(SI)(DX*1), SI;BTL	$0, SI;JCC	a6;ADDL	$7, SI;JMP	a7;a6:;LEAL	20(DI), SI;a7:;LEAL	24(DI), R8;MOVL	(R8)(DX*1), R8;LEAL	(R8)(AX*1), R9;SHLL	$2, R8;JMP	ab;a8:;LEAL	16(DI), DX;MOVQ	DI, BX;MOVL	DX, DI;MOVL	AX, DX;MOVQ	CX, AX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	88(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	a9;MOVL	R8, 72(SP);MOVQ	SI, 104(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ	104(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	88(SP), BX;MOVL	72(SP), R8;a9:;MOVL	R8, 68(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 120(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	88(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	120(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+aa:;MOVL	R9, 84(SP);MOVL	SI, 80(SP);MOVL	R8, 76(SP);MOVL	SI, SI;MOVL	(DX)(SI*1), BX;MOVQ	CX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn29951(SB);MOVLQSX 16(SP), AX;MOVL	AX, CX;LEAQ	(CX)(CX*1), CX;LEAQ	1(CX), CX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	80(SP), DI;ADDL	$4, DI;MOVL	76(SP), R8;ADDL	$-4, R8;BSRQ	CX, CX;ADDQ	$-32, CX;NEGQ	CX;NEGL	CX;LEAL	(CX)(CX*8), CX;LEAL	352(CX), CX;SHRL	$6, CX;ADDL	AX, CX;MOVL	84(SP), R9;ADDL	CX, R9;MOVQ	DX, CX;MOVQ	SI, DX;MOVL	DI, SI;MOVQ	112(SP), DI;ab:;TESTL	R8, R8;JNE	aa;MOVL	R9, AX;JMP	a8
+
+TEXT ·Fn36264(SB), $104-20
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVL	64(AX), CX;MOVL	CX, 72(SP);ADDL	$-192, CX;MOVL	CX, 64(AX);MOVL	$33757218, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45835(SB);MOVLQSX 16(SP), AX;MOVL	72(SP), BX;ADDL	$-52, BX;MOVL	BX, 88(SP);MOVL	$33757218, CX;MOVL	AX, DI
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn45218(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), CX;MOVL	72(SP), BX;LEAL	-48(BX), DX;MOVL	(DX)(CX*1), DX;LEAL	-41(BX), SI;ADDQ	CX, SI;MOVBQSX	(SI), SI;LEAL	-36(BX), DI;MOVL	88(SP), R8;MOVL	R8, R9;LEAL	-40(BX), R10;LEAL	-88(BX), R11;LEAL	-92(BX), R12
+MOVL	l1+12(FP), R13
+ADDL	$12, R13;LEAL	-144(BX), R15;MOVL	R15, 84(SP);TESTL	SI, SI;CMOVLLT	DX, SI;MOVL	SI, (CX)(DI*1);MOVL	(R9)(CX*1), DX;CMOVLLT	DX, R8;MOVL	R8, (CX)(R10*1);MOVL	$12, (CX)(R11*1);MOVL	$33886371, (CX)(R12*1);MOVL	(R13)(CX*1), DX;MOVL	64(AX), DI;MOVL	DI, 68(SP);LEAL	-128(DI), R8;MOVL	R8, 64(AX);LEAL	-4(DI), R8;MOVL	DX, (CX)(R8*1);TESTL	DX, DX;JEQ	a1;CMPL	DX, $1;JNE	a0;MOVL	R15, BX;MOVL	$33876602, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn84(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;JMP	a2;a0:;MOVL	R8, 92(SP);LEAL	-44(DI), BX;MOVL	BX, 80(SP);MOVL	$33809671, CX;MOVL	$576, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn25070(SB);MOVLQSX 24(SP), AX;MOVL	AX, 76(SP);MOVL	AX, BX;MOVL	$34272121, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn18428(SB);MOVLQSX 16(SP), AX;MOVL	68(SP), CX;ADDL	$-4, CX;MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn23477(SB);MOVLQSX 16(SP), AX;MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn25077(SB)
+MOVQ	m+0(FP), AX
+MOVL	76(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn25071(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	68(SP), BX;LEAL	-40(BX), SI;MOVL	$19, (DX)(SI*1);LEAL	-44(BX), SI;MOVL	$34208223, (DX)(SI*1);MOVL	92(SP), SI;MOVL	(SI)(DX*1), CX;ADDL	$-84, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn5218(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	68(SP), R8;LEAL	-120(R8), R9;MOVL	$1, (SI)(R9*1);LEAL	-124(R8), R9;MOVL	$34207740, (SI)(R9*1);LEAL	-124(R8), SI;MOVL	84(SP), BX;MOVL	80(SP), CX;MOVL	AX, DI;MOVQ	DX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn41689(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;JMP	a2;a1:;MOVL	R15, BX;MOVL	$33852927, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn84(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;a2:;MOVL	68(SP), R9;MOVL	R9, 64(AX);MOVL	72(SP), CX;LEAL	-140(CX), R9;MOVL	(R9)(DX*1), R9;LEAL	-133(CX), R10;ADDQ	DX, R10;MOVBQSX	(R10), R10;LEAL	-128(CX), R11;LEAL	-144(CX), R12;LEAL	-132(CX), R13;LEAL	-180(CX), R15;LEAL	-184(CX), BX;LEAL	-40(CX), SI;LEAL	-92(CX), DI;LEAL	-132(CX), R8;ADDL	$-184, CX;TESTL	R10, R10;CMOVLLT	R9, R10;MOVL	R10, (DX)(R11*1);MOVL	(R12)(DX*1), R9;MOVL	84(SP), R10;CMOVLLT	R9, R10;MOVL	R10, (DX)(R13*1);MOVL	$1, (DX)(R15*1);MOVL	$34207740, (DX)(BX*1)
+MOVL	l0+8(FP), BX
+MOVL	CX, DX;MOVL	SI, CX;MOVL	R8, SI;MOVL	DX, R8;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);MOVL R8, 24(SP);CALL Fn41690(SB)
+MOVQ	m+0(FP), AX
+MOVL	84(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVL	88(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX;MOVL	72(SP), DX
+MOVQ	m+0(FP), R9
+MOVL	DX, 64(R9)
+RET
+
+TEXT ·Fn36266(SB), $104-20
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVL	64(AX), CX;MOVL	CX, 72(SP);ADDL	$-192, CX;MOVL	CX, 64(AX);MOVL	$33662971, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45835(SB);MOVLQSX 16(SP), AX;MOVL	72(SP), BX;ADDL	$-52, BX;MOVL	BX, 84(SP);MOVL	$33662971, CX;MOVL	AX, DI
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn45218(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), CX;MOVL	72(SP), BX;LEAL	-48(BX), DX;MOVL	(DX)(CX*1), DX;LEAL	-41(BX), SI;ADDQ	CX, SI;MOVBQSX	(SI), SI;LEAL	-36(BX), DI;MOVL	84(SP), R8;MOVL	R8, R9;LEAL	-40(BX), R10;LEAL	-88(BX), R11;LEAL	-92(BX), R12
+MOVL	l1+12(FP), R13
+ADDL	$12, R13;LEAL	-144(BX), R15;MOVL	R15, 88(SP);TESTL	SI, SI;CMOVLLT	DX, SI;MOVL	SI, (CX)(DI*1);MOVL	(R9)(CX*1), DX;CMOVLLT	DX, R8;MOVL	R8, (CX)(R10*1);MOVL	$15, (CX)(R11*1);MOVL	$33886652, (CX)(R12*1);MOVL	(R13)(CX*1), DX;MOVL	64(AX), DI;MOVL	DI, 68(SP);LEAL	-128(DI), R8;MOVL	R8, 64(AX);LEAL	-4(DI), R8;MOVL	R8, 92(SP);MOVL	DX, (CX)(R8*1);CMPL	DX, $1;JGT	a1;TESTL	DX, DX;JEQ	a0;CMPL	DX, $1;JNE	a2;MOVL	R15, BX;MOVL	$33869839, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn84(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;JMP	a6;a0:;MOVL	R15, BX;MOVL	$33869935, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn84(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;JMP	a6;a1:;CMPL	DX, $2;JEQ	a5;CMPL	DX, $3;JEQ	a4;CMPL	DX, $4;JEQ	a3;a2:;LEAL	-44(DI), BX;MOVL	BX, 80(SP);MOVL	$33809671, CX;MOVL	$595, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn25070(SB);MOVLQSX 24(SP), AX;MOVL	AX, 76(SP);MOVL	AX, BX;MOVL	$34287914, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn18428(SB);MOVLQSX 16(SP), AX;MOVL	68(SP), CX;ADDL	$-4, CX;MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn23477(SB);MOVLQSX 16(SP), AX;MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn25077(SB)
+MOVQ	m+0(FP), AX
+MOVL	76(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn25071(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	68(SP), BX;LEAL	-40(BX), SI;MOVL	$22, (DX)(SI*1);LEAL	-44(BX), SI;MOVL	$34209174, (DX)(SI*1);MOVL	92(SP), SI;MOVL	(SI)(DX*1), CX;ADDL	$-84, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn5218(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	68(SP), R8;LEAL	-120(R8), R9;MOVL	$1, (SI)(R9*1);LEAL	-124(R8), R9;MOVL	$34207740, (SI)(R9*1);LEAL	-124(R8), SI;MOVL	88(SP), BX;MOVL	80(SP), CX;MOVL	AX, DI;MOVQ	DX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn41689(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;JMP	a6;a3:;MOVL	R15, BX;MOVL	$33868696, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn84(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;JMP	a6;a4:;MOVL	R15, BX;MOVL	$33868371, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn84(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;JMP	a6;a5:;MOVL	R15, BX;MOVL	$33846310, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn84(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;a6:;MOVL	68(SP), R9;MOVL	R9, 64(AX);MOVL	72(SP), CX;LEAL	-140(CX), R9;MOVL	(R9)(DX*1), R9;LEAL	-133(CX), R10;ADDQ	DX, R10;MOVBQSX	(R10), R10;LEAL	-128(CX), R11;LEAL	-144(CX), R12;LEAL	-132(CX), R13;LEAL	-180(CX), R15;LEAL	-184(CX), BX;LEAL	-40(CX), SI;LEAL	-92(CX), DI;LEAL	-132(CX), R8;ADDL	$-184, CX;TESTL	R10, R10;CMOVLLT	R9, R10;MOVL	R10, (DX)(R11*1);MOVL	(R12)(DX*1), R9;MOVL	88(SP), R10;CMOVLLT	R9, R10;MOVL	R10, (DX)(R13*1);MOVL	$1, (DX)(R15*1);MOVL	$34207740, (DX)(BX*1)
+MOVL	l0+8(FP), BX
+MOVL	CX, DX;MOVL	SI, CX;MOVL	R8, SI;MOVL	DX, R8;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);MOVL R8, 24(SP);CALL Fn41690(SB)
+MOVQ	m+0(FP), AX
+MOVL	88(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVL	84(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX;MOVL	72(SP), DX
+MOVQ	m+0(FP), R9
+MOVL	DX, 64(R9)
+RET
+
+TEXT ·Fn36269(SB), $104-20
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVL	64(AX), CX;MOVL	CX, 72(SP);ADDL	$-192, CX;MOVL	CX, 64(AX);MOVL	$33663011, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45835(SB);MOVLQSX 16(SP), AX;MOVL	72(SP), BX;ADDL	$-52, BX;MOVL	BX, 84(SP);MOVL	$33663011, CX;MOVL	AX, DI
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn45218(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), CX;MOVL	72(SP), BX;LEAL	-48(BX), DX;MOVL	(DX)(CX*1), DX;LEAL	-41(BX), SI;ADDQ	CX, SI;MOVBQSX	(SI), SI;LEAL	-36(BX), DI;MOVL	84(SP), R8;MOVL	R8, R9;LEAL	-40(BX), R10;LEAL	-88(BX), R11;LEAL	-92(BX), R12
+MOVL	l1+12(FP), R13
+ADDL	$12, R13;LEAL	-144(BX), R15;MOVL	R15, 88(SP);TESTL	SI, SI;CMOVLLT	DX, SI;MOVL	SI, (CX)(DI*1);MOVL	(R9)(CX*1), DX;CMOVLLT	DX, R8;MOVL	R8, (CX)(R10*1);MOVL	$19, (CX)(R11*1);MOVL	$33886745, (CX)(R12*1);MOVL	(R13)(CX*1), DX;MOVL	64(AX), DI;MOVL	DI, 68(SP);LEAL	-128(DI), R8;MOVL	R8, 64(AX);LEAL	-4(DI), R8;MOVL	DX, (CX)(R8*1);LEAL	-1(DX), CX;MOVLQSX	CX, CX;CMPQ	CX, $7;JHI	a8;LEAQ ·Fn36269_jt238(SB), DX;JMP (DX)(CX*8);BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0x32F02639;BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0xCD0FD9C6;JMP a0;BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0x32F34841;BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0xCD0CB7BE;JMP a1;BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0x2DB7542B;BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0xD248ABD4;JMP a2;BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0x2DB433D6;BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0xD24BCC29;JMP a3;BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0x2DBF97B2;BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0xD240684D;JMP a4;BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0x152F6506;BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0xEAD09AF9;JMP a5;BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0x15265597;BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0xEAD9AA68;JMP a6;BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0x1534B100;BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0xEACB4EFF;JMP a7;a0:;MOVL	R15, BX;MOVL	$33869935, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn84(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;JMP	a9;a1:;MOVL	R15, BX;MOVL	$33868696, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn84(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;JMP	a9;a2:;MOVL	R15, BX;MOVL	$33869875, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn84(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;JMP	a9;a3:;MOVL	R15, BX;MOVL	$33868407, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn84(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;JMP	a9;a4:;MOVL	R15, BX;MOVL	$33869856, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn84(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;JMP	a9;a5:;MOVL	R15, BX;MOVL	$33868388, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn84(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;JMP	a9;a6:;MOVL	R15, BX;MOVL	$33857804, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn84(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;JMP	a9;a7:;MOVL	R15, BX;MOVL	$33857826, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn84(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;JMP	a9;a8:;MOVL	R8, 92(SP);LEAL	-44(DI), BX;MOVL	BX, 80(SP);MOVL	$33809671, CX;MOVL	$658, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn25070(SB);MOVLQSX 24(SP), AX;MOVL	AX, 76(SP);MOVL	AX, BX;MOVL	$34292274, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn18428(SB);MOVLQSX 16(SP), AX;MOVL	68(SP), CX;ADDL	$-4, CX;MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn23477(SB);MOVLQSX 16(SP), AX;MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn25077(SB)
+MOVQ	m+0(FP), AX
+MOVL	76(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn25071(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	68(SP), BX;LEAL	-40(BX), SI;MOVL	$26, (DX)(SI*1);LEAL	-44(BX), SI;MOVL	$34210031, (DX)(SI*1);MOVL	92(SP), SI;MOVL	(SI)(DX*1), CX;ADDL	$-84, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn5218(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	68(SP), R8;LEAL	-120(R8), R9;MOVL	$1, (SI)(R9*1);LEAL	-124(R8), R9;MOVL	$34207740, (SI)(R9*1);LEAL	-124(R8), SI;MOVL	88(SP), BX;MOVL	80(SP), CX;MOVL	AX, DI;MOVQ	DX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn41689(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;a9:;MOVL	68(SP), R9;MOVL	R9, 64(AX);MOVL	72(SP), CX;LEAL	-140(CX), R9;MOVL	(R9)(DX*1), R9;LEAL	-133(CX), R10;ADDQ	DX, R10;MOVBQSX	(R10), R10;LEAL	-128(CX), R11;LEAL	-144(CX), R12;LEAL	-132(CX), R13;LEAL	-180(CX), R15;LEAL	-184(CX), BX;LEAL	-40(CX), SI;LEAL	-92(CX), DI;LEAL	-132(CX), R8;ADDL	$-184, CX;TESTL	R10, R10;CMOVLLT	R9, R10;MOVL	R10, (DX)(R11*1);MOVL	(R12)(DX*1), R9;MOVL	88(SP), R10;CMOVLLT	R9, R10;MOVL	R10, (DX)(R13*1);MOVL	$1, (DX)(R15*1);MOVL	$34207740, (DX)(BX*1)
+MOVL	l0+8(FP), BX
+MOVL	CX, DX;MOVL	SI, CX;MOVL	R8, SI;MOVL	DX, R8;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);MOVL R8, 24(SP);CALL Fn41690(SB)
+MOVQ	m+0(FP), AX
+MOVL	88(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVL	84(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX;MOVL	72(SP), DX
+MOVQ	m+0(FP), R9
+MOVL	DX, 64(R9)
+RET
+
+TEXT ·Fn380(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), SI;MOVL	64(AX), DI;MOVL	DI, 52(SP);LEAL	-32(DI), R8;MOVL	R8, 64(AX);LEAL	-8(DI), R8;MOVL	R8, 76(SP);MOVQ	$0, (SI)(R8*1);LEAL	-16(DI), R9;MOVL	R9, 72(SP);MOVL	BX, (SI)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(DI), R11;MOVL	R11, 68(SP);MOVL	R10, (SI)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	52(SP), DI;MOVL	76(SP), R8;MOVQ	AX, CX;MOVQ	DX, SI
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(DI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	52(SP), DI;MOVQ	DX, SI;a4:;TESTQ	CX, CX;JEQ	a5;MOVL	CX, R8;MOVL	(SI)(R8*1), R8;ADDL	$8, R8;ADDQ	R8, SI;MOVLQSX	(SI), SI;MOVQ	48(AX), R8;CMPQ	R8, SI;JLS	a8;MOVQ	40(AX), R8;SHLQ	$4, SI;MOVQ	(R8)(SI*1), R9;MOVQ	8(R8)(SI*1), DX;MOVQ	Ty3(SB), BX;CMPQ	R9, BX;JNE	a7;MOVQ	(DX), SI;MOVQ	CX, BX;ADJSP $-24;CALL	SI;ADJSP $24
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), CX;MOVL	52(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (CX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (CX)(SI*1);ADDL	$-28, BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVL	56(SP), CX;JMP	a6;a5:;LEAL	-20(DI), DX;MOVL	$0, (SI)(DX*1);LEAL	-28(DI), DX;MOVQ	$0, (SI)(DX*1);LEAL	-28(DI), BX;MOVL	BX, 64(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVL	64(SP), CX;a6:;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	52(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+a7:;MOVQ	R9, AX;MOVQ	Ty1(SB), CX;CALL	Tsig(SB);a8:;CALL	Tbnd(SB);XCHGL	AX, AX
+
+TEXT ·Fn39166(SB), $72-20
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 52(SP);LEAL	-48(SI), R8;MOVL	R8, 64(AX);MOVL	CX, R9;MOVL	(DX)(R9*1), R10;TESTL	R10, R10;JNE	a1;TESTL	DI, DI;JEQ	a0;MOVL	DI, (DX)(R9*1);LEAL	4(DI), R8;MOVBLZX	(DX)(R8*1), R8;LEAL	4(CX), R9;MOVB	R8B, (DX)(R9*1);MOVL	BX, BX;MOVL	$1, (DX)(BX*1);LEAL	8(DI), BX;MOVL	(DX)(BX*1), BX;ADDL	$8, CX;MOVL	BX, (DX)(CX*1);JMP	a2;a0:;LEAL	-28(SI), R9;MOVL	$33731364, (DX)(R9*1);LEAL	-32(SI), R9;MOVL	$119, (DX)(R9*1);MOVQ	(R9)(DX*1), R9;MOVL	R8, R10;MOVQ	R9, (DX)(R10*1);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVL	R8, CX;MOVL	$33642377, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn40474(SB)
+MOVQ	m+0(FP), AX
+MOVL	l0+8(FP), BX
+MOVL	56(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn5163(SB)
+MOVQ	m+0(FP), AX
+MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn4628(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), SI;JMP	a2;a1:;LEAL	-20(SI), R8;MOVL	$33731364, (DX)(R8*1);LEAL	-24(SI), R8;MOVL	$118, (DX)(R8*1);MOVQ	(R8)(DX*1), R8;LEAL	-40(SI), R9;MOVQ	R8, (DX)(R9*1);LEAL	-16(SI), BX;MOVL	BX, 60(SP);LEAL	-40(SI), CX;MOVL	$33636765, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn40474(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVL	$33766205, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn4624(SB);MOVLQSX 16(SP), AX
+MOVL	l0+8(FP), BX
+MOVL	AX, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn19605(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn4628(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), SI;a2:;MOVL	SI, 64(AX)
+RET
+
+TEXT ·Fn39223(SB), $88-28
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVLQSX l3+20(FP), SI
+MOVLQSX l4+24(FP), R8
+MOVQ	32(AX), DX;MOVL	64(AX), R9;MOVL	R9, 76(SP);LEAL	-64(R9), R10;MOVL	R10, 64(AX);LEAL	-8(R9), R10;MOVL	$0, (DX)(R10*1);LEAL	-16(R9), R10;MOVQ	$0, (DX)(R10*1);LEAL	8(DI), R10;MOVL	(R10)(DX*1), R10;CMPL	R10, $16;JNE	a0;LEAL	8(SI), R10;MOVL	(R10)(DX*1), DX;CMPL	DX, $16;JNE	a0
+MOVL	CX, l1+12(FP)
+MOVL	$34293904, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45835(SB);MOVLQSX 16(SP), AX;MOVL	76(SP), BX;ADDL	$-16, BX;MOVL	$34293904, CX;MOVL	AX, DI
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p130·Fn45223(SB)
+MOVQ	m+0(FP), AX
+MOVL	l1+12(FP), CX
+MOVL	l0+8(FP), BX
+MOVL	l3+20(FP), SI
+MOVL	l2+16(FP), DI
+MOVL	l4+24(FP), R8
+MOVL	76(SP), R9;a0:;LEAL	-32(R9), BX;MOVL	BX, 72(SP);MOVL	$1, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p165·Fn21021(SB);MOVL	76(SP), CX;ADDL	$-16, CX;MOVL	CX, 60(SP)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn4626(SB);MOVLQSX 16(SP), AX;MOVL	AX, BX;MOVL	$34246367, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn4624(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI
+MOVL	l2+16(FP), CX
+MOVL	CX, R8;MOVL	(R8)(SI*1), R8;ADDL	$88, R8;ADDQ	R8, SI;MOVLQSX	(SI), SI;MOVQ	48(DX), R8;CMPQ	R8, SI;JLS	a4;MOVQ	40(DX), R8;SHLQ	$4, SI;MOVQ	(SI)(R8*1), R9;MOVQ	8(SI)(R8*1), SI;MOVQ	Ty2(SB), BX;CMPQ	R9, BX;JNE	a3;MOVL	AX, 56(SP);MOVL	76(SP), BX;ADDL	$-44, BX;MOVL	BX, 68(SP);MOVQ	(SI), R8;MOVQ	DX, AX
+MOVL	l4+24(FP), DI
+MOVQ	SI, DX;ADJSP $-24;CALL	R8;ADJSP $24
+MOVQ	m+0(FP), AX
+MOVL	56(SP), BX;MOVL	68(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn4626(SB);MOVLQSX 16(SP), AX;MOVL	AX, BX;MOVL	$34237856, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn4624(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), SI
+MOVQ	32(SI), R8
+MOVL	l3+20(FP), CX
+MOVL	CX, R9;MOVL	(R9)(R8*1), R9;ADDL	$88, R9;ADDQ	R9, R8;MOVLQSX	(R8), R8;MOVQ	48(SI), R9;CMPQ	R9, R8;JLS	a2;MOVQ	40(SI), R9;SHLQ	$4, R8;MOVQ	(R8)(R9*1), R10;MOVQ	8(R8)(R9*1), DX;MOVQ	Ty2(SB), BX;CMPQ	R10, BX;JNE	a1;MOVL	AX, 52(SP);MOVL	76(SP), BX;ADDL	$-56, BX;MOVL	BX, 64(SP);MOVQ	(DX), R8;MOVQ	SI, AX
+MOVL	l4+24(FP), DI
+ADJSP $-24;CALL	R8;ADJSP $24
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;MOVL	64(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn4626(SB);MOVLQSX 16(SP), AX
+MOVL	l0+8(FP), BX
+MOVL	AX, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn19605(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn4628(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX;MOVL	76(SP), SI
+MOVQ	m+0(FP), R8
+MOVL	SI, 64(R8)
+RET
+a1:;MOVQ	R10, AX;MOVQ	Ty1(SB), CX;CALL	Tsig(SB);a2:;CALL	Tbnd(SB);a3:;MOVQ	R9, AX;MOVQ	Ty1(SB), CX;CALL	Tsig(SB);a4:;CALL	Tbnd(SB);XCHGL	AX, AX
+
+TEXT ·Fn40085(SB), $72-16
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;LEAL	4(CX), SI;MOVL	BX, DI;MOVL	(DI)(DX*1), R8;LEAL	4(BX), R9;MOVL	(R9)(DX*1), R10;MOVL	R8, R11;SUBL	R10, R8;ADDL	(DX)(SI*1), R8;MOVL	R11, R12;MOVL	R8, R13;JMP	a1;a0:;MOVL	R11, R15;MOVL	(R15)(DX*1), CX;MOVL	$0, (DX)(R15*1);MOVL	R8, R15;MOVL	CX, (DX)(R15*1);LEAL	4(R11), R15;MOVL	R15, R15;MOVL	(R15)(DX*1), R15;LEAL	4(R8), CX;MOVL	CX, CX;MOVL	R15, (DX)(CX*1);ADDL	$8, R11;ADDL	$8, R8
+MOVL	l1+12(FP), CX
+a1:;CMPL	R11, R10;JNE	a0
+MOVQ	AX, m+0(FP)
+MOVL	BX, l0+8(FP)
+MOVL	SI, 52(SP);MOVQ	DI, 56(SP);MOVL	R9, 48(SP);MOVL	R10, 36(SP);MOVL	R13, 44(SP);JMP	a3;a2:;MOVL	R12, 40(SP);MOVL	R12, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p170·Fn1230(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	40(SP), R12;ADDL	$8, R12
+MOVL	l1+12(FP), CX
+MOVL	l0+8(FP), BX
+MOVL	52(SP), SI;MOVQ	56(SP), DI;MOVL	48(SP), R9;MOVL	36(SP), R10;MOVL	44(SP), R13;a3:;CMPL	R12, R10;JNE	a2;MOVL	R13, (DX)(SI*1);MOVL	(DX)(DI*1), AX;MOVL	AX, (DX)(R9*1);ADDL	$8, BX;MOVL	(DX)(BX*1), R8;MOVQ	(DX)(SI*1), R9;LEAL	12(CX), R10;MOVL	(DX)(R10*1), R11;MOVL	R11, (DX)(BX*1);MOVQ	R9, (DX)(DI*1);MOVL	R8, (DX)(R10*1);LEAL	8(CX), BX;MOVL	AX, (DX)(BX*1);MOVL	AX, (DX)(SI*1);MOVL	CX, CX;MOVL	AX, (DX)(CX*1)
+RET
+
+TEXT ·Fn402(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 52(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 84(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 80(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 76(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	80(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	52(SP), SI;MOVL	84(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	52(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), CX
+MOVL	60(SP), DX;JMP	a6;a5:;MOVQ	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn30639(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	52(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (DX)(SI*1);LEAL	-28(BX), DX;TESTL	AX, AX;JEQ	a6;MOVL	AX, 56(SP);MOVL	DX, 72(SP);MOVQ	CX, AX;MOVL	DX, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	56(SP), DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), CX
+MOVL	72(SP), DX;MOVL	52(SP), BX;a6:;MOVL	DX, 68(SP);MOVQ	CX, AX;MOVL	DX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	52(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn40253(SB), $0-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVLQSX l3+20(FP), SI
+MOVQ	32(AX), DX;MOVL	64(AX), R8;LEAL	-32(R8), R9;MOVL	R9, 64(AX);LEAL	-28(R8), R9;MOVL	CX, (DX)(R9*1);LEAL	-8(R8), CX;MOVL	SI, (DX)(CX*1);LEAL	-12(R8), SI;MOVL	DI, (DX)(SI*1);LEAL	-16(R8), DI;MOVL	$34412264, (DX)(DI*1);LEAL	-24(R8), DI;MOVL	BX, (DX)(DI*1);LEAL	-20(R8), BX;LEAL	-28(R8), DI;MOVL	DI, (DX)(BX*1);MOVL	(DX)(BX*1), BX;MOVL	(BX)(DX*1), BX;MOVL	(DX)(SI*1), SI;MOVL	(SI)(DX*1), SI;MOVL	(DX)(CX*1), CX;MOVL	(CX)(DX*1), CX;MOVL	64(AX), DI;LEAL	-16(DI), R9;MOVL	R9, 64(AX);LEAL	-8(DI), R9;MOVL	CX, (DX)(R9*1);LEAL	-4(DI), CX;MOVL	SI, (DX)(CX*1);LEAL	-4(DI), CX;MOVL	CX, CX;MOVL	(DX)(CX*1), CX;LEAL	4(CX), SI;MOVL	(DX)(SI*1), SI;LEAL	11(CX), R9;ADDQ	DX, R9;MOVBQSX	(R9), R9;LEAL	4(BX), R10;MOVL	CX, R11;MOVL	BX, R12;ADDL	$-8, DI;MOVL	DI, DI;ADDL	$8, BX;TESTL	R9, R9;CMOVLLT	SI, R9;MOVL	R9, (DX)(R10*1);MOVL	(DX)(R11*1), SI;CMOVLLT	SI, CX;MOVL	CX, (DX)(R12*1);MOVL	(DX)(DI*1), CX;MOVL	(CX)(DX*1), CX;MOVL	CX, (DX)(BX*1);MOVL	R8, 64(AX)
+RET
+
+TEXT ·Fn403(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 76(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 72(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 68(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	72(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	48(SP), SI;MOVL	76(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), CX
+MOVL	52(SP), SI;JMP	a6;a5:;MOVQ	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn30639(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	48(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (DX)(SI*1);MOVL	AX, DX;LEAL	-28(BX), SI;TESTQ	DX, DX;JEQ	a6;MOVL	SI, 64(SP);MOVQ	DX, 88(SP);MOVQ	CX, AX;MOVL	SI, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ	88(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), CX
+MOVL	48(SP), BX;MOVL	64(SP), SI;a6:;MOVL	SI, 60(SP);MOVQ	CX, AX;MOVL	SI, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn40805(SB), $144-20
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 60(SP);LEAL	-48(SI), R8;MOVL	R8, 104(SP);MOVL	R8, 64(AX);LEAL	-16(SI), R9;MOVL	R9, 88(SP);MOVL	CX, R10;MOVL	(R10)(DX*1), R10;LEAL	4(R10), R11;MOVL	R11, 84(SP);MOVL	R11, R12;MOVL	(R12)(DX*1), R12;ADDL	$8, R10;MOVL	(R10)(DX*1), R10;MOVL	R9, R13;MOVQ	R13, 128(SP);MOVQ	$1, (DX)(R13*1);MOVL	R10, DX;SUBL	R12, R10;SARL	$2, R10;CMPL	R10, $2;JCS	a0;MOVL	R12, 72(SP);MOVL	DX, 108(SP);MOVL	R9, BX;MOVL	$34592008, CX;MOVL	R10, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn31441(SB)
+MOVQ	m+0(FP), AX
+MOVL	108(SP), DX;MOVL	88(SP), R9;MOVL	72(SP), R12;a0:;MOVL	R9, BX;MOVL	R12, CX;MOVL	DX, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn40005(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX
+MOVL	l1+12(FP), SI
+ADDL	$4, SI;MOVL	(SI)(DX*1), SI;SHLL	$4, SI;MOVL	84(SP), R8;MOVL	R8, CX;JMP	a2;a1:;ADDL	$16, R8;ADDL	$-16, SI;a2:;TESTL	SI, SI;JEQ	aa;LEAL	-4(R8), R9;MOVL	R9, R9;MOVL	(DX)(R9*1), R10;TESTL	R10, R10;JEQ	a1;MOVL	SI, 80(SP);MOVQ	R9, 120(SP);MOVL	R8, 100(SP);MOVL	60(SP), BX;LEAL	-40(BX), R10;MOVL	R10, 96(SP);MOVL	R8, R11;MOVL	(DX)(R11*1), R11;LEAL	4(R8), R12;MOVL	R12, R12;MOVL	(DX)(R12*1), DI;MOVL	R10, R12;MOVQ	R12, 112(SP);MOVQ	$1, (DX)(R12*1);MOVL	DI, DX;SUBL	R11, DX;SARL	$2, DX;CMPL	DX, $2;JCS	a3;MOVL	R11, 68(SP);MOVL	DI, 64(SP);MOVL	R10, BX;MOVL	$34592008, CX;MOVL	DX, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn31441(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), DI;MOVL	96(SP), R10;MOVL	68(SP), R11;a3:;MOVL	R10, BX;MOVL	R11, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn40005(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	64(AX), BX;LEAL	-16(BX), SI;MOVL	SI, 64(AX);MOVQ	128(SP), R8;MOVQ	(DX)(R8*1), R9;MOVQ	112(SP), R10;MOVQ	(DX)(R10*1), R10;SHRQ	$15, R9;SHRQ	$15, R10;CMPL	R10, R9;JEQ	a4;XORL	R9, R9;JMP	a9;a4:;MOVL	BX, 56(SP);MOVL	SI, 92(SP);ADDL	$-8, BX;MOVL	BX, 108(SP);MOVL	88(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p163·Fn21319(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;JMP	a6;a5:;MOVL	108(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p168·Fn21322(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;a6:;MOVL	56(SP), R9;LEAL	-4(R9), R10;MOVL	(R10)(DX*1), DI;TESTL	DI, DI;JEQ	a7;MOVL	DI, 76(SP);MOVL	92(SP), BX;MOVL	96(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p104·Fn25610(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	56(SP), SI;LEAL	-12(SI), R8;MOVL	(R8)(DX*1), R8;TESTL	R8, R8;JNE	a5;MOVL	76(SP), R9;TESTL	R9, R9;JMP	a8;a7:;MOVL	R9, SI;a8:;SETEQ	R9B;MOVBLZX	R9B, R9;MOVL	SI, BX;MOVQ	128(SP), R8;a9:;MOVL	BX, 64(AX);TESTL	R9, R9;JEQ	ac;MOVL	96(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn5037(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	84(SP), CX;MOVL	80(SP), SI;MOVL	100(SP), R8;JMP	a1;aa:
+MOVL	l0+8(FP), BX
+ADDL	$4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p160·Fn20934(SB);MOVLQSX 16(SP), AX
+MOVL	l0+8(FP), DX
+MOVL	DX, DX
+MOVQ	m+0(FP), AX
+ADDQ	32(AX), DX;MOVL	$1, (DX);ab:;MOVL	88(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn5037(SB);MOVL	60(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX)
+RET
+ac:
+MOVL	l2+16(FP), CX
+LEAL	8(CX), R9;ADDQ	DX, R9;MOVLQSX	(R9), R9;MOVQ	48(AX), R10;MOVQ	120(SP), R11;MOVL	(DX)(R11*1), DI;CMPQ	R10, R9;JLS	ae;MOVQ	40(AX), R10;SHLQ	$4, R9;MOVQ	(R10)(R9*1), R11;MOVQ	8(R10)(R9*1), DX;MOVQ	Ty0(SB), BX;CMPQ	R11, BX;JNE	ad;MOVQ	(DX), R9;MOVL	104(SP), BX;MOVL	84(SP), SI;MOVL	100(SP), R8;ADJSP $-24;CALL	R9;ADJSP $24
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), R9
+MOVL	l0+8(FP), BX
+MOVL	BX, R10;MOVL	104(SP), R11;MOVL	R11, R11;MOVL	(R11)(R9*1), R12;MOVL	R12, (R9)(R10*1);MOVL	$55, (R9)(R11*1);MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p172·Fn19479(SB)
+MOVQ	m+0(FP), AX
+MOVL	104(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn80(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVL	96(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn5037(SB)
+MOVQ	m+0(FP), AX
+JMP	ab;ad:;MOVQ	R11, AX;MOVQ	Ty1(SB), CX;CALL	Tsig(SB);ae:;CALL	Tbnd(SB);XCHGL	AX, AX
+
+TEXT ·Fn40808(SB), $104-16
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 68(SP);LEAL	-48(SI), R8;MOVL	R8, 64(AX);LEAL	-16(SI), R8;MOVQ	$1, (DX)(R8*1);LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVL	R9, 80(SP);MOVL	CX, R10;MOVL	(R10)(DX*1), R10;MOVL	R10, 76(SP);LEAL	8(R10), R11;MOVL	(R11)(DX*1), R11;LEAL	4(R10), R12;SUBL	(DX)(R12*1), R11;SARL	$2, R11;MOVL	64(AX), R12;LEAL	-16(R12), R13;MOVL	R13, 64(AX);MOVL	(R8)(DX*1), R8;MOVL	R9, R15;MOVL	(R15)(DX*1), R15;SUBL	R15, R8;SARL	$2, R8;CMPL	R8, R11;JCC	a1;CMPL	R11, $1073741824;JCS	a0;MOVQ AX, (SP);CALL Fn392(SB);CALL Hp1(SB);JMP	a7;a0:
+MOVL	CX, l1+12(FP)
+MOVL	R12, 64(SP);ADDL	$-24, SI;MOVL	(SI)(DX*1), DI;SUBL	R15, DI;SARL	$2, DI;MOVL	R13, BX;MOVL	R11, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p165·Fn11221(SB);MOVLQSX 24(SP), AX;MOVL	AX, 72(SP);MOVL	80(SP), BX;MOVL	AX, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p165·Fn11222(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p168·Fn11223(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX
+MOVL	l1+12(FP), CX
+MOVL	l0+8(FP), BX
+MOVL	68(SP), SI;MOVL	80(SP), R9;MOVL	76(SP), R10;MOVL	64(SP), R12;a1:;MOVL	R12, 64(AX);LEAL	4(CX), R8;MOVL	(DX)(R8*1), R8;MOVL	R8, 60(SP);MOVL	R10, CX;JMP	a3;a2:;ADDL	$16, R10;MOVL	R11, R8;a3:;MOVL	R8, R11;SHLL	$4, R8;ADDL	CX, R8;CMPL	R10, R8;JEQ	a6;MOVL	R10, 88(SP);LEAL	8(R10), R8;LEAL	4(R10), R12;MOVL	(DX)(R8*1), R8;MOVL	R8, 56(SP);MOVL	(DX)(R12*1), R12;JMP	a5;a4:;MOVL	84(SP), R12;ADDL	$4, R12;MOVL	76(SP), CX
+MOVL	l0+8(FP), BX
+MOVL	68(SP), SI;MOVL	56(SP), R8;MOVL	80(SP), R9;MOVL	88(SP), R10;MOVL	60(SP), R11;a5:;CMPL	R12, R8;JEQ	a2;MOVL	R12, 84(SP);LEAL	-40(SI), BX;LEAL	-16(SI), CX;MOVL	R12, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p92·Fn25676(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	68(SP), BX;LEAL	-32(BX), SI;MOVBLZX	(DX)(SI*1), SI;CMPL	SI, $1;JNE	a4;MOVL	80(SP), BX;MOVL	84(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn660(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	68(SP), BX;JMP	a4;a6:;ADDL	$4, BX;MOVL	R9, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn4582(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX
+MOVL	l0+8(FP), SI
+MOVL	SI, SI;MOVL	$1, (DX)(SI*1);MOVL	64(AX), BX;MOVL	BX, 92(SP);LEAL	-16(BX), SI;MOVL	SI, 64(AX);LEAL	-4(BX), SI;MOVL	80(SP), DI;MOVL	DI, (DX)(SI*1);ADDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p169·Fn183(SB);MOVL	92(SP), DX
+MOVQ	m+0(FP), AX
+MOVL	DX, 64(AX);MOVL	68(SP), BX;ADDL	$-16, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn5037(SB);MOVL	68(SP), DX
+MOVQ	m+0(FP), SI
+MOVL	DX, 64(SI)
+RET
+a7:;JMP	a7
+
+TEXT ·Fn40888(SB), $152-28
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVQ	32(AX), DX;MOVL	64(AX), R9;MOVL	R9, 76(SP);LEAL	-48(R9), R10;MOVL	R10, 104(SP);MOVL	R10, 64(AX);LEAL	-4(R9), R11;MOVL	R11, 124(SP);MOVL	DI, (DX)(R11*1);LEAL	16(BX), R12;MOVL	R12, 96(SP);LEAL	-8(R9), R13;MOVL	R12, (DX)(R13*1);MOVL	64(AX), R13;MOVL	R13, 72(SP);LEAL	-16(R13), R15;MOVL	R15, 64(AX);MOVL	R12, R15;MOVQ	R15, 136(SP);MOVL	(R15)(DX*1), SI;LEAL	-8(R13), R8;MOVL	SI, (DX)(R8*1);TESTL	$25, SI;JNE	a0;LEAL	-8(R13), CX;ORL	$8, SI;MOVL	R12, BX;MOVL	SI, DI;MOVL	$2, SI;XORL	R8, R8;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);MOVL R8, 24(SP);CALL Fn20896(SB);MOVLQSX 32(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), R9;TESTL	AX, AX;JNE	a1;MOVQ	DX, AX
+MOVL	l1+12(FP), CX
+MOVL	l0+8(FP), BX
+MOVL	l2+16(FP), DI
+MOVL	104(SP), R10;MOVL	124(SP), R11;MOVL	96(SP), R12;MOVL	72(SP), R13;MOVQ	136(SP), R15;MOVQ	R9, DX;MOVL	76(SP), R9;a0:;MOVQ	·_consts+48(SB), SI;MOVL	(SI)(DX*1), SI;INCL	SI;JMP	ab;a1:;MOVL	72(SP), SI;MOVL	SI, 64(DX)
+MOVL	l1+12(FP), SI
+MOVL	SI, SI;MOVQ	(R9)(SI*1), SI;MOVL	76(SP), BX;LEAL	-32(BX), DI;MOVQ	SI, (R9)(DI*1);LEAL	-20(BX), DI;LEAL	-12(BX), R8;MOVL	DI, R10;LEAL	-44(BX), R11;MOVL	104(SP), R12;MOVL	R12, R12;MOVQ	SI, (R9)(R12*1);MOVL	64(DX), SI;LEAL	-16(SI), R13;MOVL	R13, 64(DX);MOVL	$0, (R9)(R8*1);MOVQ	$0, (R9)(R10*1);MOVL	(R11)(R9*1), CX;MOVQ	(R9)(R12*1), R8;MOVL	R13, R11;MOVQ	R8, (R9)(R11*1);LEAL	-8(SI), R12;MOVQ	R8, (R9)(R12*1);CMPL	CX, $2147483639;JCS	a2;MOVQ	DX, AX;MOVL	$33743534, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn19268(SB);CALL Hp1(SB);JMP	a9;a2:;MOVL	DI, 100(SP);MOVL	SI, 108(SP);MOVL	R13, 92(SP);MOVQ	R10, 136(SP);MOVL	CX, 88(SP);MOVQ	R11, 128(SP);MOVQ	DX, AX;MOVL	DI, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn19383(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	136(SP), SI;MOVL	(DX)(SI*1), SI;MOVL	76(SP), DI;ADDL	$-9, DI;ADDQ	DX, DI;MOVBQSX	(DI), DI;MOVQ	128(SP), R8;MOVL	(DX)(R8*1), CX;MOVL	108(SP), R8;LEAL	-12(R8), R9;MOVL	(R9)(DX*1), DX;LEAL	-12(R8), R9;MOVL	R9, 120(SP)
+MOVL	l0+8(FP), R9
+ADDL	$32, R9;MOVL	R9, 116(SP);ADDL	$-4, R8;MOVL	R8, 112(SP);TESTL	DI, DI;MOVL	100(SP), BX;MOVL	BX, DI;CMOVLLT	SI, DI;MOVL	DI, BX;MOVL	DX, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p173·Fn41634(SB)
+MOVQ	m+0(FP), AX
+MOVL	100(SP), BX;MOVL	88(SP), CX;MOVL	$-1, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL ·Fn19384(SB);MOVL	92(SP), DX
+MOVQ	m+0(FP), AX
+MOVL	DX, 64(AX);MOVL	120(SP), BX;MOVL	116(SP), CX;MOVL	100(SP), DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p161·Fn21018(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	112(SP), SI;MOVBLZX	(DX)(SI*1), SI;MOVL	108(SP), DI;MOVL	DI, 64(AX);TESTL	SI, SI;JNE	a3;XORL	CX, CX;JMP	a5;a3:;MOVL	76(SP), DI;LEAL	-36(DI), R8
+MOVL	l2+16(FP), R9
+MOVL	R9, (DX)(R8*1)
+MOVL	l0+8(FP), BX
+ADDL	$48, BX;ADDL	$-36, DI;MOVL	100(SP), CX;MOVL	$34960648, SI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p87·Fn45921(SB);MOVLQSX 24(SP), AX;TESTL	AX, AX;JNE	a4
+MOVQ	m+0(FP), AX
+XORL	CX, CX;JMP	a5;a4:
+MOVL	l0+8(FP), BX
+ADDL	$256, BX;MOVL	76(SP), CX;ADDL	$-4, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p96·Fn7231(SB)
+MOVQ	m+0(FP), AX
+MOVL	$1, CX;a5:;MOVL	CX, 84(SP);MOVL	100(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX;MOVL	76(SP), CX;ADDL	$-8, CX;MOVL	CX, CX
+MOVQ	m+0(FP), AX
+ADDQ	32(AX), CX;MOVL	(CX), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p165·Fn41786(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), CX;MOVL	124(SP), DX;MOVL	(DX)(CX*1), BX;MOVL	$0, (CX)(DX*1);TESTL	BX, BX;JEQ	a6;MOVL	BX, SI;MOVL	(SI)(CX*1), SI;ADDL	$4, SI;ADDQ	CX, SI;MOVLQSX	(SI), SI;MOVQ	48(AX), DI;CMPQ	DI, SI;JLS	a8;MOVQ	40(AX), DI;SHLQ	$4, SI;MOVQ	(DI)(SI*1), R8;MOVQ	8(DI)(SI*1), DX;MOVQ	Ty3(SB), SI;CMPQ	R8, SI;JNE	a7;MOVQ	(DX), CX;ADJSP $-40;CALL	CX;ADJSP $40
+MOVQ	m+0(FP), AX
+a6:;MOVL	76(SP), CX;MOVL	CX, 64(AX);MOVL	84(SP), AX
+MOVL AX, r0+24(FP)
+RET
+a7:;MOVQ	R8, AX;MOVQ	SI, BX;MOVQ	Ty1(SB), CX;CALL	Tsig(SB);a8:;CALL	Tbnd(SB);a9:;XCHGL	AX, AX;JMP	a9;aa:;MOVL	R11, SI;MOVL	124(SP), R11;ab:;MOVL	(DX)(R15*1), R8;LEAL	-4(R13), R11;MOVL	R8, (DX)(R11*1);TESTL	$17, R8;JNE	ad;BTL	$3, R8;JCS	ac;MOVL	SI, 80(SP);LEAL	-4(R13), CX;ORL	$8, R8;MOVL	R12, BX;MOVL	R8, DI;MOVL	$2, SI;XORL	R8, R8;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);MOVL R8, 24(SP);CALL Fn20896(SB);MOVLQSX 32(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), R9;TESTL	AX, AX;JNE	a1;MOVQ	DX, AX
+MOVL	l1+12(FP), CX
+MOVL	l0+8(FP), BX
+MOVL	80(SP), SI
+MOVL	l2+16(FP), DI
+MOVL	104(SP), R10;MOVL	96(SP), R12;MOVL	72(SP), R13;MOVQ	136(SP), R15;MOVQ	R9, DX;MOVL	76(SP), R9;ac:;LEAL	-1(SI), R11;CMPL	R11, $1;JGT	aa;ad:;MOVL	R12, BX;MOVL	$35002884, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p145·Fn41776(SB)
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), R9;JMP	a1
+
+TEXT ·Fn40928(SB), $80-20
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-48(SI), R8;MOVL	R8, 64(AX);LEAL	36(CX), R8;LEAL	32(CX), R9;LEAL	4(DI), R10;MOVL	DI, R11;MOVL	(R8)(DX*1), R8;MOVL	(R9)(DX*1), R9;MOVL	(R10)(DX*1), R10;MOVL	(R11)(DX*1), R11;JMP	a1;a0:;ADDL	$4, R11;MOVL	R13, R8;a1:;CMPL	R11, R10;JEQ	a4;MOVL	R11, R12;MOVL	(R12)(DX*1), R12;LEAL	-4(SI), R13;MOVL	R12, (DX)(R13*1);MOVL	R8, R13;SUBL	R9, R8;SARL	$2, R8;CMPL	R12, R8;SETCS	R8B;MOVBLZX	R8B, R8;TESTL	R12, R12;SETGE	R12B;MOVBLZX	R12B, R12;TESTL	R8, R12;JNE	a0;LEAL	-24(SI), R8;MOVL	$33807206, (DX)(R8*1);LEAL	-28(SI), R8;MOVL	$2224, (DX)(R8*1);MOVQ	(DX)(R8*1), R8;LEAL	-40(SI), R9;MOVQ	R8, (DX)(R9*1);LEAL	-20(SI), BX;MOVL	BX, 64(SP);LEAL	-40(SI), CX;MOVL	$3, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn45939(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$34225280, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn4624(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	AX, R8;MOVL	(SI)(R8*1), R8;CMPL	R8, $1;JEQ	a3;MOVL	AX, 68(SP);LEAL	12(AX), DI;MOVL	(DI)(SI*1), DI;TESTL	DI, DI;JNE	a2;MOVQ	DX, AX;MOVL	$160, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX;MOVL	AX, 60(SP);MOVL	AX, BX;XORL	CX, CX;MOVL	$160, DI
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Hp3(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn19462(SB);MOVLQSX 16(SP), AX;MOVL	68(SP), BX;ADDL	$12, BX;MOVL	BX, 56(SP);MOVL	AX, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn19463(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), SI;MOVL	56(SP), CX;MOVL	CX, CX;MOVL	(CX)(SI*1), DI;MOVQ	AX, DX;a2:;MOVL	48(SP), R8;ADDL	$-4, R8;MOVL	R8, R8;MOVL	(SI)(R8*1), CX;LEAL	12(DI), BX;MOVQ	DX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn45287(SB);MOVLQSX 16(SP), AX;MOVL	68(SP), AX
+MOVQ	m+0(FP), DX
+a3:;MOVL	AX, BX;MOVL	$33560487, CX;MOVQ	DX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn4624(SB);MOVLQSX 16(SP), AX
+MOVL	l0+8(FP), BX
+MOVL	AX, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn19605(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn4628(SB)
+MOVQ	m+0(FP), DX
+JMP	a5;a4:
+MOVL	DI, l2+16(FP)
+LEAL	44(CX), BX;MOVL	BX, 52(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p171·Fn21501(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX
+MOVL	l2+16(FP), CX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p173·Fn25290(SB)
+MOVL	l0+8(FP), CX
+MOVL	CX, CX
+MOVQ	m+0(FP), DX
+ADDQ	32(DX), CX;MOVL	$1, (CX);a5:;MOVL	48(SP), AX;MOVL	AX, 64(DX)
+RET
+
+TEXT ·Fn41038(SB), $104-20
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVQ	32(AX), DX;LEAL	4(CX), R9;MOVL	64(AX), CX;MOVL	CX, 68(SP);LEAL	-48(CX), R10;MOVL	DI, R11;MOVL	(R9)(DX*1), R9;MOVL	R10, 64(AX);MOVQ	(R11)(DX*1), R11;SHRQ	$15, R11;TESTL	R11, R11;JNE	a3
+MOVL	DI, l2+16(FP)
+LEAL	56(R9), R10;MOVQ	(R10)(DX*1), R10;SHRQ	$15, R10;CMPL	R10, $2;JCS	a0;MOVL	R9, 72(SP);MOVL	DI, BX;MOVL	$34449140, CX;MOVQ	R10, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn31441(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	68(SP), CX
+MOVL	l0+8(FP), BX
+MOVL	l2+16(FP), DI
+MOVL	72(SP), R9;a0:;LEAL	56(R9), R10;MOVL	R10, R10;MOVQ	(DX)(R10*1), R10;MOVQ	R10, R11;SHRQ	$15, R10;LEAL	-32(CX), R12;MOVL	R12, 80(SP);TESTL	R10, R10;JNE	a1;LEAL	-28(CX), R9;MOVL	$0, (DX)(R9*1);JMP	a6;a1:;TESTQ	$62, R11;JNE	a2;MOVL	R12, R10;MOVL	$34730932, (DX)(R10*1);ADDL	$64, R9;MOVL	(DX)(R9*1), R9;LEAL	-28(CX), R10;MOVL	R9, (DX)(R10*1);JMP	a6;a2:;LEAL	64(R9), SI;MOVL	(DX)(SI*1), SI;MOVL	R12, DI;MOVL	SI, (DX)(DI*1);MOVLQSX	R11, DI;MOVL	CX, BX;MOVQ	DI, CX;MOVL	$-1, R8;SHLL	CX, R8;LEAL	-7(R8), DI;NEGL	DI;LEAL	-28(BX), R9;CMPL	R8, $-3;MOVL	$0, R8;CMOVLLS	DI, R8;ADDL	R8, SI;MOVL	SI, (DX)(R9*1);MOVL	R12, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21693(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	68(SP), CX
+MOVL	l0+8(FP), BX
+MOVL	l2+16(FP), DI
+MOVL	80(SP), R12;JMP	a6;a3:;LEAL	-20(CX), SI;MOVL	$33806904, (DX)(SI*1);LEAL	-24(CX), SI;MOVL	$471, (DX)(SI*1);MOVQ	(SI)(DX*1), SI;MOVL	R10, R8;MOVQ	SI, (DX)(R8*1);LEAL	-16(CX), BX;MOVL	BX, 76(SP);MOVL	R10, CX;MOVL	$34053796, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn40474(SB)
+MOVQ	m+0(FP), AX
+MOVL	l0+8(FP), BX
+MOVL	76(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn5163(SB)
+MOVQ	m+0(FP), AX
+MOVL	76(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn4628(SB);a4:;MOVL	68(SP), AX
+MOVQ	m+0(FP), CX
+MOVL	AX, 64(CX)
+RET
+a5:;MOVL	68(SP), CX
+MOVL	l0+8(FP), BX
+MOVL	l2+16(FP), DI
+MOVL	80(SP), R12;a6:;LEAL	-28(CX), R9;MOVL	(DX)(R9*1), R10;TESTL	R10, R10;JEQ	a7;MOVL	R9, 84(SP);LEAL	12(R10), R9;MOVL	(DX)(R9*1), R9;LEAL	-36(CX), R10;MOVL	R9, (DX)(R10*1);LEAL	-16(CX), BX;LEAL	-36(CX), DX;MOVL	DI, CX;MOVL	DX, DI;MOVL	$34449140, SI;MOVL	$171, R8;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);MOVL R8, 24(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p92·Fn47263(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	80(SP), BX;MOVL	BX, R9;MOVQ	R9, 88(SP);INCL	(DX)(R9*1);MOVL	84(SP), R9;ADDL	$16, (DX)(R9*1);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21693(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	88(SP), R9;MOVL	(DX)(R9*1), R9;MOVBLZX	(DX)(R9*1), R9;CMPL	R9, $255;JNE	a5;MOVL	84(SP), R9;MOVL	$0, (DX)(R9*1);JMP	a5;a7:;MOVL	BX, BX;MOVL	$1, (DX)(BX*1);JMP	a4
+
+TEXT ·Fn41094(SB), $104-20
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+TESTB	AL, (AX);TESTL	BX, BX;JEQ	a1;MOVQ	32(AX), DX;MOVQ	·_consts+32(SB), SI;MOVQ	(SI)(DX*1), SI;MOVL	BX, DI;MOVQ	(DX)(DI*1), DI;CMPQ	DI, SI;JNE	a0;MOVQ	·_consts+40(SB), SI;MOVL	(SI)(DX*1), BX;MOVL	$64, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn21621(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;JMP	a2;a0:;MOVL	$64, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn21620(SB);MOVLQSX 16(SP), AX;MOVL	AX, BX;MOVL	$64, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn21621(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;JMP	a2;a1:;MOVL	$64, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), SI;MOVQ	CX, DX;a2:;MOVL	AX, 80(SP);MOVL	AX, R9;MOVL	$34606680, (SI)(R9*1);LEAL	4(AX), R9
+MOVL	l0+8(FP), BX
+MOVL	BX, (SI)(R9*1)
+MOVL	l1+12(FP), CX
+LEAL	4(CX), R9;MOVL	(SI)(R9*1), R9;BTL	$0, R9;JCC	a5;LEAL	4(AX), DI;MOVL	DI, R8;MOVL	(SI)(R8*1), SI;BTL	$0, SI;JCC	a3;ADDL	$3, SI;JMP	a4;a3:;MOVL	R9, 64(SP);MOVQ	DX, AX;MOVL	DI, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn31298(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVL	64(SP), R9;MOVL	AX, SI;a4:;LEAL	3(R9), CX;MOVQ	DX, AX;MOVL	SI, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn30947(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), SI;MOVL	80(SP), AX
+MOVL	l1+12(FP), CX
+MOVQ	m+0(FP), DX
+MOVL	l0+8(FP), BX
+a5:;LEAL	8(CX), R9;MOVL	(SI)(R9*1), R9;LEAL	12(AX), R10;MOVL	$0, (SI)(R10*1);LEAL	8(AX), R10;MOVL	R10, 92(SP);MOVL	R9, (SI)(R10*1);LEAL	16(AX), R9;LEAL	20(AX), R11;MOVL	$0, (SI)(R11*1);MOVL	R9, R12;MOVL	$-12, (SI)(R12*1);LEAL	20(CX), R12;MOVL	(SI)(R12*1), R8;TESTL	R8, R8;JEQ	a6;MOVL	R11, 88(SP);MOVL	R8, 72(SP);MOVQ	DX, AX;MOVL	BX, CX;MOVL	$1, DI;XORL	SI, SI;MOVL	R9, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);MOVL R8, 24(SP);CALL Fn24094(SB)
+MOVL	l1+12(FP), BX
+LEAL	16(BX), DX
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), R9;MOVL	88(SP), R10;MOVL	72(SP), CX;MOVL	CX, (R9)(R10*1);LEAL	24(BX), R10;MOVL	(R10)(R9*1), R10;MOVL	DX, R11;MOVL	(R11)(R9*1), R11;MOVL	80(SP), R12;ADDL	$24, R12;MOVL	(R12)(R9*1), DI;ADDL	$8, DI;TESTL	$1, R11;CMOVLNE	R10, DX;LEAL	8(DX), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn24009(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), SI;MOVL	80(SP), AX
+MOVL	l1+12(FP), CX
+MOVQ	m+0(FP), DX
+MOVL	l0+8(FP), BX
+MOVL	92(SP), R10;a6:;LEAL	32(AX), R9;LEAL	36(AX), R11;MOVL	$0, (SI)(R11*1);MOVL	R9, R12;MOVL	$-28, (SI)(R12*1);LEAL	36(CX), R12;MOVL	(SI)(R12*1), R8;TESTL	R8, R8;JEQ	a7;MOVL	R11, 88(SP);MOVL	R8, 68(SP);MOVQ	DX, AX;MOVL	BX, CX;MOVL	$1, DI;XORL	SI, SI;MOVL	R9, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);MOVL R8, 24(SP);CALL Fn24094(SB)
+MOVL	l1+12(FP), BX
+LEAL	32(BX), DX
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), R9;MOVL	88(SP), R10;MOVL	68(SP), CX;MOVL	CX, (R9)(R10*1);LEAL	40(BX), R10;MOVL	(R10)(R9*1), R10;MOVL	DX, R11;MOVL	(R11)(R9*1), R11;MOVL	80(SP), R12;ADDL	$40, R12;MOVL	(R12)(R9*1), DI;ADDL	$8, DI;TESTL	$1, R11;CMOVLNE	R10, DX;LEAL	8(DX), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn24009(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), SI;MOVL	80(SP), AX
+MOVL	l1+12(FP), CX
+MOVQ	m+0(FP), DX
+MOVL	l0+8(FP), BX
+MOVL	92(SP), R10;a7:;LEAL	56(AX), R8;MOVL	$-44, (SI)(R8*1);LEAL	48(AX), R8;MOVQ	$0, (SI)(R8*1);LEAL	52(CX), R8;MOVL	(SI)(R8*1), R8;TESTL	R8, R8;JEQ	a8;LEAL	48(AX), R8;ADDL	$48, CX;MOVQ	DX, AX;MOVL	BX, DI;MOVL	$5328, SI;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn31368(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), SI;MOVL	80(SP), AX
+MOVL	l1+12(FP), CX
+MOVQ	m+0(FP), DX
+MOVL	l0+8(FP), BX
+MOVL	92(SP), R10;a8:;MOVBLZX	(SI)(R10*1), DI;BTL	$3, DI;JCC	af;LEAL	60(CX), DI;MOVL	(SI)(DI*1), SI;MOVL	SI, 76(SP);TESTL	BX, BX;JEQ	a9;MOVQ	DX, AX;MOVL	$96, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn21641(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;JMP	aa;a9:;MOVQ	DX, AX;MOVL	$96, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), SI;MOVQ	CX, DX;aa:;MOVL	AX, 84(SP);MOVL	AX, R8;MOVL	$34606616, (SI)(R8*1);LEAL	4(AX), R8
+MOVL	l0+8(FP), DI
+MOVL	DI, (SI)(R8*1);MOVL	76(SP), R8;LEAL	4(R8), R9;MOVL	(SI)(R9*1), CX;BTL	$0, CX;JCC	ab;LEAL	4(AX), BX;ADDL	$3, CX;MOVQ	DX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn30619(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), SI;MOVL	84(SP), AX
+MOVQ	m+0(FP), DX
+MOVL	l0+8(FP), DI
+MOVL	76(SP), R8;ab:;LEAL	8(R8), R9;MOVL	(SI)(R9*1), R9;LEAL	12(AX), R10;MOVL	$0, (SI)(R10*1);LEAL	8(AX), R10;MOVL	R9, (SI)(R10*1);LEAL	16(AX), BX;LEAL	16(R8), SI;MOVQ	DX, AX;MOVL	$-12, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn23999(SB);MOVLQSX 24(SP), AX;MOVL	84(SP), BX;ADDL	$32, BX;MOVL	76(SP), SI;ADDL	$32, SI
+MOVQ	m+0(FP), AX
+MOVL	$-28, CX
+MOVL	l0+8(FP), DI
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn23999(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	84(SP), BX;LEAL	56(BX), R8;MOVL	$-44, (DX)(R8*1);LEAL	48(BX), R8;MOVQ	$0, (DX)(R8*1);MOVL	76(SP), CX;LEAL	52(CX), R8;MOVL	(R8)(DX*1), R8;TESTL	R8, R8;JEQ	ac;ADDL	$48, BX;ADDL	$48, CX
+MOVL	l0+8(FP), DI
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn31366(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	76(SP), CX;MOVL	84(SP), BX;ac:;LEAL	68(BX), SI;MOVL	$-56, (DX)(SI*1);LEAL	60(BX), SI;MOVQ	$0, (DX)(SI*1);LEAL	64(CX), SI;MOVL	(SI)(DX*1), SI;TESTL	SI, SI;JEQ	ad;ADDL	$60, BX;ADDL	$60, CX
+MOVL	l0+8(FP), DI
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn31366(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	76(SP), CX;MOVL	84(SP), BX;ad:;LEAL	80(BX), SI;MOVL	$-68, (DX)(SI*1);LEAL	72(BX), SI;MOVQ	$0, (DX)(SI*1);LEAL	76(CX), SI;MOVL	(SI)(DX*1), SI;TESTL	SI, SI;JEQ	ae;ADDL	$72, BX;ADDL	$72, CX
+MOVL	l0+8(FP), DI
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn31366(SB)
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), DX;MOVL	76(SP), CX;MOVL	84(SP), BX;ae:;LEAL	92(CX), SI;MOVBLZX	(DX)(SI*1), SI;LEAL	92(BX), DI;MOVB	SIB, (DX)(DI*1);ADDL	$84, CX;MOVQ	(DX)(CX*1), CX;LEAL	84(BX), SI;MOVQ	CX, (DX)(SI*1);MOVL	80(SP), AX;MOVQ	DX, SI;JMP	ag;af:;XORL	BX, BX;ag:;LEAL	60(AX), CX;MOVL	BX, (SI)(CX*1)
+MOVL AX, r0+16(FP)
+RET
+
+TEXT ·Fn411(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 52(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 84(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 80(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 76(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	80(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	52(SP), SI;MOVL	84(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	52(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), CX
+MOVL	60(SP), DX;JMP	a6;a5:;MOVQ	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p171·Fn31308(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	52(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (DX)(SI*1);LEAL	-28(BX), DX;TESTL	AX, AX;JEQ	a6;MOVL	AX, 56(SP);MOVL	DX, 72(SP);MOVQ	CX, AX;MOVL	DX, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	56(SP), DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), CX
+MOVL	72(SP), DX;MOVL	52(SP), BX;a6:;MOVL	DX, 68(SP);MOVQ	CX, AX;MOVL	DX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	52(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn41131(SB), $120-16
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;LEAL	4(BX), SI;MOVL	(SI)(DX*1), SI;BTL	$0, SI;JCC	a0;LEAL	-1(SI), R8;MOVL	R8, R8;MOVL	(R8)(DX*1), SI;a0:
+MOVQ	AX, m+0(FP)
+LEAL	8(CX), R8;MOVL	(R8)(DX*1), R8;TESTL	R8, R8;JEQ	b9
+MOVL	BX, l0+8(FP)
+MOVL	CX, l1+12(FP)
+MOVL	R8, 68(SP);MOVL	SI, 88(SP);BTL	$0, R8;JCC	a1;LEAL	20(CX), R9;MOVL	(R9)(DX*1), R9;TESTL	R9, R9;JEQ	a1;ADDL	$16, CX;ADDL	$16, BX;MOVL	SI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn31366(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX
+MOVL	l1+12(FP), CX
+MOVL	l0+8(FP), BX
+MOVL	88(SP), SI;MOVL	68(SP), R8;a1:;BTL	$1, R8;JCC	as;LEAL	28(CX), DI;LEAL	28(BX), R9;MOVL	(DX)(R9*1), R10;MOVL	(DX)(DI*1), DX;TESTL	R10, R10;JNE	ar;MOVL	DX, 80(SP);MOVL	R9, 108(SP);TESTL	SI, SI;JEQ	a2;MOVL	SI, BX;MOVL	$80, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn21641(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;JMP	a3;a2:;MOVL	$80, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), SI;MOVQ	CX, DX;a3:;MOVL	AX, 84(SP);MOVL	AX, R8;MOVL	$36357056, (SI)(R8*1);LEAL	4(AX), R8;MOVL	88(SP), CX;MOVL	CX, (SI)(R8*1);MOVL	80(SP), BX;LEAL	4(BX), R8;MOVL	R8, 104(SP);MOVL	(SI)(R8*1), R9;BTL	$0, R9;JCC	a4;LEAL	4(AX), BX;LEAL	3(R9), CX;MOVQ	DX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn30619(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), SI;MOVL	84(SP), AX;MOVL	88(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	80(SP), BX;MOVL	104(SP), R8;a4:;LEAL	8(AX), R9;MOVL	$36885016, (SI)(R9*1);LEAL	12(BX), R9;MOVL	(SI)(R9*1), R9;LEAL	24(AX), R10;MOVQ	$-68719476736, R11;MOVQ	R11, (SI)(R10*1);LEAL	16(AX), R10;MOVQ	$0, (SI)(R10*1);LEAL	12(AX), R10;MOVL	R10, 100(SP);MOVL	R9, (SI)(R10*1);LEAL	24(BX), R9;MOVL	(SI)(R9*1), SI;TESTL	SI, SI;JEQ	a5;LEAL	20(AX), SI;LEAL	20(BX), R8;MOVQ	DX, AX;MOVL	SI, BX;MOVL	CX, DI;MOVL	R8, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn44517(SB);MOVL	88(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	80(SP), BX;a5:;ADDL	$32, BX;MOVQ	DX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn21185(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	84(SP), BX;LEAL	32(BX), DI;MOVL	AX, (SI)(DI*1);MOVL	104(SP), DI;MOVL	(DI)(SI*1), DI;BTL	$0, DI;JCC	a6;LEAL	-1(DI), R9;MOVL	R9, R9;MOVL	(R9)(SI*1), DI;a6:;LEAL	8(BX), R9;MOVL	80(SP), SI;ADDL	$8, SI;MOVQ	DX, AX;MOVL	88(SP), CX;MOVL	DI, R8;MOVL	BX, DI;MOVL	R9, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);MOVL R8, 24(SP);CALL Fn31039(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	100(SP), R9;MOVL	(R9)(DX*1), R9;MOVL	R9, 72(SP);BTL	$2, R9;JCS	a7;XORL	CX, CX;JMP	a8;a7:;MOVL	80(SP), SI;ADDL	$36, SI;MOVL	(SI)(DX*1), CX;MOVL	88(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn44507(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	72(SP), R9;MOVQ	SI, DX;MOVL	AX, CX
+MOVQ	m+0(FP), AX
+a8:;MOVL	84(SP), SI;LEAL	36(SI), DI;MOVL	CX, (DX)(DI*1);BTL	$3, R9;JCS	a9;XORL	CX, CX;JMP	aa;a9:;MOVL	80(SP), SI;ADDL	$40, SI;MOVL	(DX)(SI*1), CX;MOVL	88(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn44508(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	72(SP), R9;MOVQ	SI, DX;MOVL	AX, CX
+MOVQ	m+0(FP), AX
+MOVL	84(SP), SI;aa:;LEAL	40(SI), DI;MOVL	CX, (DX)(DI*1);BTL	$4, R9;JCS	ab;XORL	CX, CX;JMP	ac;ab:;MOVL	80(SP), SI;ADDL	$44, SI;MOVL	(DX)(SI*1), CX;MOVL	88(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn40702(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	72(SP), R9;MOVQ	SI, DX;MOVL	AX, CX
+MOVQ	m+0(FP), AX
+MOVL	84(SP), SI;ac:;LEAL	44(SI), DI;MOVL	CX, (DX)(DI*1);BTL	$5, R9;JCS	ad;XORL	CX, CX;JMP	ae;ad:;MOVL	80(SP), SI;ADDL	$48, SI;MOVL	(DX)(SI*1), CX;MOVL	88(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn44509(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	72(SP), R9;MOVQ	SI, DX;MOVL	AX, CX
+MOVQ	m+0(FP), AX
+MOVL	84(SP), SI;ae:;LEAL	48(SI), DI;MOVL	CX, (DX)(DI*1);BTL	$6, R9;JCS	af;XORL	CX, CX;JMP	ag;af:;MOVL	80(SP), SI;ADDL	$52, SI;MOVL	(DX)(SI*1), CX;MOVL	88(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn44510(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	72(SP), R9;MOVQ	SI, DX;MOVL	AX, CX
+MOVQ	m+0(FP), AX
+MOVL	84(SP), SI;ag:;LEAL	52(SI), DI;MOVL	CX, (DX)(DI*1);BTL	$7, R9;JCS	ah;XORL	CX, CX;JMP	ai;ah:;MOVL	80(SP), SI;ADDL	$56, SI;MOVL	(DX)(SI*1), CX;MOVL	88(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn44503(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	72(SP), R9;MOVQ	SI, DX;MOVL	AX, CX
+MOVQ	m+0(FP), AX
+MOVL	84(SP), SI;ai:;LEAL	56(SI), DI;MOVL	CX, (DX)(DI*1);BTL	$8, R9;JCS	aj;XORL	CX, CX;JMP	ak;aj:;MOVL	80(SP), SI;ADDL	$60, SI;MOVL	(DX)(SI*1), CX;MOVL	88(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn44511(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	72(SP), R9;MOVQ	SI, DX;MOVL	AX, CX
+MOVQ	m+0(FP), AX
+MOVL	84(SP), SI;ak:;LEAL	60(SI), DI;MOVL	CX, (DX)(DI*1);BTL	$9, R9;JCS	al;XORL	CX, CX;JMP	am;al:;MOVL	80(SP), SI;ADDL	$64, SI;MOVL	(DX)(SI*1), CX;MOVL	88(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn44512(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	72(SP), R9;MOVQ	SI, DX;MOVL	AX, CX
+MOVQ	m+0(FP), AX
+MOVL	84(SP), SI;am:;LEAL	64(SI), DI;MOVL	CX, (DX)(DI*1);BTL	$10, R9;JCS	an;XORL	CX, CX;JMP	ao;an:;MOVL	80(SP), SI;ADDL	$68, SI;MOVL	(DX)(SI*1), CX;MOVL	88(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn44513(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	72(SP), R9;MOVQ	SI, DX;MOVL	AX, CX
+MOVQ	m+0(FP), AX
+MOVL	84(SP), SI;ao:;LEAL	68(SI), DI;MOVL	CX, (DX)(DI*1);BTL	$11, R9;JCS	ap;XORL	CX, CX;JMP	aq;ap:;MOVL	80(SP), SI;ADDL	$72, SI;MOVL	(DX)(SI*1), CX;MOVL	88(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn44514(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVQ	SI, DX;MOVL	AX, CX
+MOVQ	m+0(FP), AX
+MOVL	84(SP), SI;aq:;LEAL	72(SI), DI;MOVL	CX, (DX)(DI*1);MOVL	80(SP), DI;ADDL	$76, DI;MOVL	(DX)(DI*1), DI;LEAL	76(SI), R8;MOVL	DI, (DX)(R8*1);MOVL	108(SP), DI;MOVL	SI, (DX)(DI*1)
+MOVL	l1+12(FP), CX
+MOVL	l0+8(FP), BX
+MOVL	88(SP), SI;MOVL	68(SP), R8;JMP	as;ar:;MOVL	R10, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn44496(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX
+MOVL	l1+12(FP), CX
+MOVL	l0+8(FP), BX
+MOVL	88(SP), SI;MOVL	68(SP), R8;as:;BTL	$2, R8;JCC	b9;LEAL	32(CX), DI;LEAL	32(BX), R9;MOVL	(DX)(R9*1), R10;MOVL	(DX)(DI*1), DX;TESTL	R10, R10;JNE	b8;MOVL	DX, 64(SP);MOVL	R9, 108(SP);TESTL	SI, SI;JEQ	at;MOVL	SI, BX;MOVL	$24, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn21641(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;JMP	au;at:;MOVL	$24, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), SI;MOVQ	CX, DX;au:;MOVL	AX, 76(SP);MOVL	AX, R8;MOVL	$36375648, (SI)(R8*1);LEAL	4(AX), R8;MOVL	88(SP), BX;MOVL	BX, (SI)(R8*1);MOVL	64(SP), R8;LEAL	4(R8), R9;MOVL	(SI)(R9*1), CX;BTL	$0, CX;JCC	av;LEAL	4(AX), BX;ADDL	$3, CX;MOVQ	DX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn30619(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), SI;MOVL	76(SP), AX
+MOVQ	m+0(FP), DX
+MOVL	88(SP), BX;MOVL	64(SP), R8;av:;LEAL	16(AX), R9;MOVL	$0, (SI)(R9*1);LEAL	20(R8), R9;MOVL	(SI)(R9*1), R9;LEAL	20(AX), R10;MOVL	R9, (SI)(R10*1);LEAL	-1(R9), R10;MOVLQSX	R10, R10;ADDL	$8, R8;CMPQ	R10, $32;JHI	b6;TESTL	BX, BX;LEAQ ·Fn41131_jt1523(SB), CX;JMP (CX)(R10*8);BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0x312E53C2;BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0xCED1AC3D;JMP az;BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0x283C9710;BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0xD7C368EF;JMP b3;BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0x314A7F3E;BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0xCEB580C1;JMP aw;BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0x31507BF0;BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0xCEAF840F;JMP ax;BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0x3156BE4D;BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0xCEA941B2;JMP ay;BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0x28369F77;BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0xD7C96088;JMP b4;BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0x67A23185;BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0x985DCE7A;JMP b7;BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0x679C2FBA;BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0x9863D045;JMP b5;BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0x22EF2AA2;BYTE $0x0F; BYTE $0x1F; BYTE $0x80; LONG $0xDD10D55D;JMP b0;aw:;MOVL	R8, DI;MOVBLZX	(SI)(DI*1), DI;LEAL	8(AX), R8;MOVB	DIB, (SI)(R8*1);JMP	b7;ax:;MOVL	R8, DI;MOVSS	(SI)(DI*1), X0;LEAL	8(AX), DI;MOVSS	X0, (SI)(DI*1);JMP	b7;ay:;MOVL	R8, DI;MOVSD	(SI)(DI*1), X0;LEAL	8(AX), DI;MOVSD	X0, (SI)(DI*1);JMP	b7;az:;MOVL	R8, DI;MOVL	(SI)(DI*1), DI;LEAL	8(AX), R8;MOVL	DI, (SI)(R8*1);JMP	b7;b0:;MOVL	R8, R8;MOVL	(SI)(R8*1), R8;MOVL	R8, 96(SP);JNE	b1;MOVQ	DX, AX;MOVL	$16, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX;MOVL	AX, BX;MOVL	96(SP), CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn20928(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	b2;b1:;MOVQ	DX, AX;MOVL	$16, CX;MOVL	$8, DI;MOVL	$135, SI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p91·Fn21643(SB);MOVLQSX 24(SP), AX;MOVL	AX, BX;MOVL	96(SP), CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn20928(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), R8;MOVQ	DX, CX;MOVQ	R8, DX;b2:;MOVL	76(SP), DI;LEAL	8(DI), R8;MOVL	AX, (DX)(R8*1);MOVL	DI, AX;MOVQ	DX, SI;MOVQ	CX, DX;JMP	b7;b3:;MOVL	R8, DI;MOVQ	(SI)(DI*1), DI;LEAL	8(AX), R8;MOVQ	DI, (SI)(R8*1);JMP	b7;b4:;MOVQ	DX, AX;MOVL	BX, CX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn21185(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	76(SP), DI;LEAL	8(DI), R8;MOVL	AX, (SI)(R8*1);MOVL	DI, AX;JMP	b7;b5:;MOVL	R8, DI;MOVL	(SI)(DI*1), CX;MOVQ	DX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p167·Fn31299(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	76(SP), DI;LEAL	8(DI), R8;MOVL	AX, (SI)(R8*1);MOVL	DI, AX;JMP	b7;b6:;CMPL	R9, $255;JNE	b7;MOVL	R8, DI;MOVBLZX	(SI)(DI*1), DI;LEAL	8(AX), R8;MOVB	DIB, (SI)(R8*1);b7:;MOVL	108(SP), DI;MOVL	AX, (SI)(DI*1);MOVQ	DX, AX
+MOVL	l1+12(FP), CX
+MOVL	l0+8(FP), BX
+MOVL	68(SP), R8;MOVQ	SI, DX;JMP	b9;b8:;MOVL	R10, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p64·Fn45072(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX
+MOVL	l1+12(FP), CX
+MOVL	l0+8(FP), BX
+MOVL	68(SP), R8;b9:;LEAL	8(BX), SI;ORL	R8, (DX)(SI*1);LEAL	4(CX), SI;MOVL	(DX)(SI*1), CX;BTL	$0, CX;JCC	bc;ADDL	$4, BX;MOVL	BX, SI;MOVL	(DX)(SI*1), DX;BTL	$0, DX;JCC	ba;ADDL	$3, DX;JMP	bb;ba:;MOVL	CX, 92(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn31298(SB);MOVLQSX 16(SP), AX;MOVL	92(SP), CX;MOVL	AX, DX
+MOVQ	m+0(FP), AX
+bb:;ADDL	$3, CX;MOVL	DX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn30947(SB);bc:
+RET
+
+TEXT ·Fn41581(SB), $128-28
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 76(SP);LEAL	-48(SI), DI;MOVL	DI, 112(SP);MOVL	DI, 64(AX);LEAL	60(BX), DI;ADDL	$48, CX;MOVL	(CX)(DX*1), BX;SHLL	$4, BX;ADDL	(DX)(DI*1), BX;MOVL	BX, 108(SP);LEAL	-80(SI), CX;MOVL	CX, 64(AX);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn18830(SB);MOVLQSX 16(SP), AX;TESTL	AX, AX;JNE	a0;MOVL	76(SP), BX;ADDL	$-56, BX
+MOVQ	m+0(FP), AX
+MOVL	$33731877, CX;MOVL	$856, DI;MOVL	$34108689, SI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn25083(SB);MOVLQSX 24(SP), AX;MOVL	AX, 116(SP);MOVL	76(SP), BX;ADDL	$-68, BX;MOVL	BX, 100(SP)
+MOVQ	m+0(FP), AX
+MOVL	108(SP), CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn44892(SB)
+MOVQ	m+0(FP), AX
+MOVL	116(SP), BX;MOVL	100(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn25075(SB);MOVLQSX 16(SP), AX;MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn25077(SB)
+MOVQ	m+0(FP), AX
+MOVL	100(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);CALL Fn25084(SB);CALL Hp1(SB);JMP	a9;a0:
+MOVQ	m+0(FP), AX
+MOVL	108(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn44910(SB);MOVLQSX 16(SP), AX;MOVL	112(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);TESTL	AX, AX;JEQ	a1;XORL	AX, AX;JMP	a8;a1:;MOVQ	DX, AX;MOVL	108(SP), BX;MOVL	$883, CX;MOVL	$33742080, DI;MOVL	$882, SI;MOVL	$34105927, R8;MOVL	$1, R9;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);MOVL R8, 24(SP);MOVL R9, 28(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p159·Fn46655(SB);MOVLQSX 32(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), R10;MOVQ	·_consts+56(SB), R11;MOVQ	(R10)(R11*1), R11;TESTQ	R11, R11;JNE	a2;MOVL	AX, 88(SP);MOVQ	DX, AX;MOVL	$36409352, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23404(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), R10;MOVQ	CX, DX;MOVQ	AX, R11;MOVL	88(SP), AX;a2:;CMPL	AX, R11;JGT	a3
+MOVL	l2+16(FP), CX
+LEAL	8(CX), BX;MOVL	$2868, (R10)(BX*1);MOVL	CX, CX;MOVL	AX, BX;MOVQ	BX, (R10)(CX*1);MOVL	$1, AX;JMP	a8;a3:;MOVL	76(SP), BX;LEAL	-24(BX), SI;MOVL	$33798627, (R10)(SI*1);LEAL	-28(BX), SI;MOVL	$561, (R10)(SI*1);MOVQ	(R10)(SI*1), SI;LEAL	-40(BX), R8;MOVQ	SI, (R10)(R8*1);LEAL	-20(BX), SI;MOVL	SI, 96(SP);LEAL	-40(BX), CX;MOVQ	DX, AX;MOVL	SI, BX;MOVL	$11, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn45939(SB)
+MOVQ	m+0(FP), AX
+MOVL	96(SP), BX;MOVL	$34229751, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn4624(SB);MOVLQSX 16(SP), AX;MOVL	AX, 104(SP)
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVQ	·_consts+56(SB), R8;MOVQ	(SI)(R8*1), R8;TESTQ	R8, R8;JNE	a4;MOVQ	DX, AX;MOVL	$36409352, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23404(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), SI;MOVQ	CX, DX;MOVQ	AX, R8;MOVL	104(SP), AX;a4:;MOVL	76(SP), BX;LEAL	-32(BX), DI;MOVL	R8, (SI)(DI*1);MOVL	AX, DI;MOVL	(SI)(DI*1), DI;CMPL	DI, $1;JEQ	a6;LEAL	12(AX), DI;MOVL	(SI)(DI*1), DI;TESTL	DI, DI;JNE	a5;MOVQ	DX, AX;MOVL	$160, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX;MOVL	AX, 84(SP);MOVL	AX, BX;XORL	CX, CX;MOVL	$160, DI
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Hp3(SB)
+MOVQ	m+0(FP), AX
+MOVL	84(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn19462(SB);MOVLQSX 16(SP), AX;MOVL	104(SP), BX;ADDL	$12, BX;MOVL	BX, 80(SP);MOVL	AX, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn19463(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), SI;MOVL	80(SP), CX;MOVL	CX, CX;MOVL	(CX)(SI*1), DI;MOVQ	AX, DX;MOVL	76(SP), BX;a5:;LEAL	-32(BX), R8;MOVL	R8, R8;MOVL	(SI)(R8*1), CX;LEAL	12(DI), BX;MOVQ	DX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn45287(SB);MOVLQSX 16(SP), AX;MOVL	104(SP), AX
+MOVQ	m+0(FP), DX
+MOVL	76(SP), BX;a6:;ADDL	$-4, BX;MOVL	BX, 92(SP);MOVL	AX, CX;MOVQ	DX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn19605(SB)
+MOVL	l0+8(FP), BX
+ADDL	$256, BX;MOVL	BX, DX
+MOVQ	m+0(FP), AX
+ADDQ	32(AX), DX;CMPL	(DX), $1;JNE	a7;MOVL	92(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn20991(SB)
+MOVQ	m+0(FP), AX
+a7:;MOVL	92(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn80(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVL	96(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn4628(SB)
+MOVQ	m+0(FP), DX
+XORL	AX, AX;a8:;MOVL	76(SP), CX;MOVL	CX, 64(DX)
+MOVL AX, r0+24(FP)
+RET
+a9:;JMP	a9
+
+TEXT ·Fn41582(SB), $128-28
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 72(SP);LEAL	-48(SI), DI;MOVL	DI, 104(SP);MOVL	DI, 64(AX);LEAL	60(BX), DI;ADDL	$48, CX;MOVL	(CX)(DX*1), BX;SHLL	$4, BX;ADDL	(DX)(DI*1), BX;MOVL	BX, 100(SP);LEAL	-80(SI), CX;MOVL	CX, 64(AX);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn18830(SB);MOVLQSX 16(SP), AX;TESTL	AX, AX;JNE	a0;MOVL	72(SP), BX;ADDL	$-56, BX
+MOVQ	m+0(FP), AX
+MOVL	$33731877, CX;MOVL	$856, DI;MOVL	$34108689, SI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn25083(SB);MOVLQSX 24(SP), AX;MOVL	AX, 108(SP);MOVL	72(SP), BX;ADDL	$-68, BX;MOVL	BX, 92(SP)
+MOVQ	m+0(FP), AX
+MOVL	100(SP), CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn44892(SB)
+MOVQ	m+0(FP), AX
+MOVL	108(SP), BX;MOVL	92(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn25075(SB);MOVLQSX 16(SP), AX;MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn25077(SB)
+MOVQ	m+0(FP), AX
+MOVL	92(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);CALL Fn25084(SB);CALL Hp1(SB);JMP	a9;a0:
+MOVQ	m+0(FP), AX
+MOVL	100(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn44910(SB);MOVLQSX 16(SP), AX;MOVL	104(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);TESTL	AX, AX;JEQ	a1;XORL	AX, AX;JMP	a8;a1:;MOVQ	DX, AX;MOVL	100(SP), BX;MOVL	$889, CX;MOVL	$33742042, DI;MOVL	$888, SI;MOVL	$34105854, R8;MOVL	$2, R9;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);MOVL R8, 24(SP);MOVL R9, 28(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p158·Fn46657(SB);MOVQ 32(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), R10;MOVQ	·_consts+56(SB), R11;MOVQ	(R10)(R11*1), R11;TESTQ	R11, R11;JNE	a2;MOVQ	AX, 112(SP);MOVQ	DX, AX;MOVL	$36409352, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23404(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), R10;MOVQ	CX, DX;MOVQ	AX, R11;MOVQ	112(SP), AX;a2:;MOVLQSX	R11, SI;CMPQ	AX, SI;JGT	a3
+MOVL	l2+16(FP), CX
+LEAL	8(CX), BX;MOVL	$3626, (R10)(BX*1);MOVL	CX, CX;MOVQ	AX, (R10)(CX*1);MOVL	$1, AX;JMP	a8;a3:;MOVL	72(SP), BX;LEAL	-24(BX), SI;MOVL	$33798627, (R10)(SI*1);LEAL	-28(BX), SI;MOVL	$561, (R10)(SI*1);MOVQ	(R10)(SI*1), SI;LEAL	-40(BX), R8;MOVQ	SI, (R10)(R8*1);LEAL	-20(BX), SI;MOVL	SI, 88(SP);LEAL	-40(BX), CX;MOVQ	DX, AX;MOVL	SI, BX;MOVL	$11, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn45939(SB)
+MOVQ	m+0(FP), AX
+MOVL	88(SP), BX;MOVL	$34229751, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn4624(SB);MOVLQSX 16(SP), AX;MOVL	AX, 96(SP)
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVQ	·_consts+56(SB), R8;MOVQ	(SI)(R8*1), R8;TESTQ	R8, R8;JNE	a4;MOVQ	DX, AX;MOVL	$36409352, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23404(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), SI;MOVQ	CX, DX;MOVQ	AX, R8;MOVL	96(SP), AX;a4:;MOVL	72(SP), BX;LEAL	-32(BX), DI;MOVL	R8, (SI)(DI*1);MOVL	AX, DI;MOVL	(SI)(DI*1), DI;CMPL	DI, $1;JEQ	a6;LEAL	12(AX), DI;MOVL	(SI)(DI*1), DI;TESTL	DI, DI;JNE	a5;MOVQ	DX, AX;MOVL	$160, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX;MOVL	AX, 80(SP);MOVL	AX, BX;XORL	CX, CX;MOVL	$160, DI
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Hp3(SB)
+MOVQ	m+0(FP), AX
+MOVL	80(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn19462(SB);MOVLQSX 16(SP), AX;MOVL	96(SP), BX;ADDL	$12, BX;MOVL	BX, 76(SP);MOVL	AX, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn19463(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), SI;MOVL	76(SP), CX;MOVL	CX, CX;MOVL	(CX)(SI*1), DI;MOVQ	AX, DX;MOVL	72(SP), BX;a5:;LEAL	-32(BX), R8;MOVL	R8, R8;MOVL	(SI)(R8*1), CX;LEAL	12(DI), BX;MOVQ	DX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn45287(SB);MOVLQSX 16(SP), AX;MOVL	96(SP), AX
+MOVQ	m+0(FP), DX
+MOVL	72(SP), BX;a6:;ADDL	$-4, BX;MOVL	BX, 84(SP);MOVL	AX, CX;MOVQ	DX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn19605(SB)
+MOVL	l0+8(FP), BX
+ADDL	$256, BX;MOVL	BX, DX
+MOVQ	m+0(FP), AX
+ADDQ	32(AX), DX;CMPL	(DX), $1;JNE	a7;MOVL	84(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn20991(SB)
+MOVQ	m+0(FP), AX
+a7:;MOVL	84(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn80(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVL	88(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn4628(SB)
+MOVQ	m+0(FP), DX
+XORL	AX, AX;a8:;MOVL	72(SP), CX;MOVL	CX, 64(DX)
+MOVL AX, r0+24(FP)
+RET
+a9:;JMP	a9
+
+TEXT ·Fn41756(SB), $112-12
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVQ	32(AX), DX;MOVL	64(AX), DI;LEAL	-128(DI), R10;MOVL	R10, 64(AX);LEAL	20(BX), R11;MOVL	(R11)(DX*1), CX;TESTL	CX, CX;JEQ	a1;MOVL	BX, R11;MOVL	(R11)(DX*1), R12;LEAL	(BX)(R12*1), R13;CMPL	CX, R13;JNE	a1;LEAL	8(BX), R13;MOVL	(R13)(DX*1), R13;MOVL	R13, R15;MOVBLZX	(DX)(R15*1), R15;BTL	$0, R15;JCS	a0;MOVQ	88(AX), DX;MOVQ	96(AX), R10;MOVQ	136(DX), DX;MOVQ	AX, BX;MOVL	$3, CX;MOVL	$33732231, DI;MOVL	$160, SI;MOVL	$33727063, R8;XORL	R9, R9;MOVQ	R10, AX;ADJSP $-32;CALL	DX;ADJSP $32;CALL Hp1(SB);JMP	a6;a0:
+MOVQ	AX, m+0(FP)
+MOVL	BX, l0+8(FP)
+MOVL	DI, 76(SP);MOVL	R10, 88(SP);MOVQ	R11, 96(SP);MOVL	R13, 80(SP);MOVL	CX, SI;MOVL	(SI)(DX*1), SI;ADDL	R12, SI;MOVL	SI, (DX)(R11*1);LEAL	4(CX), SI;MOVQ	$0, (DX)(SI*1);LEAL	4(R13), BX;MOVL	BX, 84(SP);MOVL	R10, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn41759(SB)
+MOVQ	m+0(FP), AX
+MOVL	84(SP), BX
+MOVL	l0+8(FP), CX
+MOVL	88(SP), DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn41759(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	96(SP), SI;MOVL	(SI)(DX*1), BX;MOVL	80(SP), DI;LEAL	160(DI), SI;MOVL	(SI)(DX*1), CX;ADDL	$164, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p148·Fn41754(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI
+MOVL	l0+8(FP), CX
+LEAL	16(CX), R8;MOVL	R8, 92(SP);MOVL	AX, (SI)(R8*1);MOVQ	DX, AX;MOVL	84(SP), BX;MOVL	88(SP), DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p163·Fn41761(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	80(SP), R8;ADDL	$20, R8;MOVL	(R8)(SI*1), R9;MOVL	76(SP), R10;MOVL	92(SP), R11;MOVL	84(SP), R12;JMP	a3;a1:;MOVL	DI, 64(AX)
+RET
+a2:;LEAL	(R10)(R9*4), AX;LEAL	-128(AX), AX;MOVL	AX, AX;MOVL	R12, (SI)(AX*1);MOVL	(R8)(SI*1), R9;INCL	R9;MOVL	R9, (SI)(R8*1);a3:;MOVL	(R11)(SI*1), AX;CMPL	R9, AX;JLT	a2
+MOVL	l0+8(FP), CX
+XORL	BX, BX;MOVL	$20, DI;JMP	a5;a4:;LEAL	(DI)(R10*1), R8;LEAL	-148(R8), R8;MOVL	R8, R8;MOVL	(R8)(SI*1), R9;ADDL	DI, R9;MOVL	R9, R9;MOVL	(R9)(SI*1), R9;LEAL	(CX)(DI*1), R12;MOVL	R12, R12;MOVL	R9, (SI)(R12*1);MOVL	(R8)(SI*1), R8;ADDL	DI, R8;MOVL	R8, R8;MOVL	CX, (SI)(R8*1);MOVL	(R11)(SI*1), AX;ADDL	$4, DI;INCL	BX;a5:;CMPL	AX, BX;JNE	a4;MOVQ	DX, AX;MOVL	R10, DI;JMP	a1;a6:;JMP	a6
+
+TEXT ·Fn41825(SB), $88-12
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVL	64(AX), DX;MOVL	DX, 40(SP);LEAL	-64(DX), SI;MOVL	SI, 48(SP);MOVQ	32(AX), DI;MOVL	SI, 64(AX);JMP	a1;a0:;MOVL	CX, 64(DX);MOVQ	DX, AX;MOVL	BX, DX;MOVL	R11, BX;MOVQ	SI, DI;MOVL	R8, SI;a1:;MOVL	BX, R8;MOVQ	R8, 72(SP);MOVQ	(DI)(R8*1), R9;TESTQ	R9, R9;JNE	a2;LEAL	8(BX), R9;MOVL	(DI)(R9*1), R9;TESTL	R9, R9;JNE	a3;JMP	an;a2:;JLE	an;a3:;LEAL	-8(DX), SI;MOVL	SI, 68(SP);MOVL	$0, (DI)(SI*1);LEAL	-16(DX), SI;MOVQ	$9223372036854775807, R8;MOVQ	R8, (DI)(SI*1);ADDL	$-16, DX;MOVL	DX, 44(SP);MOVL	64(AX), SI;MOVL	SI, 56(SP);ADDL	$-16, SI;MOVL	SI, 64(AX);MOVL	BX, CX;MOVL	DX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p165·Fn41791(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	56(SP), DI;MOVL	DI, 64(DX);TESTL	AX, AX;JEQ	a4;MOVL	44(SP), AX;JMP	a5;a4:
+MOVL	l0+8(FP), AX
+a5:;LEAL	8(AX), DI;MOVL	(DI)(SI*1), DI;MOVL	40(SP), R8;LEAL	-24(R8), R9;MOVL	R9, 64(SP);MOVL	DI, (SI)(R9*1);MOVL	AX, R10;MOVQ	(R10)(SI*1), R10;LEAL	-32(R8), R11;MOVL	R11, 60(SP);MOVQ	R10, (SI)(R11*1);LEAL	-48(R8), R12;MOVQ	R10, (SI)(R12*1);LEAL	-40(R8), R10;MOVL	DI, (SI)(R10*1);LEAL	-48(R8), DI;MOVL	DI, DI;MOVL	(SI)(R10*1), R10;MOVQ	(DI)(SI*1), DI;CMPL	R10, $-1;JEQ	a8;TESTQ	DI, DI;JGE	a7;LEAL	3(R10), R12;CMPL	R12, $-294967296;JCC	a6;MOVL	R12, R10;JMP	a7;a6:;ADDL	$294967299, R10;INCQ	DI;a7:;MOVL	44(SP), CX;MOVL	CX, R12;MOVQ	DI, (SI)(R12*1);SHRL	$2, R10;MOVL	68(SP), DI;MOVL	R10, (SI)(DI*1);JMP	ab;a8:;TESTQ	DI, DI;JLT	a9;MOVL	68(SP), DI;MOVL	$999999999, (SI)(DI*1);MOVL	44(SP), CX;MOVL	CX, DI;MOVQ	$9223372036854775807, R10;MOVQ	R10, (SI)(DI*1);JMP	ab;a9:;MOVL	68(SP), DI;MOVL	$0, (SI)(DI*1);MOVL	44(SP), CX;MOVL	CX, DI;MOVQ	$-9223372036854775808, R10;MOVQ	R10, (SI)(DI*1);JMP	ab;aa:;MOVL	44(SP), CX;ab:;MOVQ	DX, AX;XORL	BX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p102·Fn45751(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;TESTL	AX, AX;JEQ	ac;MOVQ	·_consts+64(SB), DI;MOVL	AX, (SI)(DI*1);ac:;JEQ	ad;MOVQ	·_consts+64(SB), DI;MOVL	(SI)(DI*1), DI;CMPL	DI, $27;JEQ	aa;ad:;MOVL	60(SP), DI;MOVQ	(DI)(SI*1), DI;MOVL	48(SP), R8;MOVL	R8, R9;MOVQ	DI, (SI)(R9*1);MOVL	64(SP), DI;MOVL	(SI)(DI*1), DI;MOVL	40(SP), BX;LEAL	-56(BX), R10;MOVL	DI, (SI)(R10*1);MOVL	64(DX), CX;LEAL	-80(CX), DI;MOVL	DI, 64(DX)
+MOVL	l0+8(FP), R11
+LEAL	8(R11), R12;MOVL	(SI)(R12*1), R13;CMPL	R13, $-1;JNE	ae;MOVQ	$9223372036854775807, R9;JMP	a0;ae:;MOVL	CX, 52(SP);MOVL	R12, 68(SP);MOVL	(SI)(R10*1), R10;CMPL	R10, $-1;JNE	ah;MOVQ	(SI)(R9*1), R9;TESTQ	R9, R9;JGE	af;LEAL	-8(CX), DI;MOVL	$-1, (SI)(DI*1);LEAL	-16(CX), DI;MOVQ	$9223372036854775807, R9;MOVQ	R9, (SI)(DI*1);JMP	ag;af:;LEAL	-24(CX), R8;MOVL	$-1, (SI)(R8*1);LEAL	-32(CX), R8;MOVQ	$9223372036854775807, R9;MOVQ	R9, (SI)(R8*1);MOVL	DI, R8;MOVQ	R9, (SI)(R8*1);LEAL	-72(CX), R8;MOVL	$-1, (SI)(R8*1);LEAL	-16(CX), BX;MOVQ	DX, AX;MOVL	DI, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn22758(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), SI;MOVL	52(SP), CX;MOVQ	AX, DX;MOVL	40(SP), BX;MOVL	48(SP), R8;MOVQ	$9223372036854775807, R9
+MOVL	l0+8(FP), R11
+MOVL	68(SP), R12;ag:;LEAL	-8(CX), DI;MOVL	(SI)(DI*1), DI;MOVL	DI, (SI)(R12*1);LEAL	-16(CX), DI;MOVQ	(SI)(DI*1), DI;MOVQ	72(SP), R10;MOVQ	DI, (SI)(R10*1);JMP	a0;ah:;MOVQ	72(SP), DI;MOVQ	(SI)(DI*1), R15;MOVQ	(R9)(SI*1), R9;MOVQ	R15, AX;SUBQ	R9, R15;MOVQ	R15, (SI)(DI*1);CMPL	R10, R13;JLS	ai;DECQ	R15;MOVQ	R15, (SI)(DI*1);ADDL	$-294967296, R13;ai:;SUBL	R10, R13;MOVL	R13, (SI)(R12*1);TESTQ	R9, R9;JGE	ak;CMPQ	R15, AX;JLT	aj;MOVQ	$9223372036854775807, R9;JMP	a0;aj:;LEAL	-8(CX), R9;MOVL	$-1, (SI)(R9*1);LEAL	-16(CX), R9;MOVQ	$9223372036854775807, R10;MOVQ	R10, (SI)(R9*1);JMP	am;ak:;CMPQ	R15, AX;JGT	al;MOVQ	$9223372036854775807, R9;JMP	a0;al:;LEAL	-40(CX), DI;MOVL	$-1, (SI)(DI*1);LEAL	-48(CX), DI;MOVQ	$9223372036854775807, R8;MOVQ	R8, (SI)(DI*1);LEAL	-64(CX), DI;MOVQ	R8, (SI)(DI*1);LEAL	-56(CX), DI;MOVL	$-1, (SI)(DI*1);LEAL	-16(CX), BX;ADDL	$-64, CX;MOVQ	DX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn22758(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), SI;MOVL	52(SP), CX;MOVQ	AX, DX;MOVL	40(SP), BX;MOVQ	72(SP), DI;MOVL	48(SP), R8;MOVQ	$9223372036854775807, R10
+MOVL	l0+8(FP), R11
+MOVL	68(SP), R12;am:;LEAL	-8(CX), R9;MOVL	(SI)(R9*1), R9;MOVL	R9, (SI)(R12*1);LEAL	-16(CX), R9;MOVQ	(SI)(R9*1), R9;MOVQ	R9, (SI)(DI*1);MOVQ	$9223372036854775807, R9;JMP	a0;an:;MOVL	DX, 64(AX)
+RET
+
+TEXT ·Fn42489(SB), $88-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVLQSX l3+20(FP), SI
+MOVL	64(AX), DX;MOVL	DX, 56(SP);ADDL	$-96, DX;MOVL	DX, 64(AX);LEAL	44(DI), BX;MOVL	$50, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p171·Fn45952(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX
+MOVL	l1+12(FP), SI
+ADDL	$44, SI;MOVL	(SI)(DX*1), BX;MOVL	64(AX), CX;MOVL	CX, 52(SP);LEAL	-16(CX), SI;MOVL	SI, 64(AX);LEAL	-4(CX), SI;MOVL	$101, (DX)(SI*1);ADDL	$24, BX;ADDL	$-4, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p169·Fn6296(SB);MOVLQSX 16(SP), AX
+MOVL	l3+20(FP), DX
+ADDL	$148, DX;MOVL	DX, 60(SP)
+MOVQ	m+0(FP), SI
+MOVQ	32(SI), DI;MOVL	52(SP), R8;MOVL	R8, 64(SI);TESTL	AX, AX;JNE	a0;MOVL	56(SP), DX;LEAL	-4(DX), R8;MOVL	$29, (DI)(R8*1);LEAL	-8(DX), R8;MOVL	$33863217, (DI)(R8*1);MOVQ	(R8)(DI*1), R8;LEAL	-80(DX), R9;MOVQ	R8, (DI)(R9*1);MOVL	64(SI), CX;MOVL	CX, 48(SP);LEAL	-48(CX), R8;MOVL	R8, 64(SI);ADDL	$-80, DX;MOVL	DX, DX;MOVQ	(DX)(DI*1), DX;MOVL	R8, R9;MOVQ	DX, (DI)(R9*1);LEAL	-40(CX), R9;MOVQ	DX, (DI)(R9*1);MOVQ	SI, AX
+MOVL	l0+8(FP), BX
+MOVL	R8, CX;MOVL	$36092544, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn41410(SB);MOVL	48(SP), BX;ADDL	$-40, BX;MOVL	BX, 72(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn26251(SB)
+MOVQ	m+0(FP), AX
+MOVL	l0+8(FP), BX
+MOVL	72(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn20926(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn22497(SB);MOVLQSX 16(SP), AX;MOVL	48(SP), DX
+MOVQ	m+0(FP), SI
+MOVL	DX, 64(SI);JMP	a1;a0:;MOVL	56(SP), BX;LEAL	-64(BX), DX;MOVL	$91, (DI)(DX*1);LEAL	-68(BX), R8;MOVL	$33774535, (DI)(R8*1);LEAL	-28(BX), R8;MOVL	R8, 68(SP);LEAL	-68(BX), R9;MOVL	R9, R9;MOVL	(R9)(DI*1), CX;MOVL	(DX)(DI*1), DI;MOVQ	SI, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn45218(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	56(SP), SI;LEAL	-24(SI), R8;MOVL	(R8)(DX*1), R8;LEAL	-17(SI), R9;ADDQ	DX, R9;MOVBQSX	(R9), R9;LEAL	-12(SI), R10;LEAL	-28(SI), R11;LEAL	-16(SI), R12;LEAL	-88(SI), R13;ADDL	$-88, SI;MOVL	SI, SI;TESTL	R9, R9;CMOVLLT	R8, R9;MOVL	R9, (DX)(R10*1);MOVL	(R11)(DX*1), R8;MOVL	68(SP), R9;CMOVLLT	R8, R9;MOVL	R9, (DX)(R12*1);MOVQ	(R12)(DX*1), R8;MOVQ	R8, (DX)(R13*1);MOVL	64(AX), CX;MOVL	CX, 76(SP);LEAL	-48(CX), R8;MOVL	R8, 64(AX);MOVQ	(SI)(DX*1), SI;MOVL	R8, R9;MOVQ	SI, (DX)(R9*1);LEAL	-40(CX), R9;MOVQ	SI, (DX)(R9*1)
+MOVL	l0+8(FP), BX
+MOVL	R8, CX;MOVL	$36092544, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn41410(SB);MOVL	76(SP), BX;ADDL	$-40, BX;MOVL	BX, 64(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn26251(SB)
+MOVQ	m+0(FP), AX
+MOVL	l0+8(FP), BX
+MOVL	64(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn20926(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn22497(SB);MOVLQSX 16(SP), AX;MOVL	76(SP), DX
+MOVQ	m+0(FP), AX
+MOVL	DX, 64(AX);MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), SI
+a1:;MOVL	56(SP), AX;MOVL	AX, 64(SI)
+RET
+
+TEXT ·Fn43533(SB), $120-20
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;LEAL	-48(SI), R8;MOVL	R8, 64(AX);LEAL	-24(SI), R9;LEAL	12(CX), R10;MOVL	(R10)(DX*1), R10;LEAL	19(CX), R11;ADDQ	DX, R11;MOVBQSX	(R11), R11;LEAL	-20(SI), R12;LEAL	8(CX), R13;LEAL	8(CX), R15;MOVL	R9, R9;LEAL	-24(SI), DI;LEAL	-16(SI), CX;TESTL	R11, R11;CMOVLLT	R10, R11;MOVL	R11, (DX)(R12*1);MOVL	(R13)(DX*1), R10;CMOVLLT	R10, R15;MOVL	R15, (DX)(R9*1);MOVQ	(DI)(DX*1), R9;MOVQ	R9, (DX)(CX*1);MOVQ	$-4294967296, R10;ANDQ	R9, R10;MOVQ	$4294967296, R9;CMPQ	R9, R10;JEQ	a0;XORL	CX, CX;JMP	ac;a0:
+MOVQ	AX, m+0(FP)
+MOVL	BX, l0+8(FP)
+MOVL	SI, 80(SP);MOVL	R8, 72(SP);MOVL	CX, 100(SP);LEAL	-4(SI), R8;MOVL	R8, 96(SP);MOVL	$1, (DX)(R8*1);LEAL	-8(SI), R8;MOVL	R8, 92(SP);MOVL	$33909086, (DX)(R8*1);MOVQ	(R8)(DX*1), R8;LEAL	-40(SI), R9;MOVQ	R8, (DX)(R9*1);LEAL	-16(SI), R8;LEAL	-40(SI), R9;MOVL	R8, R8;MOVQ	R8, 104(SP);MOVL	(R8)(DX*1), BX;MOVL	R9, R8;MOVL	(R8)(DX*1), CX;LEAL	-36(SI), R8;MOVL	(R8)(DX*1), R8;MOVL	R8, 68(SP);ADDL	$-12, SI;MOVL	SI, 88(SP);MOVL	(SI)(DX*1), DI;MOVL	DI, 64(SP);CMPL	DI, R8;MOVL	DI, DX;CMOVLHI	R8, DX;MOVL	DX, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn45831(SB);MOVLQSX 24(SP), AX;TESTL	AX, AX;JNE	a2;MOVL	64(SP), DX;MOVL	68(SP), SI;CMPL	DX, SI;JNE	a1;XORL	AX, AX;JMP	a2;a1:;MOVL	$1, AX;MOVL	$-1, DX;CMOVLCS	DX, AX;a2:;TESTL	AX, AX;JEQ	a3
+MOVQ	m+0(FP), AX
+MOVL	80(SP), SI;XORL	CX, CX;JMP	ac;a3:
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	80(SP), SI;LEAL	-32(SI), R8
+MOVL	l0+8(FP), R9
+LEAL	12(R9), R10;MOVL	(R10)(DX*1), R10;LEAL	19(R9), R11;ADDQ	DX, R11;MOVBQSX	(R11), R11;LEAL	-28(SI), R12;LEAL	8(R9), R13;LEAL	8(R9), R15;MOVL	R8, R8;LEAL	-32(SI), CX;TESTL	R11, R11;CMOVLLT	R10, R11;MOVL	R11, (DX)(R12*1);MOVL	(R13)(DX*1), R10;CMOVLLT	R10, R15;MOVL	R15, (DX)(R8*1);MOVQ	(CX)(DX*1), R8;MOVL	100(SP), R10;MOVQ	R8, (DX)(R10*1);MOVQ	$-4294967296, R10;ANDQ	R10, R8;MOVQ	$4294967296, R10;CMPQ	R10, R8;JEQ	a4;XORL	CX, CX;JMP	ac;a4:;MOVL	96(SP), R8;MOVL	$1, (DX)(R8*1);MOVL	92(SP), R8;MOVL	$33909086, (DX)(R8*1);MOVQ	(R8)(DX*1), R8;MOVL	72(SP), R9;MOVL	R9, R9;MOVQ	R8, (DX)(R9*1);MOVQ	104(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	(R9)(DX*1), CX;ADDL	$-44, SI;MOVL	(SI)(DX*1), SI;MOVL	SI, 60(SP);MOVL	88(SP), R8;MOVL	(R8)(DX*1), DI;MOVL	DI, 56(SP);CMPL	DI, SI;MOVL	DI, DX;CMOVLHI	SI, DX;MOVL	DX, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn45831(SB);MOVLQSX 24(SP), AX;TESTL	AX, AX;JNE	a6;MOVL	56(SP), DX;MOVL	60(SP), SI;CMPL	DX, SI;JNE	a5;XORL	AX, AX;JMP	a6;a5:;MOVL	$1, AX;MOVL	$-1, DX;CMOVLCS	DX, AX;a6:;TESTL	AX, AX;JEQ	a7
+MOVQ	m+0(FP), AX
+MOVL	80(SP), SI;XORL	CX, CX;JMP	ac;a7:
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	64(AX), BX;LEAL	-32(BX), SI;MOVL	SI, 64(AX)
+MOVL	l1+12(FP), SI
+LEAL	40(SI), R8;MOVL	(R8)(DX*1), R9
+MOVL	l0+8(FP), R10
+LEAL	28(R10), R11;MOVL	(R11)(DX*1), R12;CMPL	R12, R9;JNE	aa;MOVL	BX, 76(SP);LEAL	20(R10), R9;MOVQ	(R9)(DX*1), R9;ADDL	$32, SI;MOVQ	(SI)(DX*1), SI;LEAL	-16(BX), R10;MOVQ	SI, (DX)(R10*1);XORQ	R9, SI;MOVQ	$4294967296, R10;CMPQ	R10, SI;JLS	a8;MOVL	R8, 100(SP);MOVL	R11, 96(SP);LEAL	-24(BX), SI;MOVQ	R9, (DX)(SI*1);LEAL	-8(BX), SI;MOVQ	R9, (DX)(SI*1);LEAL	-16(BX), DX;LEAL	-24(BX), CX;MOVL	DX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn136(SB);MOVLQSX 16(SP), AX;TESTL	AX, AX;JEQ	a9
+MOVQ	m+0(FP), AX
+MOVL	76(SP), BX;a8:;ADDL	$-8, BX;MOVL	$33805498, CX;MOVL	$1876, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn25070(SB);MOVLQSX 24(SP), AX;MOVL	AX, 84(SP);MOVL	AX, BX;MOVL	$34245013, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn18428(SB);MOVLQSX 16(SP), AX;MOVL	AX, BX;MOVL	$34250963, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn18428(SB);MOVLQSX 16(SP), AX;MOVL	AX, BX;MOVL	$33921799, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn18428(SB);MOVLQSX 16(SP), AX;MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn25077(SB)
+MOVQ	m+0(FP), AX
+MOVL	84(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn25071(SB)
+MOVQ	m+0(FP), AX
+MOVL	76(SP), BX;MOVL	$1, CX;JMP	ab;a9:
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	96(SP), BX;MOVL	(BX)(DX*1), R12;MOVL	100(SP), BX;MOVL	(BX)(DX*1), R9;MOVQ	CX, AX;MOVL	76(SP), BX;aa:;CMPL	R12, R9;SETGT	CL;MOVBLZX	CL, CX;ab:;MOVL	BX, 64(AX);XORL	$1, CX;MOVL	80(SP), SI;ac:;MOVL	SI, 64(AX);MOVL	CX, AX
+MOVL AX, r0+16(FP)
+RET
+
+TEXT ·Fn43766(SB), $104-28
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVLQSX l3+20(FP), SI
+MOVLQSX l4+24(FP), R8
+MOVQ	32(AX), R9;MOVL	64(AX), R10;MOVL	R10, 80(SP);LEAL	-32(R10), R11;MOVL	R11, 64(AX);LEAL	8(CX), R11;MOVL	(R11)(R9*1), R11;LEAL	76(SI), R12;MOVL	R11, (R9)(R12*1);LEAL	12(CX), R11;LEAL	12(SI), R12;MOVL	R12, 92(SP);MOVL	(R12)(R9*1), R13;MOVL	R13, R15;ORL	$4096, R13;MOVL	R13, (R9)(R12*1);ORL	$4352, R15;LEAL	60(SI), R13;MOVL	R13, 88(SP);MOVL	(R11)(R9*1), R11;MOVL	R11, 72(SP);MOVL	R15, (R9)(R12*1);MOVL	(R13)(R9*1), R15;TESTL	R15, R15;JNE	a1;LEAL	4(SI), DX;MOVL	(DX)(R9*1), DX;BTL	$0, DX;JCC	a0;LEAL	-1(DX), R15;MOVL	R15, R15;MOVL	(R15)(R9*1), DX;a0:;MOVL	DX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn6366(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), R9;MOVL	88(SP), DX;MOVL	AX, (R9)(DX*1)
+MOVL	l1+12(FP), CX
+MOVL	l0+8(FP), BX
+MOVL	l3+20(FP), SI
+MOVL	l2+16(FP), DI
+MOVL	l4+24(FP), R8
+MOVL	80(SP), R10;MOVL	72(SP), R11;MOVL	92(SP), R12;MOVL	DX, R13;MOVL	AX, R15
+MOVQ	m+0(FP), AX
+a1:;LEAL	8(R15), DX;ORL	$1, (R9)(DX*1);LEAL	16(R15), DX;MOVL	(R9)(DX*1), SI;TESTL	SI, SI;JNE	a3;MOVL	DX, 84(SP);LEAL	4(R15), SI;MOVL	(R9)(SI*1), SI;BTL	$0, SI;JCC	a2;LEAL	-1(SI), R15;MOVL	R15, R15;MOVL	(R9)(R15*1), SI;a2:;MOVL	SI, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn18530(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), R9;MOVL	84(SP), DX;MOVL	AX, (R9)(DX*1)
+MOVL	l1+12(FP), CX
+MOVL	l0+8(FP), BX
+MOVL	l2+16(FP), DI
+MOVL	l4+24(FP), R8
+MOVL	80(SP), R10;MOVL	72(SP), R11;MOVL	92(SP), R12;MOVL	88(SP), R13;MOVL	AX, SI
+MOVQ	m+0(FP), AX
+a3:;MOVL	R11, R15;MOVL	(R9)(R15*1), R15;ADDL	$160, R15;ADDQ	R15, R9;MOVLQSX	(R9), R9;MOVQ	48(AX), R15;CMPQ	R15, R9;JLS	ad;MOVQ	40(AX), R15;SHLQ	$4, R9;MOVQ	(R9)(R15*1), DX;MOVQ	8(R9)(R15*1), R9;MOVQ	Ty0(SB), R15;CMPQ	DX, R15;JNE	ac;LEAL	-20(R10), BX;MOVL	BX, 76(SP);MOVQ	(R9), R10;MOVL	R11, CX;MOVQ	R9, DX;ADJSP $-24;CALL	R10;ADJSP $24
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), R9;MOVL	80(SP), R10;LEAL	-4(R10), R11;MOVL	$0, (R9)(R11*1);LEAL	-8(R10), R11;MOVL	$33808714, (R9)(R11*1);LEAL	-12(R10), R11;MOVL	$185, (R9)(R11*1);LEAL	-20(R10), R11;MOVL	(R11)(R9*1), R12;MOVL	R12, 68(SP);ADDL	$-16, R10;MOVL	R12, (R9)(R10*1);MOVL	$55, (R9)(R11*1);MOVL	76(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn80(SB);MOVLQSX 16(SP), AX;MOVL	68(SP), R9;CMPL	R9, $1;JEQ	a4;MOVL	80(SP), CX;ADDL	$-16, CX;MOVL	CX, 64(SP)
+MOVQ	m+0(FP), AX
+MOVL	l0+8(FP), BX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn5163(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn4628(SB);JMP	a9;a4:;MOVL	80(SP), BX;ADDL	$-16, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn4628(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), CX
+MOVL	l1+12(FP), DX
+ADDL	$16, DX;MOVL	(DX)(CX*1), DX;MOVL	DX, 60(SP);MOVL	92(SP), SI;ORL	$256, (CX)(SI*1);MOVL	88(SP), SI;MOVL	(SI)(CX*1), DI;TESTL	DI, DI;JNE	a6
+MOVL	l3+20(FP), DI
+ADDL	$4, DI;MOVL	(DI)(CX*1), DI;BTL	$0, DI;JCC	a5;LEAL	-1(DI), R8;MOVL	R8, R8;MOVL	(R8)(CX*1), DI;a5:;MOVL	DI, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn6366(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	88(SP), SI;MOVL	AX, (DX)(SI*1);MOVQ	DX, CX;MOVL	AX, DI
+MOVQ	m+0(FP), AX
+MOVL	60(SP), DX;a6:;LEAL	8(DI), R9;ORL	$2, (CX)(R9*1);LEAL	20(DI), R9;MOVL	(R9)(CX*1), R10;TESTL	R10, R10;JNE	a8;MOVL	R9, 92(SP);LEAL	4(DI), SI;MOVL	(CX)(SI*1), SI;BTL	$0, SI;JCC	a7;LEAL	-1(SI), DI;MOVL	DI, DI;MOVL	(CX)(DI*1), SI;a7:;MOVL	SI, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn18530(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	92(SP), SI;MOVL	AX, (DX)(SI*1);MOVQ	DX, CX;MOVL	AX, R10
+MOVQ	m+0(FP), AX
+MOVL	60(SP), DX;a8:;MOVL	DX, R9;MOVL	(CX)(R9*1), R9;ADDL	$160, R9;ADDQ	CX, R9;MOVLQSX	(R9), R9;MOVQ	48(AX), R11;CMPQ	R11, R9;JLS	ab;MOVQ	40(AX), R11;SHLQ	$4, R9;MOVQ	(R9)(R11*1), R12;MOVQ	8(R9)(R11*1), R9;MOVQ	Ty0(SB), BX;CMPQ	R12, BX;JNE	aa;MOVQ	(R9), R11
+MOVL	l0+8(FP), BX
+MOVL	DX, CX
+MOVL	l2+16(FP), DI
+MOVL	R10, SI
+MOVL	l4+24(FP), R8
+MOVQ	R9, DX;ADJSP $-24;CALL	R11;ADJSP $24;a9:;MOVL	80(SP), AX
+MOVQ	m+0(FP), CX
+MOVL	AX, 64(CX)
+RET
+aa:;MOVQ	R12, AX;MOVQ	Ty1(SB), CX;CALL	Tsig(SB);ab:;CALL	Tbnd(SB);ac:;MOVQ	DX, AX;MOVQ	R15, BX;MOVQ	Ty1(SB), CX;CALL	Tsig(SB);ad:;CALL	Tbnd(SB);XCHGL	AX, AX
+
+TEXT ·Fn43876(SB), $72-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVLQSX l3+20(FP), SI
+TESTB	AL, (AX);MOVL	BX, DX;MOVL	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn43874(SB);MOVLQSX 16(SP), AX;MOVL	AX, 40(SP)
+MOVQ	m+0(FP), AX
+MOVL	l2+16(FP), BX
+MOVL	l1+12(FP), CX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn43874(SB);MOVLQSX 16(SP), AX;MOVL	40(SP), DX;MOVBQSX	DL, DX
+MOVQ	m+0(FP), SI
+MOVQ	32(SI), DI;MOVBQSX	AL, R8;TESTL	DX, DX;JLT	a2;TESTL	R8, R8;JLT	a0
+MOVL	l2+16(FP), CX
+JMP	a5;a0:
+MOVL	l1+12(FP), BX
+MOVL	BX, DX;MOVQ	DX, 56(SP);MOVQ	(DI)(DX*1), R8
+MOVL	l2+16(FP), R9
+MOVL	R9, R10;MOVQ	(DI)(R10*1), R11;MOVQ	R11, (DI)(DX*1);MOVQ	R8, (DI)(R10*1);LEAL	8(R9), DX;MOVQ	(DI)(DX*1), R8;LEAL	8(BX), R9;MOVL	R9, 44(SP);MOVQ	(DI)(R9*1), R10;MOVQ	R8, (DI)(R9*1);MOVQ	R10, (DI)(DX*1);MOVQ	SI, AX
+MOVL	l0+8(FP), CX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn43874(SB);MOVLQSX 16(SP), AX;MOVBQSX	AL, DX;TESTL	DX, DX;JLT	a1
+MOVL	l2+16(FP), CX
+MOVQ	m+0(FP), SI
+JMP	a5;a1:
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	56(SP), SI;MOVQ	(DX)(SI*1), DI
+MOVL	l0+8(FP), R8
+MOVL	R8, R9;MOVQ	(DX)(R9*1), R10;MOVQ	DI, (DX)(R9*1);MOVQ	R10, (DX)(SI*1);LEAL	8(R8), SI;MOVQ	(DX)(SI*1), DI;MOVL	44(SP), R9;MOVQ	(DX)(R9*1), R10;MOVQ	R10, (DX)(SI*1);MOVQ	DI, (DX)(R9*1)
+MOVL	l2+16(FP), CX
+MOVQ	AX, SI;JMP	a5;a2:
+MOVL	l0+8(FP), DX
+MOVL	DX, R9;MOVQ	(DI)(R9*1), R10;TESTL	R8, R8;JGE	a3
+MOVL	l2+16(FP), CX
+MOVL	CX, R8;MOVQ	(DI)(R8*1), R11;MOVQ	R11, (DI)(R9*1);MOVQ	R10, (DI)(R8*1);LEAL	8(DX), R8;MOVQ	(DI)(R8*1), R9;LEAL	8(CX), R10;MOVQ	(DI)(R10*1), R11;MOVQ	R11, (DI)(R8*1);MOVQ	R9, (DI)(R10*1);JMP	a5;a3:
+MOVL	l1+12(FP), CX
+MOVL	CX, R8;MOVQ	R8, 56(SP);MOVQ	(DI)(R8*1), R11;MOVQ	R11, (DI)(R9*1);MOVQ	R10, (DI)(R8*1);ADDL	$8, DX;MOVQ	(DI)(DX*1), R8;LEAL	8(CX), R9;MOVL	R9, 44(SP);MOVQ	(DI)(R9*1), R10;MOVQ	R10, (DI)(DX*1);MOVQ	R8, (DI)(R9*1);MOVQ	SI, AX
+MOVL	l2+16(FP), BX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn43874(SB);MOVLQSX 16(SP), AX;MOVBQSX	AL, DX;TESTL	DX, DX;JLT	a4
+MOVL	l2+16(FP), CX
+MOVQ	m+0(FP), SI
+JMP	a5;a4:
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	56(SP), SI;MOVQ	(DX)(SI*1), DI
+MOVL	l2+16(FP), CX
+MOVL	CX, R8;MOVQ	(DX)(R8*1), R9;MOVQ	R9, (DX)(SI*1);MOVQ	DI, (DX)(R8*1);MOVL	44(SP), SI;MOVQ	(DX)(SI*1), DI;LEAL	8(CX), R8;MOVQ	(DX)(R8*1), R9;MOVQ	R9, (DX)(SI*1);MOVQ	DI, (DX)(R8*1);MOVQ	AX, SI;a5:;MOVQ	SI, AX
+MOVL	l3+20(FP), BX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn29274(SB);MOVLQSX 16(SP), AX;MOVBLZX	AL, DX
+MOVQ	m+0(FP), SI
+MOVQ	32(SI), DI;TESTL	DX, DX;JEQ	a6
+MOVL	l3+20(FP), DX
+MOVL	l2+16(FP), BX
+JMP	a7;a6:
+MOVL	l3+20(FP), DX
+LEAL	8(DX), R8;MOVQ	(DI)(R8*1), R8
+MOVL	l2+16(FP), BX
+LEAL	8(BX), R9;MOVQ	(DI)(R9*1), R9;CMPQ	R9, R8;SETCS	R8B;SETHI	R9B;MOVBLZX	R9B, R9;MOVBLZX	R8B, AX;SUBL	R9, AX;a7:;MOVBQSX	AL, R8;TESTL	R8, R8;JGE	ac;MOVL	BX, R8;MOVQ	R8, 56(SP);MOVQ	(DI)(R8*1), R9;MOVL	DX, R10;MOVQ	(R10)(DI*1), R11;MOVQ	R11, (DI)(R8*1);MOVQ	R9, (DI)(R10*1);LEAL	8(BX), R8;MOVL	R8, 44(SP);MOVQ	(DI)(R8*1), R9;ADDL	$8, DX;MOVQ	(DI)(DX*1), R10;MOVQ	R10, (DI)(R8*1);MOVQ	R9, (DI)(DX*1);MOVQ	SI, AX
+MOVL	l1+12(FP), CX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn29274(SB);MOVLQSX 16(SP), AX;MOVBLZX	AL, DX
+MOVQ	m+0(FP), SI
+MOVQ	32(SI), DI;TESTL	DX, DX;JEQ	a8;MOVL	44(SP), DX
+MOVL	l1+12(FP), BX
+JMP	a9;a8:;MOVL	44(SP), DX;MOVQ	(DI)(DX*1), R8
+MOVL	l1+12(FP), BX
+LEAL	8(BX), R9;MOVQ	(DI)(R9*1), R9;CMPQ	R9, R8;SETCS	R8B;SETHI	R9B;MOVBLZX	R9B, R9;MOVBLZX	R8B, AX;SUBL	R9, AX;a9:;MOVBQSX	AL, R8;TESTL	R8, R8;JGE	ac;MOVL	BX, R8;MOVQ	R8, 48(SP);MOVQ	(DI)(R8*1), R9;MOVQ	56(SP), R10;MOVQ	(DI)(R10*1), R11;MOVQ	R11, (DI)(R8*1);MOVQ	R9, (DI)(R10*1);MOVQ	(DI)(DX*1), R8;LEAL	8(BX), R9;MOVL	R9, 44(SP);MOVQ	(DI)(R9*1), R10;MOVQ	R8, (DI)(R9*1);MOVQ	R10, (DI)(DX*1);MOVQ	SI, AX
+MOVL	l0+8(FP), CX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn29274(SB);MOVLQSX 16(SP), AX;MOVBLZX	AL, DX
+MOVQ	m+0(FP), SI
+MOVQ	32(SI), SI;TESTL	DX, DX;JEQ	aa;MOVL	44(SP), CX
+MOVL	l0+8(FP), BX
+JMP	ab;aa:;MOVL	44(SP), CX;MOVQ	(SI)(CX*1), DX
+MOVL	l0+8(FP), BX
+LEAL	8(BX), DI;MOVQ	(SI)(DI*1), DI;CMPQ	DI, DX;SETCS	DL;SETHI	DIB;MOVBLZX	DIB, DI;MOVBLZX	DL, AX;SUBL	DI, AX;ab:;MOVBQSX	AL, AX;TESTL	AX, AX;JGE	ac;MOVQ	48(SP), AX;MOVQ	(SI)(AX*1), DX;MOVL	BX, DI;MOVQ	(SI)(DI*1), R8;MOVQ	DX, (SI)(DI*1);MOVQ	R8, (SI)(AX*1);MOVQ	(SI)(CX*1), AX;LEAL	8(BX), DX;MOVQ	(SI)(DX*1), BX;MOVQ	AX, (SI)(DX*1);MOVQ	BX, (SI)(CX*1);ac:
+RET
+
+TEXT ·Fn43926(SB), $0-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+CMPL	BX, $15;JLS	a0;MOVL	BX, AX;LEAQ	(AX)(AX*1), AX;LEAQ	1(AX), AX;BSRQ	AX, AX;ADDQ	$-32, AX;NEGQ	AX;MOVLQSX	AX, CX;XORL	$31, AX;SHLL	CX, BX;MOVSD	·gcf64_4000000000000000(SB), X0;JMP	a7;a0:;BTL	$0, BX;JCC	a1;MOVSD	·gcf64_4000000000000000(SB), X0;JMP	a2;a1:;MOVSD	·gcf64_3ff0000000000000(SB), X0;a2:;CMPL	BX, $2;JCS	a5;BTL	$1, BX;JCC	a3;MOVSD	·gcf64_4010000000000000(SB), X1;MULSD	X1, X0;a3:;CMPL	BX, $4;JCS	a5;BTL	$2, BX;JCC	a4;MOVSD	·gcf64_4030000000000000(SB), X1;MULSD	X1, X0;a4:;CMPL	BX, $8;JCS	a5;MOVSD	·gcf64_4070000000000000(SB), X1;MULSD	X1, X0;a5:
+MOVSD X0, r0+16(FP)
+RET
+a6:;DECL	AX;MOVL	CX, BX;a7:;TESTL	AX, AX;JEQ	a5;LEAL	(BX)(BX*1), CX;MULSD	X0, X0;TESTL	CX, CX;JGE	a6;ADDSD	X0, X0;JMP	a6
+
+TEXT ·Fn44258(SB), $112-20
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;LEAL	4(BX), SI;MOVL	(SI)(DX*1), SI;TESTL	SI, SI;JEQ	a7;LEAL	12(BX), DI;MOVL	(DI)(DX*1), DI;TESTL	DI, DI;JEQ	a7
+MOVQ	AX, m+0(FP)
+MOVL	BX, l0+8(FP)
+MOVL	CX, l1+12(FP)
+MOVL	SI, 80(SP);LEAL	16(BX), DI;MOVL	64(AX), R8;MOVL	R8, 64(SP);LEAL	-32(R8), R9;MOVL	R9, 64(AX);MOVL	DI, DI;MOVL	(DI)(DX*1), DI;TESTL	DI, DI;JEQ	a0;LEAL	16(CX), SI;MOVQ	(DX)(SI*1), SI;LEAL	-16(R8), DI;MOVQ	SI, (DX)(DI*1);LEAL	8(CX), SI;MOVQ	(SI)(DX*1), SI;LEAL	-24(R8), DI;MOVQ	SI, (DX)(DI*1);MOVL	CX, CX;MOVQ	(CX)(DX*1), CX;MOVL	R9, SI;MOVQ	CX, (DX)(SI*1);LEAL	24(BX), CX;MOVL	(DX)(CX*1), CX;LEAL	-8(R8), SI;MOVL	CX, (DX)(SI*1);MOVL	R9, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p169·Fn43988(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a1;a0:;LEAL	16(CX), SI;MOVQ	(DX)(SI*1), SI;LEAL	-16(R8), DI;MOVQ	SI, (DX)(DI*1);LEAL	8(CX), SI;MOVQ	(SI)(DX*1), SI;LEAL	-24(R8), DI;MOVQ	SI, (DX)(DI*1);MOVL	CX, CX;MOVQ	(CX)(DX*1), CX;MOVL	R9, SI;MOVQ	CX, (DX)(SI*1);LEAL	24(BX), CX;MOVL	(DX)(CX*1), CX;LEAL	-8(R8), SI;MOVL	CX, (DX)(SI*1);MOVL	R9, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p169·Fn43822(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;a1:;MOVL	AX, 76(SP);MOVL	64(SP), SI;MOVL	SI, 64(CX)
+MOVL	l0+8(FP), BX
+MOVL	BX, SI;MOVL	(DX)(SI*1), SI;MOVBLZX	Popcnt(SB), R8;TESTL	R8, R8;JEQ	a2;MOVL	80(SP), R8;XORL	R9, R9;POPCNTL	R8, R9;JMP	a3;a2:;MOVQ	DX, 96(SP);MOVL	SI, 60(SP);MOVL	80(SP), AX;MOVL AX, (SP);CALL ·gcasmBitsOnesCount32(SB);MOVQ 8(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	96(SP), DX
+MOVL	l0+8(FP), BX
+MOVL	60(SP), SI;MOVL	80(SP), R8;MOVQ	AX, R9;MOVL	76(SP), AX;a3:;CMPL	R9, $1;JHI	a4;LEAL	-1(R8), R10;ANDL	AX, R10;JMP	a6;a4:;CMPL	AX, R8;JCC	a5;MOVL	AX, R10;JMP	a6;a5:;MOVL	AX, DI;MOVQ	DX, R10;XORL	DX, DX;DIVL	R8;MOVL	DI, AX;MOVL	DX, R11;MOVQ	R10, DX;MOVL	R11, R10;a6:;LEAL	(SI)(R10*4), SI;MOVL	SI, SI;MOVL	(DX)(SI*1), SI;TESTL	SI, SI;JEQ	a7;MOVQ	R9, 88(SP);MOVL	R10, 72(SP);JMP	a8;a7:;XORL	AX, AX
+MOVL AX, r0+16(FP)
+RET
+a8:;MOVL	SI, SI;MOVL	(DX)(SI*1), SI;TESTL	SI, SI;JEQ	a7;LEAL	4(SI), R11;MOVL	(R11)(DX*1), R11;CMPL	AX, R11;JEQ	ab;CMPL	R9, $1;JLS	a9;CMPL	R11, R8;JCS	aa;MOVL	AX, DI;MOVL	R11, AX;MOVQ	DX, R11;XORL	DX, DX;DIVL	R8;MOVL	DI, AX;MOVL	DX, R12;MOVQ	R11, DX;MOVL	R12, R11;JMP	aa;a9:;LEAL	-1(R8), R12;ANDL	R12, R11;aa:;CMPL	R11, R10;JEQ	a8;JMP	a7;ab:;MOVL	SI, 68(SP);LEAL	8(SI), R8;MOVL	64(CX), DI;MOVL	DI, 84(SP);LEAL	-48(DI), R9;MOVL	R9, 64(CX);LEAL	24(SI), R10;MOVQ	(DX)(R10*1), R10;LEAL	-8(DI), R11;MOVQ	R10, (DX)(R11*1);ADDL	$16, SI;MOVQ	(SI)(DX*1), SI;LEAL	-16(DI), R10;MOVQ	SI, (DX)(R10*1);MOVL	R8, SI;MOVQ	(DX)(SI*1), SI;LEAL	-24(DI), R8;MOVQ	SI, (DX)(R8*1)
+MOVL	l1+12(FP), SI
+MOVL	SI, R8;MOVQ	(DX)(R8*1), R8;MOVL	R9, R10;MOVQ	R8, (DX)(R10*1);LEAL	8(SI), R8;MOVQ	(DX)(R8*1), R8;LEAL	-40(DI), R10;MOVQ	R8, (DX)(R10*1);ADDL	$16, SI;MOVQ	(DX)(SI*1), SI;LEAL	-32(DI), R8;MOVQ	SI, (DX)(R8*1);ADDL	$32, BX;LEAL	-24(DI), DX;MOVQ	CX, AX;MOVL	DX, CX;MOVL	R9, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p161·Fn43785(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	84(SP), R8;MOVL	R8, 64(DX);TESTL	AX, AX;JNE	ac;MOVL	76(SP), AX;MOVQ	DX, CX
+MOVL	l0+8(FP), BX
+MOVL	80(SP), R8;MOVQ	88(SP), R9;MOVL	72(SP), R10;MOVQ	SI, DX;MOVL	68(SP), SI;JMP	a8;ac:;MOVL	68(SP), AX
+MOVL AX, r0+16(FP)
+RET
+
+TEXT ·Fn44445(SB), $80-16
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;LEAL	4(BX), R9;MOVL	(R9)(DX*1), R9;BTL	$0, R9;JCC	a0;LEAL	-1(R9), R10;MOVL	R10, R10;MOVL	(R10)(DX*1), R9;a0:;LEAL	12(CX), R10;MOVL	(R10)(DX*1), R10;BTL	$0, R10;JCC	a1;LEAL	24(CX), R11;MOVQ	(R11)(DX*1), R11;LEAL	24(BX), R12;MOVQ	R11, (DX)(R12*1);a1:;LEAL	12(BX), R11;ORL	R10, (DX)(R11*1);LEAL	40(CX), R10;MOVL	(R10)(DX*1), R10;TESTL	R10, R10;JEQ	a4;LEAL	40(BX), R11;MOVL	(DX)(R11*1), R12;CMPL	R12, R10;JEQ	a2;MOVL	R10, (DX)(R11*1);a2:;CMPL	R10, $1;JNE	a3;LEAL	32(CX), R10;MOVQ	(R10)(DX*1), R10;LEAL	32(BX), R11;MOVQ	R10, (DX)(R11*1);JMP	a4;a3:;CMPL	R10, $2;JNE	a4;LEAL	32(CX), R10;MOVBLZX	(DX)(R10*1), R10;LEAL	32(BX), R11;MOVB	R10B, (DX)(R11*1);a4:;LEAL	4(CX), R10;MOVL	R10, 68(SP);MOVL	(R10)(DX*1), R11;BTL	$0, R11;JCC	a5;LEAL	-1(R11), R12;MOVL	R12, R12;MOVL	(R12)(DX*1), R11;a5:
+MOVQ	AX, m+0(FP)
+MOVL	BX, l0+8(FP)
+ADDL	$8, BX;LEAL	8(CX), SI;MOVL	R9, CX;MOVL	$36578512, DI;MOVL	R11, R8;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);MOVL R8, 24(SP);CALL Fn31039(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	68(SP), R9;MOVL	(R9)(DX*1), CX;BTL	$0, CX;JCC	a8
+MOVL	l0+8(FP), BX
+ADDL	$4, BX;MOVL	BX, SI;MOVL	(SI)(DX*1), DX;BTL	$0, DX;JCC	a6;ADDL	$3, DX;JMP	a7;a6:;MOVL	CX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn31298(SB);MOVLQSX 16(SP), AX;MOVL	64(SP), CX;MOVL	AX, DX
+MOVQ	m+0(FP), AX
+a7:;ADDL	$3, CX;MOVL	DX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn30947(SB);a8:
+RET
+
+TEXT ·Fn44751(SB), $96-20
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVL	64(AX), DX;LEAL	-32(DX), SI;MOVQ	32(AX), R8;MOVL	SI, 64(AX);CMPL	DI, CX;JEQ	a2
+MOVQ	AX, m+0(FP)
+MOVL	BX, l0+8(FP)
+MOVL	DI, l2+16(FP)
+MOVL	DX, 48(SP);LEAL	4(BX), SI;MOVL	(SI)(R8*1), R9;TESTL	R9, R9;JNE	a4
+MOVL	CX, l1+12(FP)
+MOVL	SI, 76(SP);MOVL	$36, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	AX, SI;MOVL	$0, (DX)(SI*1)
+MOVL	l1+12(FP), DI
+MOVL	DI, R8;MOVQ	(R8)(DX*1), R8;LEAL	16(AX), R9;MOVQ	R8, (DX)(R9*1);LEAL	8(DI), R8;MOVQ	(R8)(DX*1), R8;LEAL	24(AX), R9;MOVQ	R8, (DX)(R9*1);LEAL	16(DI), R8;MOVL	(R8)(DX*1), R8;LEAL	32(AX), R9;MOVL	R8, (DX)(R9*1);MOVL	48(SP), R8;LEAL	-12(R8), R9
+MOVL	l0+8(FP), R10
+MOVL	R10, (DX)(R9*1);LEAL	-8(R8), R9;MOVB	$1, (DX)(R9*1);LEAL	-16(R8), R9;MOVL	$0, (DX)(R9*1);LEAL	4(R10), R9;LEAL	8(AX), R11;MOVL	R9, (DX)(R11*1);MOVQ	$0, (DX)(SI*1);MOVL	R9, SI;MOVL	AX, (DX)(SI*1);MOVL	R10, R9;MOVL	(R9)(DX*1), R11;MOVL	(R11)(DX*1), R11;TESTL	R11, R11;JEQ	a0;MOVL	R11, (DX)(R9*1);MOVL	(SI)(DX*1), AX;a0:;MOVL	76(SP), SI;MOVL	(SI)(DX*1), BX;MOVL	AX, DX;MOVQ	CX, AX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p131·Fn19714(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX
+MOVL	l0+8(FP), SI
+LEAL	8(SI), DI;INCL	(DX)(DI*1);MOVL	48(SP), DI;LEAL	-16(DI), R8;MOVL	R8, R8;MOVL	(R8)(DX*1), BX;MOVL	$0, (DX)(R8*1);TESTL	BX, BX;JEQ	a1;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45852(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX
+MOVL	l0+8(FP), SI
+MOVL	48(SP), DI;a1:;MOVL	76(SP), R10;MOVL	(DX)(R10*1), R9
+MOVL	l1+12(FP), CX
+ADDL	$20, CX;MOVL	SI, BX
+MOVL	l2+16(FP), DI
+MOVQ	DX, R8;MOVL	48(SP), DX;JMP	a4;a2:;MOVL	DX, 64(AX)
+RET
+a3:;MOVL	SI, R9;a4:;LEAL	4(R9), SI;MOVL	(R8)(SI*1), SI;TESTL	SI, SI;JNE	a3;LEAL	-20(DX), SI;MOVL	R9, (R8)(SI*1);JMP	a6;a5:;MOVL	SI, 64(AX);MOVL	68(SP), CX;ADDL	$20, CX
+MOVL	l0+8(FP), BX
+MOVL	l2+16(FP), DI
+MOVQ	DX, R8;MOVL	48(SP), DX;a6:;CMPL	DI, CX;JEQ	a2;MOVL	CX, 68(SP);LEAL	-16(DX), SI;MOVL	BX, (R8)(SI*1);LEAL	-12(DX), SI;LEAL	-20(DX), R9;MOVL	R9, (R8)(SI*1);LEAL	-16(DX), R9;MOVL	64(AX), R10;MOVL	R10, 72(SP);LEAL	-32(R10), R11;MOVL	R11, 64(AX);MOVL	R9, R9;MOVL	(R8)(SI*1), R11;MOVL	(R8)(R11*1), R11;LEAL	16(R11), R12;MOVL	(R8)(R12*1), R12;MOVL	CX, R13;MOVQ	R13, 80(SP);MOVL	(R8)(R13*1), R15;MOVL	(R8)(R9*1), R8;MOVL	R8, 60(SP);CMPL	R15, R12;JLE	a7;MOVL	SI, 76(SP);MOVL	R11, 56(SP);MOVL	$36, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX;MOVL	AX, 64(SP)
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	AX, SI;MOVL	$0, (DX)(SI*1);MOVQ	80(SP), SI;MOVQ	(SI)(DX*1), SI;LEAL	16(AX), DI;MOVQ	SI, (DX)(DI*1);MOVL	68(SP), SI;LEAL	8(SI), DI;MOVQ	(DI)(DX*1), DI;LEAL	24(AX), R8;MOVQ	DI, (DX)(R8*1);ADDL	$16, SI;MOVL	(SI)(DX*1), SI;LEAL	32(AX), DI;MOVL	SI, (DX)(DI*1);MOVL	72(SP), SI;LEAL	-8(SI), DI;MOVL	60(SP), BX;MOVL	BX, (DX)(DI*1);ADDL	$-4, SI;MOVB	$1, (DX)(SI*1);MOVL	56(SP), DI;LEAL	4(DI), DX;MOVL	AX, SI;MOVQ	CX, AX;MOVL	DI, CX;MOVL	DX, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn19713(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), CX;MOVL	72(SP), BX;LEAL	-12(BX), DX;MOVL	$0, (CX)(DX*1);MOVL	76(SP), DX;MOVL	(DX)(CX*1), DX;MOVL	64(SP), SI;MOVL	SI, (CX)(DX*1);ADDL	$-12, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn19365(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), CX;MOVL	72(SP), SI;MOVQ	CX, DX;JMP	a5;a7:;LEAL	-20(R10), BX;MOVL	CX, DI;MOVL	R8, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p163·Fn19712(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	72(SP), SI;LEAL	-16(SI), R8;MOVL	(R8)(DX*1), R8;MOVL	R8, R9;MOVL	(R9)(DX*1), R9;TESTL	R9, R9;JNE	a5;MOVL	R8, 52(SP);MOVL	$36, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	AX, SI;MOVL	$0, (DX)(SI*1);MOVQ	80(SP), SI;MOVQ	(SI)(DX*1), SI;LEAL	16(AX), DI;MOVQ	SI, (DX)(DI*1);MOVL	68(SP), SI;LEAL	8(SI), DI;MOVQ	(DI)(DX*1), DI;LEAL	24(AX), R8;MOVQ	DI, (DX)(R8*1);ADDL	$16, SI;MOVL	(SI)(DX*1), SI;LEAL	32(AX), DI;MOVL	SI, (DX)(DI*1);MOVL	72(SP), SI;LEAL	-8(SI), DI;MOVL	60(SP), BX;MOVL	BX, (DX)(DI*1);LEAL	-4(SI), DI;MOVB	$1, (DX)(DI*1);LEAL	-12(SI), DI;MOVL	$0, (DX)(DI*1);ADDL	$-20, SI;MOVL	(SI)(DX*1), DX;MOVL	52(SP), DI;MOVL	AX, SI;MOVQ	CX, AX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn19713(SB);MOVL	72(SP), BX;ADDL	$-12, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn19365(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	72(SP), SI;JMP	a5
+
+TEXT ·Fn44863(SB), $144-32
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVQ l3+24(FP), SI
+MOVQ	32(AX), DX;MOVL	64(AX), DI;MOVL	DI, 88(SP);LEAL	-80(DI), SI;MOVL	SI, 64(AX);LEAL	-36(DI), R8;MOVL	R8, 104(SP);MOVL	$63, (DX)(R8*1);LEAL	-40(DI), R8;MOVL	R8, 100(SP);MOVL	$34263111, (DX)(R8*1);LEAL	8(CX), R8;MOVL	(R8)(DX*1), R8;LEAL	(CX)(R8*1), R9;LEAL	(CX)(R8*1), R8;LEAL	10(R8), R8;MOVL	R8, R8;MOVWLZX	(DX)(R8*1), R8;LEAL	-76(DI), R10;MOVL	R10, 116(SP);MOVL	R8, (DX)(R10*1);MOVL	SI, R10;MOVQ	R10, 120(SP);NOTL	R8;LEAL	(R8)(R9*1), R8;LEAL	8(R8), R8;MOVL	R8, (DX)(R10*1);LEAL	-40(DI), CX;MOVL	CX, 76(SP);MOVL	SI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn41688(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX
+MOVL	l2+16(FP), BX
+TESTL	BX, BX;JEQ	a8;MOVL	104(SP), R8;MOVL	$19, (DX)(R8*1);MOVL	100(SP), R8;MOVL	$34230362, (DX)(R8*1);MOVL	$36426364, CX;MOVL	$36426368, DI;MOVL	$23, SI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p168·Fn46787(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), R8;LEAL	4(AX), R9;MOVL	(R9)(R8*1), R9;LEAL	11(AX), R10;ADDQ	R8, R10;MOVBQSX	(R10), R10;MOVL	AX, R11
+MOVL	l0+8(FP), R12
+LEAL	4(R12), R13;MOVL	R13, 112(SP);ADDL	$11, R12;MOVL	R12, 108(SP);TESTL	R10, R10;CMOVLLT	R9, R10;MOVL	116(SP), R9;MOVL	R10, (R8)(R9*1);MOVL	(R11)(R8*1), R10;CMOVLLT	R10, AX;MOVQ	120(SP), R10;MOVL	AX, (R8)(R10*1);MOVL	104(SP), R10;MOVL	(R10)(R8*1), BX;MOVL	(R9)(R8*1), CX;MOVQ	DX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn41693(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), R8;MOVL	112(SP), R9;MOVL	(R8)(R9*1), R9;MOVL	108(SP), R10;LEAQ	(R8)(R10*1), R11;MOVBQSX	(R11), R11;TESTL	R11, R11;MOVL	R11, R12;CMOVLLT	R9, R11;LEAL	-2147483638(R11), R9;NEGL	R9;CMPL	AX, R9;JHI	ai
+MOVL	l0+8(FP), BX
+LEAL	8(BX), SI;LEAL	(AX)(R11*1), CX;MOVL	(R8)(SI*1), SI;TESTL	R12, R12;JGE	a0;ANDL	$2147483647, SI;DECL	SI;JMP	a1;a0:;MOVL	$10, SI;a1:;MOVL	R11, 72(SP);MOVL	CX, 84(SP);CMPL	SI, CX;JCC	a4;LEAL	-2147483638(SI), DI;NEGL	DI;CMPL	SI, DI;JHI	a2;ADDL	SI, SI;CMPL	SI, CX;JLS	a4;JMP	a3;a2:;MOVL	$2147483638, SI;a3:;MOVQ	DX, AX;MOVL	SI, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn45235(SB);MOVL	84(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	l0+8(FP), BX
+MOVL	108(SP), R10;MOVL	72(SP), R11;a4:;CMPL	CX, $2147483639;JCS	a5;MOVQ	DX, AX;MOVL	$33743534, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn19268(SB);CALL Hp1(SB);JMP	am;a5:;MOVQ	DX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn19383(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX
+MOVL	l0+8(FP), BX
+MOVL	BX, SI;MOVL	(DX)(SI*1), SI;MOVL	108(SP), DI;ADDQ	DX, DI;MOVBQSX	(DI), DI;MOVL	104(SP), R8;MOVL	(R8)(DX*1), R9;TESTL	DI, DI;MOVL	BX, DI;CMOVLLT	SI, DI;MOVL	72(SP), SI;ADDL	DI, SI;TESTL	R9, R9;JEQ	a6;MOVQ	DX, 128(SP);MOVL	SI, 96(SP);MOVL	R9, 64(SP);MOVL	76(SP), R8;MOVL	R8, R8;MOVL	(DX)(R8*1), CX;MOVL	SI, BX;MOVL	R9, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Hp2(SB)
+MOVQ	m+0(FP), AX
+MOVQ	128(SP), DX
+MOVL	l0+8(FP), BX
+MOVL	96(SP), SI;MOVL	104(SP), R8;MOVL	64(SP), R9;a6:;MOVL	116(SP), R10;MOVL	(R10)(DX*1), DI;TESTL	DI, DI;JEQ	a7;MOVQ	120(SP), R8;MOVL	(R8)(DX*1), CX;LEAL	(R9)(SI*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Hp2(SB)
+MOVQ	m+0(FP), AX
+MOVL	l0+8(FP), BX
+a7:;MOVL	84(SP), CX;MOVL	$-1, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL ·Fn19384(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;a8:;MOVL	104(SP), SI;MOVL	$2, (DX)(SI*1);MOVL	100(SP), SI;MOVL	$34297867, (DX)(SI*1);MOVL	88(SP), CX;ADDL	$-72, CX;MOVL	CX, 60(SP)
+MOVQ	l3+24(FP), BX
+MOVQ AX, (SP);MOVQ BX, 8(SP);MOVL CX, 16(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p106·Fn41682(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVQ	120(SP), DI;MOVL	60(SP), R8;MOVL	R8, (SI)(DI*1);MOVL	88(SP), DI;SUBL	DI, AX;LEAL	72(AX), CX;MOVL	116(SP), DI;MOVL	CX, (SI)(DI*1);MOVL	104(SP), DI;MOVL	(DI)(SI*1), BX;MOVQ	DX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn41693(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI
+MOVL	l0+8(FP), BX
+LEAL	4(BX), DI;MOVL	(SI)(DI*1), DI;LEAL	11(BX), R8;LEAQ	(SI)(R8*1), R9;MOVBQSX	(R9), R9;TESTL	R9, R9;MOVL	R9, R10;CMOVLLT	DI, R9;LEAL	-2147483638(R9), DI;NEGL	DI;CMPL	AX, DI;JHI	ah;LEAL	8(BX), DI;LEAL	(AX)(R9*1), CX;MOVL	(SI)(DI*1), SI;TESTL	R10, R10;JGE	a9;ANDL	$2147483647, SI;DECL	SI;JMP	aa;a9:;MOVL	$10, SI;aa:;MOVL	R8, 100(SP);MOVL	R9, 68(SP);MOVL	CX, 80(SP);CMPL	SI, CX;JCC	ad;LEAL	-2147483638(SI), DI;NEGL	DI;CMPL	SI, DI;JHI	ab;ADDL	SI, SI;CMPL	SI, CX;JLS	ad;JMP	ac;ab:;MOVL	$2147483638, SI;ac:;MOVQ	DX, AX;MOVL	SI, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn45235(SB);MOVL	80(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	l0+8(FP), BX
+MOVL	100(SP), R8;MOVL	68(SP), R9;ad:;CMPL	CX, $2147483639;JCS	ae;MOVQ	DX, AX;MOVL	$33743534, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn19268(SB);CALL Hp1(SB);JMP	al;ae:;MOVQ	DX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn19383(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX
+MOVL	l0+8(FP), BX
+MOVL	BX, SI;MOVL	(DX)(SI*1), SI;MOVL	100(SP), DI;ADDQ	DX, DI;MOVBQSX	(DI), DI;MOVL	104(SP), R8;MOVL	(R8)(DX*1), R8;TESTL	DI, DI;MOVL	BX, DI;CMOVLLT	SI, DI;MOVL	68(SP), SI;ADDL	DI, SI;TESTL	R8, R8;JEQ	af;MOVQ	DX, 128(SP);MOVL	SI, 92(SP);MOVL	R8, 56(SP);MOVL	76(SP), R9;MOVL	R9, R9;MOVL	(DX)(R9*1), CX;MOVL	SI, BX;MOVL	R8, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Hp2(SB)
+MOVQ	m+0(FP), AX
+MOVQ	128(SP), DX
+MOVL	l0+8(FP), BX
+MOVL	92(SP), SI;MOVL	56(SP), R8;af:;MOVL	116(SP), R9;MOVL	(R9)(DX*1), DI;TESTL	DI, DI;JEQ	ag;MOVQ	120(SP), R9;MOVL	(R9)(DX*1), CX;LEAL	(R8)(SI*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Hp2(SB)
+MOVQ	m+0(FP), AX
+MOVL	l0+8(FP), BX
+ag:;MOVL	80(SP), CX;MOVL	$-1, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL ·Fn19384(SB);MOVL	88(SP), DX
+MOVQ	m+0(FP), SI
+MOVL	DX, 64(SI)
+RET
+ah:;MOVQ	DX, AX;MOVL	$33743565, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn19268(SB);CALL Hp1(SB);JMP	ak;ai:;MOVQ	DX, AX;MOVL	$33743565, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn19268(SB);CALL Hp1(SB);aj:;XCHGL	AX, AX;JMP	aj;ak:;JMP	ak;al:;JMP	al;am:;JMP	am
+
+TEXT ·Fn44895(SB), $192-16
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 112(SP);ADDL	$-32, SI;MOVL	SI, 84(SP);MOVL	SI, 64(AX);LEAL	8(CX), SI;MOVL	SI, 124(SP);MOVQ	(SI)(DX*1), SI;LEAL	8(BX), DI;MOVL	DI, 120(SP);MOVQ	SI, (DX)(DI*1);MOVL	CX, CX;MOVQ	CX, 176(SP);MOVQ	(CX)(DX*1), CX;MOVL	BX, SI;MOVQ	SI, 168(SP);MOVQ	CX, (DX)(SI*1);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn44900(SB);MOVLQSX 16(SP), AX;TESTL	AX, AX;JLE	ah
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), CX;MOVQ	168(SP), DX;MOVBLZX	(DX)(CX*1), SI;BTL	$0, SI;JCC	a9;MOVQ	(DX)(CX*1), BX;BTL	$0, BX;JCC	a0;ANDL	$-8, BX;JMP	a1;a0:;SARL	$16, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p104·Fn44322(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVQ	DX, CX;MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ	168(SP), DX;a1:;LEAL	4(BX), SI;MOVL	(SI)(CX*1), SI;LEAL	8(SI), DI;MOVBLZX	(DI)(CX*1), DI;CMPL	DI, $1;JNE	a2;MOVL	SI, SI;INCQ	(CX)(SI*1);a2:;MOVL	64(AX), CX;MOVL	CX, 108(SP);ADDL	$-32, CX;MOVL	CX, 64(AX)
+MOVL	l0+8(FP), BX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn18830(SB);MOVLQSX 16(SP), AX;TESTL	AX, AX;JNE	a3;MOVL	108(SP), BX;ADDL	$-8, BX
+MOVQ	m+0(FP), AX
+MOVL	$33731877, CX;MOVL	$856, DI;MOVL	$34108689, SI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn25083(SB);MOVLQSX 24(SP), AX;MOVL	AX, 104(SP);MOVL	108(SP), BX;ADDL	$-20, BX;MOVL	BX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	l0+8(FP), CX
+XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn44892(SB)
+MOVQ	m+0(FP), AX
+MOVL	104(SP), BX;MOVL	80(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn25075(SB);MOVLQSX 16(SP), AX;MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn25077(SB)
+MOVQ	m+0(FP), AX
+MOVL	80(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);CALL Fn25084(SB);CALL Hp1(SB);JMP	an;a3:
+MOVQ	m+0(FP), AX
+MOVL	l0+8(FP), BX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn44910(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	108(SP), SI;MOVL	SI, 64(CX);TESTL	AX, AX;JNE	ai;MOVL	112(SP), SI;LEAL	-8(SI), DI;MOVL	DI, 116(SP);MOVL	$0, (DX)(DI*1);ADDL	$-16, SI;MOVQ	$0, (DX)(SI*1);MOVL	64(CX), DX;MOVL	DX, 100(SP);ADDL	$-32, DX;MOVL	DX, 64(CX);MOVQ	CX, AX
+MOVL	l1+12(FP), BX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn18830(SB);MOVLQSX 16(SP), AX;TESTL	AX, AX;JNE	a4;MOVL	100(SP), BX;ADDL	$-8, BX
+MOVQ	m+0(FP), AX
+MOVL	$33807915, CX;MOVL	$680, DI;MOVL	$34108689, SI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn25083(SB);MOVLQSX 24(SP), AX;MOVL	AX, 96(SP);MOVL	100(SP), BX;ADDL	$-20, BX;MOVL	BX, 76(SP)
+MOVQ	m+0(FP), AX
+MOVL	l1+12(FP), CX
+XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn44892(SB)
+MOVQ	m+0(FP), AX
+MOVL	96(SP), BX;MOVL	76(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn25075(SB);MOVLQSX 16(SP), AX;MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn25077(SB)
+MOVQ	m+0(FP), AX
+MOVL	76(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);CALL Fn25084(SB);CALL Hp1(SB);JMP	am;a4:
+MOVQ	m+0(FP), AX
+MOVL	l1+12(FP), BX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn44896(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	100(SP), SI;MOVL	SI, 64(CX);MOVQ	176(SP), SI;MOVBLZX	(SI)(DX*1), SI;MOVL	124(SP), DI;MOVQ	(DI)(DX*1), DI;BTL	$0, SI;JCC	a5;XORL	BX, BX;JMP	a6;a5:;MOVL	AX, 60(SP);MOVQ	DI, 152(SP);MOVQ	CX, AX
+MOVL	l1+12(FP), BX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn44901(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVQ	152(SP), DI;MOVL	AX, BX;MOVL	60(SP), AX;a6:;MOVL	112(SP), SI;LEAL	-24(SI), R8;MOVL	BX, (DX)(R8*1);MOVL	84(SP), R8;MOVL	R8, R9;MOVQ	DI, (DX)(R9*1);MOVL	AX, R9;MOVL	(DX)(R9*1), R9;ADDL	$204, R9;ADDQ	DX, R9;MOVLQSX	(R9), R9;MOVQ	48(CX), R10;CMPQ	R10, R9;JLS	al;MOVQ	40(CX), R10;SHLQ	$4, R9;MOVQ	(R10)(R9*1), R11;MOVQ	8(R10)(R9*1), DX;MOVQ	Ty2(SB), BX;CMPQ	R11, BX;JNE	ak;LEAL	-16(SI), DI;MOVL	DI, 72(SP);MOVQ	(DX), SI;MOVL	AX, BX;MOVQ	CX, AX;MOVL	R8, CX;ADJSP $-32;CALL	SI;ADJSP $32
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), SI;MOVL	72(SP), R8;MOVL	R8, R8;MOVQ	(R8)(SI*1), R8;MOVL	120(SP), R9;MOVQ	R8, (SI)(R9*1);MOVQ	168(SP), R8;MOVQ	(R8)(SI*1), R9;BTL	$0, R9;JCS	a7;MOVQ	R9, 136(SP);MOVL	116(SP), CX;MOVL	(CX)(SI*1), CX;MOVQ	CX, 160(SP)
+MOVL	l0+8(FP), BX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn44900(SB);MOVLQSX 16(SP), AX;MOVQ	136(SP), CX;ANDL	$4, CX;MOVQ	160(SP), DX;SHLQ	$32, DX;SHLL	$16, AX;MOVL	AX, SI;ORQ	SI, DX
+MOVQ	m+0(FP), SI
+MOVQ	32(SI), DI;ORQ	DX, CX;MOVQ	168(SP), DX;MOVQ	CX, AX;MOVQ	SI, CX;MOVQ	AX, SI;JMP	a8;a7:
+MOVL	l0+8(FP), BX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn44896(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DI;MOVQ	168(SP), DX;MOVQ	(DX)(DI*1), SI;ORL	$1, AX;ANDL	$4, SI;MOVL	AX, R8;ORQ	R8, SI;a8:;MOVQ	SI, (DI)(DX*1);JMP	ai;a9:;MOVL	64(AX), CX;MOVL	CX, 92(SP);ADDL	$-32, CX;MOVL	CX, 64(AX)
+MOVL	l0+8(FP), BX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn18830(SB);MOVLQSX 16(SP), AX;TESTL	AX, AX;JNE	aa;MOVL	92(SP), BX;ADDL	$-8, BX
+MOVQ	m+0(FP), AX
+MOVL	$33731877, CX;MOVL	$856, DI;MOVL	$34108689, SI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn25083(SB);MOVLQSX 24(SP), AX;MOVL	AX, 88(SP);MOVL	92(SP), BX;ADDL	$-20, BX;MOVL	BX, 68(SP)
+MOVQ	m+0(FP), AX
+MOVL	l0+8(FP), CX
+XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn44892(SB)
+MOVQ	m+0(FP), AX
+MOVL	88(SP), BX;MOVL	68(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn25075(SB);MOVLQSX 16(SP), AX;MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn25077(SB)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);CALL Fn25084(SB);CALL Hp1(SB);JMP	aj;aa:
+MOVQ	m+0(FP), AX
+MOVL	l0+8(FP), BX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn44910(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	92(SP), SI;MOVL	SI, 64(CX);TESTL	AX, AX;JNE	ai;MOVL	112(SP), DI;LEAL	-8(DI), SI;MOVL	$0, (DX)(SI*1);LEAL	-16(DI), R8;MOVQ	$0, (DX)(R8*1);MOVQ	168(SP), R8;MOVQ	(R8)(DX*1), R9;BTL	$0, R9;JCS	ab;SARL	$16, R9;JMP	ac;ab:;ANDL	$-8, R9;LEAL	8(R9), R10;MOVL	(R10)(DX*1), R9;ac:;MOVL	SI, 116(SP);MOVQ	176(SP), R10;MOVBLZX	(R10)(DX*1), R10;MOVL	124(SP), R11;MOVQ	(R11)(DX*1), R11;BTL	$0, R10;JCC	ad;XORL	AX, AX;JMP	ae;ad:;MOVQ	R11, 144(SP);MOVL	R9, 56(SP);MOVQ	CX, AX
+MOVL	l1+12(FP), BX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn44901(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	112(SP), DI;MOVL	56(SP), R9;MOVQ	144(SP), R11;ae:;LEAL	-24(DI), SI;MOVL	AX, (DX)(SI*1);MOVL	84(SP), SI;MOVL	SI, R8;MOVQ	R11, (DX)(R8*1);ADDL	$-16, DI;MOVL	DI, 64(SP);MOVQ	CX, AX;MOVL	R9, BX;MOVL	SI, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p111·Fn43892(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	64(SP), SI;MOVL	SI, SI;MOVQ	(SI)(DX*1), SI;MOVL	120(SP), R8;MOVQ	SI, (DX)(R8*1);MOVQ	168(SP), SI;MOVQ	(SI)(DX*1), R8;BTL	$0, R8;JCS	af;MOVQ	R8, 128(SP);MOVL	116(SP), CX;MOVL	(CX)(DX*1), CX;MOVQ	CX, 160(SP)
+MOVL	l0+8(FP), BX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn44900(SB);MOVLQSX 16(SP), AX;MOVQ	128(SP), CX;ANDL	$4, CX;MOVQ	160(SP), DX;SHLQ	$32, DX;SHLL	$16, AX;MOVL	AX, SI;ORQ	SI, DX
+MOVQ	m+0(FP), SI
+MOVQ	32(SI), DI;ORQ	DX, CX;MOVQ	168(SP), DX;MOVQ	CX, AX;MOVQ	SI, CX;MOVQ	AX, SI;JMP	ag;af:
+MOVL	l0+8(FP), BX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn44896(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DI;MOVQ	168(SP), DX;MOVQ	(DX)(DI*1), SI;ORL	$1, AX;ANDL	$4, SI;MOVL	AX, R8;ORQ	R8, SI;ag:;MOVQ	SI, (DI)(DX*1);JMP	ai;ah:
+MOVQ	m+0(FP), CX
+ai:;MOVL	112(SP), AX;MOVL	AX, 64(CX)
+RET
+aj:;JMP	aj;ak:;MOVQ	R11, AX;MOVQ	Ty1(SB), CX;CALL	Tsig(SB);al:;CALL	Tbnd(SB);am:;XCHGL	AX, AX;JMP	am;an:;JMP	an
+
+TEXT ·Fn449(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	80(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn4550(SB), $144-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 96(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 108(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 104(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 100(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	100(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	104(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	96(SP), SI;MOVL	108(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 120(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	108(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	120(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	96(SP), SI;a4:;TESTQ	CX, CX;JEQ	a9;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JEQ	a8;BTL	$0, R8;JCC	a7;LEAL	16(CX), R9;MOVL	(DX)(R9*1), R9;BTL	$0, R9;JCC	a5;ADDL	$7, R9;JMP	a6;a5:;LEAL	16(CX), R9;a6:;MOVL	R8, 92(SP);LEAL	20(CX), R10;MOVL	(DX)(R10*1), R10;MOVL	R10, R11;SHLL	$2, R10;JMP	ag;a7:;XORL	BX, BX;JMP	ad;a8:;XORL	DX, DX;JMP	ab;a9:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	60(SP), AX;aa:;MOVL	AX, 68(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 128(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	96(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	128(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+ab:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	96(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	ac;MOVL	R8, 72(SP);MOVQ	SI, 112(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ	112(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	96(SP), BX;MOVL	72(SP), R8;ac:;MOVL	R8, AX;JMP	aa;ad:;BTL	$1, R8;JCC	ae;MOVL	BX, 76(SP);ADDL	$28, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23980(SB);MOVLQSX 16(SP), AX;MOVL	76(SP), CX;LEAL	(CX)(AX*1), BX;LEAL	1(BX), BX
+MOVQ	m+0(FP), AX
+MOVQ	120(SP), CX;MOVL	96(SP), SI;ae:;MOVL	BX, DX;JMP	ab;af:;MOVL	R11, 88(SP);MOVL	R9, 84(SP);MOVL	R10, 80(SP);MOVL	R9, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23980(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	88(SP), SI;LEAL	(SI)(AX*1), R11;MOVL	84(SP), R9;ADDL	$4, R9;MOVL	80(SP), R10;ADDL	$-4, R10;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	96(SP), SI;MOVL	92(SP), R8;ag:;TESTL	R10, R10;JNE	af;MOVL	R11, BX;JMP	ad
+
+TEXT ·Fn4590(SB), $120-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 104(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	104(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	104(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	8(CX), R8;MOVBLZX	(DX)(R8*1), R8;BTL	$0, R8;JCS	a5;XORL	DX, DX;JMP	a6;a5:;ADDL	$16, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23908(SB);MOVLQSX 16(SP), AX;LEAL	1(AX), CX
+MOVQ	m+0(FP), AX
+MOVL	CX, DX;MOVQ	104(SP), CX;a6:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	56(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	a8;MOVL	R8, 72(SP);MOVQ	SI, 96(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ	96(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	56(SP), BX;MOVL	72(SP), R8;JMP	a8;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	60(SP), R8;a8:;MOVL	R8, 68(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn45903(SB), $104-32
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI
+MOVL	l2+16(FP), DI
+MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(SI)(DX*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI
+MOVL	l2+16(FP), DI
+a4:;TESTQ	CX, CX;JEQ	a5;LEAL	80(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, DI;JNE	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+24(FP)
+RET
+
+TEXT ·Fn45936(SB), $104-32
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI
+MOVL	l2+16(FP), DI
+MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI
+MOVL	l2+16(FP), DI
+a4:;TESTQ	CX, CX;JEQ	a5;LEAL	4(CX), R8;MOVBLZX	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	DI, R8;JNE	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+24(FP)
+RET
+
+TEXT ·Fn460(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	84(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn46014(SB), $104-32
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI
+MOVL	l2+16(FP), DI
+MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(SI)(DX*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI
+MOVL	l2+16(FP), DI
+a4:;TESTQ	CX, CX;JEQ	a5;LEAL	40(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, DI;JNE	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+24(FP)
+RET
+
+TEXT ·Fn4621(SB), $128-16
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;LEAL	-64(SI), DI;MOVL	DI, 64(AX);LEAL	24(CX), DI;MOVQ	(DI)(DX*1), DI;LEAL	-8(SI), R8;MOVQ	DI, (DX)(R8*1);LEAL	16(CX), R9;MOVQ	(R9)(DX*1), R9;LEAL	-16(SI), R10;MOVQ	R9, (DX)(R10*1);LEAL	8(CX), R9;MOVQ	(R9)(DX*1), R9;LEAL	-24(SI), R11;MOVQ	R9, (DX)(R11*1);MOVL	CX, R9;MOVQ	(R9)(DX*1), R9;LEAL	-32(SI), R12;MOVQ	R9, (DX)(R12*1);TESTQ	DI, DI;JGE	a0
+MOVQ	AX, m+0(FP)
+MOVL	BX, l0+8(FP)
+MOVL	CX, l1+12(FP)
+MOVL	SI, 64(SP);MOVL	R8, 100(SP);MOVL	R10, 96(SP);MOVL	R11, 92(SP);MOVL	R12, 88(SP);LEAL	-32(SI), CX;MOVL	CX, 72(SP);MOVL	64(AX), BX;MOVL	BX, 48(SP);LEAL	-32(BX), SI;MOVL	SI, 64(AX);MOVQ	(R8)(DX*1), DI;MOVQ	DI, 104(SP);LEAL	-8(BX), DI;MOVL	DI, 84(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(BX), DI;MOVL	DI, 80(SP);MOVQ	$0, (DX)(DI*1);LEAL	-24(BX), DI;MOVL	DI, 76(SP);MOVQ	$0, (DX)(DI*1);MOVL	SI, DI;MOVQ	DI, 112(SP);MOVQ	$0, (DX)(DI*1);MOVL	SI, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p173·Fn19461(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	80(SP), DI;MOVQ	(DI)(SI*1), DI;MOVL	96(SP), R8;MOVQ	DI, (SI)(R8*1);MOVL	76(SP), DI;MOVQ	(DI)(SI*1), DI;MOVL	92(SP), R9;MOVQ	DI, (SI)(R9*1);MOVQ	112(SP), DI;MOVQ	(DI)(SI*1), DI;MOVL	72(SP), R10;MOVL	R10, R10;MOVQ	DI, (SI)(R10*1);MOVL	84(SP), DI;MOVQ	(DI)(SI*1), R10;MOVL	100(SP), R11;MOVQ	R10, (SI)(R11*1);MOVL	48(SP), CX;MOVL	CX, 64(DX);MOVQ	104(SP), R12;XORQ	R10, R12;TESTQ	R12, R12;SETGE	R10B;MOVBLZX	R10B, R10;TESTL	AX, R10;JNE	a1;MOVQ	DX, AX
+MOVL	l0+8(FP), BX
+MOVL	R8, R10;MOVL	88(SP), R12;MOVQ	SI, DX;MOVL	64(SP), SI;MOVL	R11, R8;MOVL	R9, R11;a0:;MOVQ	(DX)(R8*1), CX;LEAL	32(BX), DI;MOVQ	CX, (DX)(DI*1);MOVQ	(DX)(R10*1), CX;LEAL	24(BX), DI;MOVQ	CX, (DX)(DI*1);MOVQ	(DX)(R11*1), CX;LEAL	16(BX), DI;MOVQ	CX, (DX)(DI*1);MOVQ	(DX)(R12*1), CX;LEAL	8(BX), DI;MOVQ	CX, (DX)(DI*1);MOVL	BX, CX;MOVL	$1, (DX)(CX*1);JMP	a4;a1:;MOVL	64(SP), BX;ADDL	$-48, BX;MOVL	BX, 60(SP);LEAL	-16(CX), R8;MOVL	R8, 64(DX);LEAL	-4(CX), R9;MOVL	$33730428, (SI)(R9*1);MOVL	$132, (SI)(DI*1);MOVQ	(DI)(SI*1), DI;MOVL	R8, R9;MOVQ	DI, (SI)(R9*1);MOVQ	DX, AX;MOVL	R8, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p174·Fn41434(SB);MOVL	48(SP), DX
+MOVQ	m+0(FP), AX
+MOVL	DX, 64(AX);MOVL	60(SP), BX;MOVL	$34208483, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn4624(SB);MOVLQSX 16(SP), AX;MOVL	AX, 44(SP)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	64(SP), CX;LEAL	-60(CX), SI;MOVL	SI, 68(SP);LEAL	-52(CX), DI;MOVL	$0, (DX)(DI*1);MOVL	SI, DI;MOVQ	$0, (DX)(DI*1)
+MOVL	l1+12(FP), BX
+MOVL	SI, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p161·Fn25934(SB)
+MOVQ	m+0(FP), AX
+MOVL	44(SP), BX;MOVL	68(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn4626(SB);MOVLQSX 16(SP), AX;MOVL	AX, BX;MOVL	$34207740, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn4624(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVL	64(DX), BX;MOVL	BX, 40(SP);LEAL	-32(BX), SI;LEAL	12(AX), DI;ADDQ	32(DX), DI;MOVL	SI, 64(DX);CMPL	(DI), $0;JNE	a2
+MOVL	l0+8(FP), BX
+MOVL	AX, CX;MOVQ	DX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p169·Fn19466(SB);JMP	a3;a2:;LEAL	-4(BX), SI;MOVL	SI, 56(SP);ADDL	$-20, BX;MOVL	AX, CX;MOVQ	DX, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL ·Fn19467(SB);MOVLQSX 16(SP), AX;MOVL	AX, 52(SP);MOVL	56(SP), BX;MOVL	AX, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p84·Fn41429(SB)
+MOVQ	m+0(FP), AX
+MOVL	l0+8(FP), BX
+MOVL	56(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p171·Fn6104(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn80(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn4628(SB);a3:;MOVL	40(SP), CX
+MOVQ	m+0(FP), AX
+MOVL	CX, 64(AX);MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn4628(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), SI;a4:;MOVL	SI, 64(AX)
+RET
+
+TEXT ·Fn46376(SB), $104-32
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ l2+16(FP), DI
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI
+MOVQ	l2+16(FP), DI
+MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI
+MOVQ	l2+16(FP), DI
+a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;JMP	a6;a5:;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);ADDQ	CX, DI;MOVL	$4294967295, DX;ANDQ	DX, DI;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;a6:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+24(FP)
+RET
+
+TEXT ·Fn46424(SB), $104-32
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI
+MOVL	l2+16(FP), DI
+MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(SI)(DX*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI
+MOVL	l2+16(FP), DI
+a4:;TESTQ	CX, CX;JEQ	a5;LEAL	84(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, DI;JNE	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+24(FP)
+RET
+
+TEXT ·Fn46519(SB), $104-32
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI
+MOVL	l2+16(FP), DI
+MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI
+MOVL	l2+16(FP), DI
+a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;JMP	a6;a5:;MOVL	CX, R8;LEAL	-20(SI), R9;LEAL	-28(SI), R10;LEAL	-28(SI), BX;MOVL	BX, 52(SP);ADDL	(DX)(R8*1), DI;MOVL	$0, (DX)(R9*1);MOVQ	$0, (DX)(R10*1);MOVL	DI, DI;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;a6:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+24(FP)
+RET
+
+TEXT ·Fn4657(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 52(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 84(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 80(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 76(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	80(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	52(SP), SI;MOVL	84(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	52(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	56(SP), SI;JMP	a7;a5:;MOVQ	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p96·Fn25946(SB);MOVSD 16(SP), X0
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), CX;MOVL	52(SP), BX;LEAL	-20(BX), DX;MOVL	$0, (CX)(DX*1);LEAL	-28(BX), DX;MOVQ	$0, (CX)(DX*1);MOVL	64(AX), DX;LEAL	-16(DX), SI;MOVL	SI, 64(AX);LEAL	-8(DX), SI;MOVSD	X0, (CX)(SI*1);MOVQ	X0, CX;LEAL	-28(BX), SI;TESTQ	CX, CX;JEQ	a6;MOVL	SI, 68(SP);MOVL	DX, 72(SP);MOVL	SI, BX;MOVL	$1, CX;MOVL	CX, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	72(SP), CX;ADDL	$-8, CX
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVL	$8, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn101(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), DX;MOVL	52(SP), BX;MOVL	68(SP), SI;a6:;MOVL	DX, 64(AX);a7:;MOVL	SI, 64(SP);MOVL	SI, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	52(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn46580(SB), $104-32
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI
+MOVL	l2+16(FP), DI
+MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(SI)(DX*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI
+MOVL	l2+16(FP), DI
+a4:;TESTQ	CX, CX;JEQ	a5;LEAL	16(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, DI;JNE	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+24(FP)
+RET
+
+TEXT ·Fn46609(SB), $104-32
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI
+MOVL	l2+16(FP), DI
+MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(SI)(DX*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI
+MOVL	l2+16(FP), DI
+a4:;TESTQ	CX, CX;JEQ	a5;MOVL	CX, R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, DI;JNE	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+24(FP)
+RET
+
+TEXT ·Fn46617(SB), $104-32
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI
+MOVL	l2+16(FP), DI
+MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(SI)(DX*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI
+MOVL	l2+16(FP), DI
+a4:;TESTQ	CX, CX;JEQ	a5;LEAL	20(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, DI;JNE	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+24(FP)
+RET
+
+TEXT ·Fn46623(SB), $104-32
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI
+MOVL	l2+16(FP), DI
+MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(SI)(DX*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI
+MOVL	l2+16(FP), DI
+a4:;TESTQ	CX, CX;JEQ	a5;LEAL	36(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, DI;JNE	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+24(FP)
+RET
+
+TEXT ·Fn46629(SB), $104-32
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI
+MOVL	l2+16(FP), DI
+MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(SI)(DX*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI
+MOVL	l2+16(FP), DI
+a4:;TESTQ	CX, CX;JEQ	a5;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, DI;JNE	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+24(FP)
+RET
+
+TEXT ·Fn46634(SB), $104-32
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI
+MOVL	l2+16(FP), DI
+MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI
+MOVL	l2+16(FP), DI
+a4:;TESTQ	CX, CX;JEQ	a5;LEAL	48(CX), R8;MOVBLZX	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	DI, R8;JNE	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+24(FP)
+RET
+
+TEXT ·Fn46638(SB), $104-32
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI
+MOVL	l2+16(FP), DI
+MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(SI)(DX*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI
+MOVL	l2+16(FP), DI
+a4:;TESTQ	CX, CX;JEQ	a5;LEAL	32(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, DI;JNE	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+24(FP)
+RET
+
+TEXT ·Fn46945(SB), $104-28
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVLQSX l3+20(FP), SI
+MOVLQSX l4+24(FP), R8
+MOVQ	32(AX), DX;MOVL	64(AX), R9;MOVL	R9, 84(SP);LEAL	-48(R9), R10;MOVL	R10, 64(AX);LEAL	-12(R9), R10;MOVL	$0, (DX)(R10*1);LEAL	-16(R9), R11;MOVL	CX, (DX)(R11*1);LEAL	-4(R9), R11;MOVB	$0, (DX)(R11*1);LEAL	60(CX), R11;MOVL	(R11)(DX*1), R11;LEAL	-8(R9), R12;SHRL	$1, R11;MOVL	R11, (DX)(R12*1);MOVL	(R10)(DX*1), R11;MOVL	(R12)(DX*1), R13;LEAL	-16(R9), R15;MOVL	R15, 76(SP);CMPL	R13, R11;JLE	a2;MOVL	R15, R13;MOVL	(DX)(R13*1), R13;LEAL	64(R13), DI;LEAL	60(R13), BX;MOVBLZX	(DX)(BX*1), SI;MOVL	(DI)(DX*1), R15;ADDL	$64, R13;BTL	$0, SI;JCS	a0;MOVL	R13, R15;a0:;LEAL	(R15)(R11*4), SI;MOVL	SI, SI;MOVL	(SI)(DX*1), SI;ADDL	$4, SI;MOVL	(SI)(DX*1), SI;CMPL	SI, R8;JNE	a2;LEAL	1(R11), SI;MOVL	SI, (DX)(R10*1);MOVL	(DX)(BX*1), SI;MOVL	(DI)(DX*1), R8;BTL	$0, SI;JCS	a1;MOVL	R13, R8;a1:;LEAL	(R8)(R11*4), SI;MOVL	SI, SI;MOVL	(SI)(DX*1), SI;LEAL	80(CX), R8;MOVL	R8, R8;MOVL	SI, (DX)(R8*1);a2:
+MOVQ	AX, m+0(FP)
+MOVL	R10, 92(SP);MOVL	R12, 88(SP);MOVL	64(AX), SI;MOVL	SI, 80(SP);ADDL	$-32, SI;MOVL	SI, 72(SP);MOVL	SI, 64(AX);MOVL	(R10)(DX*1), BX;MOVL	(R12)(DX*1), CX;MOVL	$33813967, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn21354(SB);MOVLQSX 24(SP), AX;MOVL	84(SP), BX;LEAL	-36(BX), DX
+MOVQ	m+0(FP), SI
+MOVQ	32(SI), R8;TESTL	AX, AX;JNE	a4;MOVL	92(SP), CX;MOVL	(CX)(R8*1), DI;LEAL	1(DI), R9;MOVL	R9, (R8)(CX*1);MOVL	76(SP), R9;MOVL	R9, R10;MOVL	(R8)(R10*1), R10;LEAL	64(R10), R11;LEAL	60(R10), R12;MOVL	(R8)(R12*1), R12;MOVL	(R11)(R8*1), R11;BTL	$0, R12;JCS	a3;LEAL	64(R10), R11;a3:;LEAL	(R11)(DI*4), DI;MOVL	DI, DI;MOVL	(DI)(R8*1), DI;MOVL	DX, R10;MOVL	$1, (R8)(R10*1)
+MOVL	l1+12(FP), R10
+LEAL	84(R10), R11;MOVL	R11, R11;MOVL	DI, (R8)(R11*1);JMP	a5;a4:;MOVL	DX, 68(SP);MOVL	80(SP), BX;LEAL	-20(BX), DX;MOVL	$33732818, (R8)(DX*1);LEAL	-24(BX), DX;MOVL	$373, (R8)(DX*1);MOVQ	(R8)(DX*1), DX;MOVL	72(SP), CX;MOVL	CX, R9;MOVQ	DX, (R8)(R9*1);ADDL	$-16, BX;MOVL	BX, 64(SP);MOVL	AX, DI;MOVQ	SI, AX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn40473(SB)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVL	64(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn5163(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn4628(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), R8;MOVL	68(SP), DX;MOVL	84(SP), BX;MOVQ	AX, SI;a5:;MOVL	80(SP), CX;MOVL	CX, 64(SI);LEAL	-20(BX), CX;MOVL	$0, (R8)(CX*1);LEAL	-24(BX), CX;MOVL	$33733128, (R8)(CX*1);LEAL	-28(BX), CX
+MOVL	l3+20(FP), DI
+MOVL	DI, (R8)(CX*1);LEAL	-32(BX), CX;LEAL	-36(BX), DI;MOVL	(DI)(R8*1), R9;MOVL	R9, 60(SP);MOVL	R9, (R8)(CX*1);MOVL	$55, (R8)(DI*1);MOVQ	SI, AX;MOVL	DX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn80(SB);MOVLQSX 16(SP), AX;MOVL	60(SP), CX;CMPL	CX, $1;JEQ	a6;MOVL	84(SP), CX;ADDL	$-32, CX;MOVL	CX, 56(SP)
+MOVQ	m+0(FP), AX
+MOVL	l0+8(FP), BX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn5163(SB)
+MOVQ	m+0(FP), AX
+MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn4628(SB);JMP	ab;a6:;MOVL	84(SP), BX;ADDL	$-32, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn4628(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), CX;MOVL	92(SP), DX;MOVL	(DX)(CX*1), SI;MOVL	88(SP), DI;MOVL	(DI)(CX*1), DI;CMPL	DI, SI;JGT	a7;MOVL	76(SP), DI;JMP	aa;a7:;MOVL	76(SP), DI;MOVL	DI, R8;MOVL	(CX)(R8*1), R8;LEAL	64(R8), R9;LEAL	60(R8), R10;MOVBLZX	(CX)(R10*1), R11;MOVL	(R9)(CX*1), R12;ADDL	$64, R8;BTL	$0, R11;JCS	a8;MOVL	R8, R12;a8:;LEAL	(R12)(SI*4), R11;MOVL	R11, R11;MOVL	(CX)(R11*1), R11;ADDL	$4, R11;MOVL	(R11)(CX*1), R11
+MOVL	l2+16(FP), R12
+CMPL	R11, R12;JNE	aa;LEAL	1(SI), R11;MOVL	R11, (CX)(DX*1);MOVL	(CX)(R10*1), DX;MOVL	(R9)(CX*1), R9;BTL	$0, DX;JCS	a9;MOVL	R8, R9;a9:;LEAL	(R9)(SI*4), DX;MOVL	DX, DX;MOVL	(DX)(CX*1), DX
+MOVL	l1+12(FP), SI
+ADDL	$88, SI;MOVL	SI, SI;MOVL	DX, (CX)(SI*1);aa:
+MOVL	l0+8(FP), BX
+MOVL	DI, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn5162(SB);ab:;MOVL	84(SP), AX
+MOVQ	m+0(FP), CX
+MOVL	AX, 64(CX)
+RET
+
+TEXT ·Fn47002(SB), $64-36
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVLQSX l3+20(FP), SI
+MOVLQSX l4+24(FP), R8
+MOVLQSX l5+28(FP), R9
+MOVLQSX l6+32(FP), R10
+MOVQ	32(AX), DX;MOVL	64(AX), CX;MOVL	CX, 40(SP);LEAL	-48(CX), SI;MOVL	SI, 64(AX);LEAL	-4(CX), SI;MOVL	SI, 52(SP);MOVL	R10, (DX)(SI*1);LEAL	-8(CX), SI;MOVL	SI, 48(SP);MOVL	R9, (DX)(SI*1);MOVQ	(SI)(DX*1), SI;LEAL	-16(CX), DI;MOVQ	SI, (DX)(DI*1);ADDL	$4, BX;MOVL	BX, 44(SP);ADDL	$-16, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn28630(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX
+MOVL	l1+12(FP), SI
+LEAL	84(SI), DI;MOVBLZX	(DX)(DI*1), DI;CMPL	DI, $1;JNE	a0;MOVL	52(SP), SI
+MOVL	l4+24(FP), DI
+MOVL	DI, (DX)(SI*1);MOVL	48(SP), SI
+MOVL	l3+20(FP), DI
+MOVL	DI, (DX)(SI*1);MOVQ	(SI)(DX*1), SI;MOVL	40(SP), CX;LEAL	-24(CX), DI;MOVQ	SI, (DX)(DI*1);ADDL	$-24, CX;MOVL	44(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn28630(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;a0:;MOVL	52(SP), SI;MOVL	$1, (DX)(SI*1);MOVL	48(SP), SI;MOVL	$34211789, (DX)(SI*1);MOVQ	(DX)(SI*1), SI;MOVL	40(SP), CX;LEAL	-32(CX), DI;MOVQ	SI, (DX)(DI*1);ADDL	$-32, CX;MOVL	44(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn28630(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX
+MOVL	l1+12(FP), SI
+ADDL	$80, SI;MOVL	(SI)(DX*1), BX;MOVL	BX, SI;MOVL	(SI)(DX*1), SI;ADDL	$20, SI;ADDQ	SI, DX;MOVLQSX	(DX), DX;MOVQ	48(AX), SI;CMPQ	SI, DX;JLS	a2;MOVQ	40(AX), SI;SHLQ	$4, DX;MOVQ	(SI)(DX*1), R8;MOVQ	8(SI)(DX*1), DX;MOVQ	Ty2(SB), SI;CMPQ	R8, SI;JNE	a1;MOVQ	(DX), SI
+MOVL	l0+8(FP), CX
+MOVL	l2+16(FP), DI
+ADJSP $-16;CALL	SI;ADJSP $16
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), SI;MOVL	52(SP), R8;MOVL	$1, (SI)(R8*1);MOVL	48(SP), R8;MOVL	$34207740, (SI)(R8*1);MOVQ	(R8)(SI*1), R8;MOVL	40(SP), CX;LEAL	-40(CX), R9;MOVQ	R8, (SI)(R9*1);ADDL	$-40, CX;MOVL	44(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn28630(SB);MOVL	40(SP), SI
+MOVQ	m+0(FP), R8
+MOVL	SI, 64(R8)
+RET
+a1:;MOVQ	R8, AX;MOVQ	SI, BX;MOVQ	Ty1(SB), CX;CALL	Tsig(SB);a2:;CALL	Tbnd(SB);XCHGL	AX, AX
+
+TEXT ·Fn47097(SB), $72-28
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVLQSX l3+20(FP), SI
+MOVLQSX l4+24(FP), R8
+MOVQ	32(AX), CX;MOVL	64(AX), BX;MOVL	BX, 48(SP);LEAL	-48(BX), DX;MOVL	DX, 64(AX);LEAL	-20(BX), DX;MOVL	DX, SI;MOVL	$1, (CX)(SI*1);LEAL	-4(BX), SI;MOVL	$0, (CX)(SI*1);LEAL	-8(BX), SI;MOVL	$33798065, (CX)(SI*1);LEAL	-12(BX), SI;MOVL	R8, (CX)(SI*1);LEAL	-20(BX), SI;MOVL	(CX)(SI*1), DI;MOVL	DI, 56(SP);LEAL	-16(BX), R8;MOVL	DI, (CX)(R8*1);MOVL	$55, (CX)(SI*1);MOVL	DX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn80(SB);MOVLQSX 16(SP), AX;MOVL	56(SP), CX;CMPL	CX, $1;JEQ	a0;MOVL	48(SP), CX;ADDL	$-16, CX;MOVL	CX, 52(SP)
+MOVQ	m+0(FP), AX
+MOVL	l0+8(FP), BX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn5163(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn4628(SB)
+MOVQ	m+0(FP), AX
+JMP	a2;a0:;MOVL	48(SP), BX;ADDL	$-16, BX;MOVL	BX, 60(SP)
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn4628(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), CX
+MOVL	l1+12(FP), DX
+ADDL	$240, DX;MOVBLZX	(CX)(DX*1), DX;BTL	$0, DX;JCS	a1
+MOVL	l0+8(FP), DX
+MOVL	DX, DX;MOVL	$1, (CX)(DX*1);JMP	a2;a1:;MOVL	48(SP), DX;LEAL	-24(DX), SI;MOVL	$33798065, (CX)(SI*1);LEAL	-28(DX), SI
+MOVL	l3+20(FP), R8
+MOVL	R8, (CX)(SI*1);MOVQ	(CX)(SI*1), SI;LEAL	-40(DX), R8;MOVQ	SI, (CX)(R8*1);LEAL	-40(DX), CX;MOVL	60(SP), BX;MOVL	$13, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn45939(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p163·Fn21085(SB);MOVLQSX 16(SP), AX;MOVL	AX, BX
+MOVL	l2+16(FP), CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn4624(SB);MOVLQSX 16(SP), AX
+MOVL	l0+8(FP), BX
+MOVL	AX, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn19605(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn4628(SB)
+MOVQ	m+0(FP), AX
+a2:;MOVL	48(SP), CX;MOVL	CX, 64(AX)
+RET
+
+TEXT ·Fn4723(SB), $144-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 96(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 108(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 104(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 100(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	100(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	104(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	96(SP), SI;MOVL	108(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 120(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	108(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	120(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	96(SP), SI;a4:;TESTQ	CX, CX;JEQ	a9;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JEQ	a8;BTL	$0, R8;JCC	a7;LEAL	16(CX), R9;MOVL	(DX)(R9*1), R9;BTL	$0, R9;JCC	a5;ADDL	$7, R9;JMP	a6;a5:;LEAL	16(CX), R9;a6:;MOVL	R8, 92(SP);LEAL	20(CX), R10;MOVL	(DX)(R10*1), R10;MOVL	R10, R11;SHLL	$2, R10;JMP	ag;a7:;XORL	BX, BX;JMP	ad;a8:;XORL	DX, DX;JMP	ab;a9:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	60(SP), AX;aa:;MOVL	AX, 68(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 128(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	96(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	128(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+ab:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	96(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	ac;MOVL	R8, 72(SP);MOVQ	SI, 112(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ	112(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	96(SP), BX;MOVL	72(SP), R8;ac:;MOVL	R8, AX;JMP	aa;ad:;BTL	$1, R8;JCC	ae;MOVL	BX, 76(SP);ADDL	$28, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX;MOVL	76(SP), CX;LEAL	(CX)(AX*1), BX;LEAL	1(BX), BX
+MOVQ	m+0(FP), AX
+MOVQ	120(SP), CX;MOVL	96(SP), SI;ae:;MOVL	BX, DX;JMP	ab;af:;MOVL	R11, 88(SP);MOVL	R9, 84(SP);MOVL	R10, 80(SP);MOVL	R9, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p157·Fn22504(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	88(SP), SI;LEAL	(SI)(AX*1), R11;MOVL	84(SP), R9;ADDL	$4, R9;MOVL	80(SP), R10;ADDL	$-4, R10;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	96(SP), SI;MOVL	92(SP), R8;ag:;TESTL	R10, R10;JNE	af;MOVL	R11, BX;JMP	ad
+
+TEXT ·Fn47302(SB), $104-32
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI
+MOVL	l2+16(FP), DI
+MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(SI)(DX*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI
+MOVL	l2+16(FP), DI
+a4:;TESTQ	CX, CX;JEQ	a5;LEAL	292(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, DI;JNE	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+24(FP)
+RET
+
+TEXT ·Fn47306(SB), $104-32
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI
+MOVL	l2+16(FP), DI
+MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI
+MOVL	l2+16(FP), DI
+a4:;TESTQ	CX, CX;JEQ	a5;LEAL	36(CX), R8;MOVWLZX	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	DI, R8;JNE	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+24(FP)
+RET
+
+TEXT ·Fn4752(SB), $128-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 92(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 88(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 84(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	84(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	88(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	92(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 112(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	92(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	112(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a9;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JNE	a5;XORL	BX, BX;JMP	a8;a5:;BTL	$0, R8;JCS	a6;XORL	BX, BX;JMP	a7;a6:;MOVL	R8, 80(SP);ADDL	$16, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;LEAL	1(AX), SI;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	80(SP), R8;MOVL	SI, BX;MOVL	56(SP), SI;a7:;BTL	$1, R8;JCC	a8;MOVL	BX, 76(SP);ADDL	$20, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p171·Fn24081(SB);MOVLQSX 16(SP), AX;MOVL	76(SP), CX;LEAL	(CX)(AX*1), BX;LEAL	1(BX), BX
+MOVQ	m+0(FP), AX
+MOVQ	112(SP), CX;MOVL	56(SP), SI;a8:;LEAL	12(CX), DI;MOVL	BX, DX;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	56(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	aa;MOVL	R8, 72(SP);MOVQ	SI, 104(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ	104(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	56(SP), BX;MOVL	72(SP), R8;JMP	aa;a9:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	60(SP), R8;aa:;MOVL	R8, 68(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 96(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	96(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn4767(SB), $128-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 92(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 88(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 84(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	84(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	88(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	92(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 112(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	92(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	112(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a9;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JNE	a5;XORL	BX, BX;JMP	a8;a5:;BTL	$0, R8;JCS	a6;XORL	BX, BX;JMP	a7;a6:;MOVL	R8, 80(SP);ADDL	$16, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;LEAL	1(AX), SI;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	80(SP), R8;MOVL	SI, BX;MOVL	56(SP), SI;a7:;BTL	$1, R8;JCC	a8;MOVL	BX, 76(SP);ADDL	$20, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX;MOVL	76(SP), CX;LEAL	(CX)(AX*1), BX;LEAL	1(BX), BX
+MOVQ	m+0(FP), AX
+MOVQ	112(SP), CX;MOVL	56(SP), SI;a8:;LEAL	12(CX), DI;MOVL	BX, DX;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	56(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	aa;MOVL	R8, 72(SP);MOVQ	SI, 104(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ	104(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	56(SP), BX;MOVL	72(SP), R8;JMP	aa;a9:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	60(SP), R8;aa:;MOVL	R8, 68(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 96(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	96(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn4794(SB), $120-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 104(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	104(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	104(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	8(CX), R8;MOVBLZX	(DX)(R8*1), R8;BTL	$0, R8;JCS	a5;XORL	DX, DX;JMP	a6;a5:;ADDL	$16, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX;LEAL	1(AX), CX
+MOVQ	m+0(FP), AX
+MOVL	CX, DX;MOVQ	104(SP), CX;a6:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	56(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	a8;MOVL	R8, 72(SP);MOVQ	SI, 96(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ	96(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	56(SP), BX;MOVL	72(SP), R8;JMP	a8;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	60(SP), R8;a8:;MOVL	R8, 68(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn4808(SB), $120-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 64(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 92(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 88(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 84(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	84(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	88(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	64(SP), SI;MOVL	92(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 104(SP);CMPL	BX, R9;JCC	a4;LEAL	-16(SI), BX;MOVL	BX, 76(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	92(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	76(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	76(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	104(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	104(SP), CX;MOVL	64(SP), SI;a4:;TESTQ	CX, CX;JEQ	a6;MOVL	64(AX), DX;MOVL	DX, 60(SP);ADDL	$-16, DX;MOVL	DX, 64(AX);MOVQ	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn4811(SB);MOVLQSX 16(SP), AX;TESTL	AX, AX;JNE	a5;MOVL	60(SP), BX;ADDL	$-8, BX
+MOVQ	m+0(FP), AX
+MOVL	$33730152, CX;MOVL	$366, DI;MOVL	$34108689, SI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn25083(SB);MOVLQSX 24(SP), AX;MOVL	AX, BX;MOVL	$33712288, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn18428(SB);MOVLQSX 16(SP), AX;MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn25077(SB)
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);CALL Fn25084(SB);CALL Hp1(SB);JMP	a8;a5:
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	60(SP), SI;MOVL	SI, 64(AX);MOVQ	104(SP), SI;MOVL	SI, SI;MOVL	(DX)(SI*1), DI;MOVL	64(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (DX)(SI*1);ADDL	$-28, BX;MOVL	BX, 68(SP);MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	68(SP), AX;JMP	a7;a6:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 72(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	72(SP), AX;a7:;MOVL	AX, 80(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 96(SP)
+MOVQ	m+0(FP), AX
+MOVL	80(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	64(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	96(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+a8:;JMP	a8
+
+TEXT ·Fn4809(SB), $120-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 64(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 92(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 88(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 84(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	84(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	88(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	64(SP), SI;MOVL	92(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 104(SP);CMPL	BX, R9;JCC	a4;LEAL	-16(SI), BX;MOVL	BX, 76(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	92(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	76(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	76(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	104(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	104(SP), CX;MOVL	64(SP), SI;a4:;TESTQ	CX, CX;JEQ	a6;MOVL	64(AX), DX;MOVL	DX, 60(SP);ADDL	$-16, DX;MOVL	DX, 64(AX);MOVQ	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn4811(SB);MOVLQSX 16(SP), AX;TESTL	AX, AX;JNE	a5;MOVL	60(SP), BX;ADDL	$-8, BX
+MOVQ	m+0(FP), AX
+MOVL	$33730152, CX;MOVL	$366, DI;MOVL	$34108689, SI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn25083(SB);MOVLQSX 24(SP), AX;MOVL	AX, BX;MOVL	$33712288, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn18428(SB);MOVLQSX 16(SP), AX;MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn25077(SB)
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);CALL Fn25084(SB);CALL Hp1(SB);JMP	a8;a5:
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	60(SP), SI;MOVL	SI, 64(AX);MOVQ	104(SP), SI;ADDL	$8, SI;MOVL	(DX)(SI*1), DI;MOVL	64(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (DX)(SI*1);ADDL	$-28, BX;MOVL	BX, 68(SP);MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	68(SP), AX;JMP	a7;a6:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 72(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	72(SP), AX;a7:;MOVL	AX, 80(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 96(SP)
+MOVQ	m+0(FP), AX
+MOVL	80(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	64(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	96(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+a8:;JMP	a8
+
+TEXT ·Fn481(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	96(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn4812(SB), $120-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 64(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 92(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 88(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 84(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	84(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	88(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	64(SP), SI;MOVL	92(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 104(SP);CMPL	BX, R9;JCC	a4;LEAL	-16(SI), BX;MOVL	BX, 76(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	92(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	76(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	76(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	104(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	104(SP), CX;MOVL	64(SP), SI;a4:;TESTQ	CX, CX;JEQ	a6;MOVL	64(AX), DX;MOVL	DX, 60(SP);ADDL	$-16, DX;MOVL	DX, 64(AX);MOVQ	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn4811(SB);MOVLQSX 16(SP), AX;TESTL	AX, AX;JNE	a5;MOVL	60(SP), BX;ADDL	$-8, BX
+MOVQ	m+0(FP), AX
+MOVL	$33730152, CX;MOVL	$366, DI;MOVL	$34108689, SI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn25083(SB);MOVLQSX 24(SP), AX;MOVL	AX, BX;MOVL	$33712288, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn18428(SB);MOVLQSX 16(SP), AX;MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn25077(SB)
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);CALL Fn25084(SB);CALL Hp1(SB);JMP	a8;a5:
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	60(SP), SI;MOVL	SI, 64(AX);MOVL	64(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (DX)(SI*1);ADDL	$-28, BX;MOVL	BX, 68(SP);MOVQ	104(SP), DX;ADDL	$12, DX;MOVL	DX, DI;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	68(SP), AX;JMP	a7;a6:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 72(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	72(SP), AX;a7:;MOVL	AX, 80(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 96(SP)
+MOVQ	m+0(FP), AX
+MOVL	80(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	64(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	96(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+a8:;JMP	a8
+
+TEXT ·Fn4813(SB), $120-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 64(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 92(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 88(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 84(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	84(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	88(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	64(SP), SI;MOVL	92(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 104(SP);CMPL	BX, R9;JCC	a4;LEAL	-16(SI), BX;MOVL	BX, 76(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	92(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	76(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	76(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	104(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	104(SP), CX;MOVL	64(SP), SI;a4:;TESTQ	CX, CX;JEQ	a6;MOVL	64(AX), DX;MOVL	DX, 60(SP);ADDL	$-16, DX;MOVL	DX, 64(AX);MOVQ	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn4811(SB);MOVLQSX 16(SP), AX;TESTL	AX, AX;JNE	a5;MOVL	60(SP), BX;ADDL	$-8, BX
+MOVQ	m+0(FP), AX
+MOVL	$33730152, CX;MOVL	$366, DI;MOVL	$34108689, SI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn25083(SB);MOVLQSX 24(SP), AX;MOVL	AX, BX;MOVL	$33712288, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn18428(SB);MOVLQSX 16(SP), AX;MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn25077(SB)
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);CALL Fn25084(SB);CALL Hp1(SB);JMP	a8;a5:
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	60(SP), SI;MOVL	SI, 64(AX);MOVQ	104(SP), SI;ADDL	$4, SI;MOVL	(DX)(SI*1), DI;MOVL	64(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (DX)(SI*1);ADDL	$-28, BX;MOVL	BX, 68(SP);MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	68(SP), AX;JMP	a7;a6:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 72(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	72(SP), AX;a7:;MOVL	AX, 80(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 96(SP)
+MOVQ	m+0(FP), AX
+MOVL	80(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	64(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	96(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+a8:;JMP	a8
+
+TEXT ·Fn4838(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 52(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 84(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 80(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 76(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	80(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	52(SP), SI;MOVL	84(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	52(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	60(SP), CX;JMP	a6;a5:;ADDL	$8, CX;MOVL	(DX)(CX*1), AX;LEAL	-20(SI), CX;MOVL	$0, (DX)(CX*1);LEAL	-28(SI), CX;MOVQ	$0, (DX)(CX*1);MOVL	$1000, BX;MOVL AX, (SP);MOVL BX, 4(SP);CALL Hp0(SB);MOVLQSX 8(SP), AX;MOVL	52(SP), BX;LEAL	-28(BX), CX;TESTL	AX, AX;JEQ	a6;MOVL	CX, 72(SP);MOVL	AX, 56(SP)
+MOVQ	m+0(FP), AX
+MOVL	CX, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	56(SP), DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB);MOVL	72(SP), CX;MOVL	52(SP), BX;a6:;MOVL	CX, 68(SP)
+MOVQ	m+0(FP), AX
+MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	52(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn4876(SB), $128-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 76(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 72(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 68(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	72(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	48(SP), SI;MOVL	76(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 104(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	104(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	104(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), CX
+MOVL	52(SP), SI;JMP	a6;a5:;MOVL	CX, CX;MOVQ	CX, 112(SP);MOVL	(DX)(CX*1), BX;ADDL	$36, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p167·Fn43686(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), CX;MOVQ	112(SP), DX;MOVL	(DX)(CX*1), BX;ADDL	$72, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p170·Fn43687(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	48(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (DX)(SI*1);MOVQ	88(SP), DX;ADDQ	AX, DX;ADDL	$108, DX;MOVL	DX, DX;LEAL	-28(BX), SI;TESTQ	DX, DX;JEQ	a6;MOVL	SI, 64(SP);MOVQ	DX, 96(SP);MOVQ	CX, AX;MOVL	SI, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ	96(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), CX
+MOVL	48(SP), BX;MOVL	64(SP), SI;a6:;MOVL	SI, 60(SP);MOVQ	CX, AX;MOVL	SI, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn4878(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;JMP	a6;a5:;MOVL	CX, R8;MOVL	(DX)(R8*1), R8;ADDL	$48, R8;MOVL	(DX)(R8*1), DI;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;a6:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn4891(SB), $136-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 80(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 100(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 96(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 92(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	92(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	96(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	80(SP), SI;MOVL	100(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 112(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 88(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	100(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	88(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	88(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	112(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	80(SP), SI;a4:;TESTQ	CX, CX;JEQ	ah;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JNE	a5;XORL	BX, BX;JMP	ag;a5:;MOVL	R8, 76(SP);BTL	$0, R8;JCS	a6;XORL	BX, BX;JMP	a7;a6:;LEAL	16(CX), BX;ADDL	$68, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn31389(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVQ	112(SP), CX;MOVL	76(SP), R8;MOVL	AX, BX;MOVQ	SI, DX
+MOVQ	m+0(FP), AX
+MOVL	80(SP), SI;a7:;BTL	$1, R8;JCC	a8;MOVL	BX, 72(SP);ADDL	$32, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	72(SP), SI;LEAL	(SI)(AX*1), BX;LEAL	1(BX), BX;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	80(SP), SI;MOVL	76(SP), R8;a8:;BTL	$2, R8;JCC	a9;MOVL	BX, 68(SP);ADDL	$36, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p171·Fn23947(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	68(SP), SI;LEAL	(SI)(AX*1), BX;LEAL	1(BX), BX;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	80(SP), SI;MOVL	76(SP), R8;a9:;BTL	$3, R8;JCC	aa;MOVL	BX, 64(SP);ADDL	$40, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23908(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	64(SP), SI;LEAL	(SI)(AX*1), BX;LEAL	1(BX), BX;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	80(SP), SI;MOVL	76(SP), R8;aa:;BTL	$4, R8;JCC	ab;LEAL	44(CX), R9;ADDQ	DX, R9;MOVLQSX	(R9), R9;BSRQ	R9, R9;MOVQ	$-1, R10;CMOVQEQ	R10, R9;ADDQ	$-63, R9;NEGQ	R9;NEGL	R9;LEAL	(R9)(R9*8), R9;LEAL	640(R9), R9;SHRL	$6, R9;LEAL	(BX)(R9*1), BX;LEAL	1(BX), BX;ab:;BTL	$5, R8;JCC	ac;LEAL	48(CX), R9;ADDQ	DX, R9;MOVLQSX	(R9), R9;BSRQ	R9, R9;MOVQ	$-1, R10;CMOVQEQ	R10, R9;ADDQ	$-63, R9;NEGQ	R9;NEGL	R9;LEAL	(R9)(R9*8), R9;LEAL	640(R9), R9;SHRL	$6, R9;LEAL	(BX)(R9*1), BX;LEAL	1(BX), BX;ac:;BTL	$6, R8;JCC	ad;LEAL	52(CX), R9;ADDQ	DX, R9;MOVLQSX	(R9), R9;BSRQ	R9, R9;MOVQ	$-1, R10;CMOVQEQ	R10, R9;ADDQ	$-63, R9;NEGQ	R9;NEGL	R9;LEAL	(R9)(R9*8), R9;LEAL	640(R9), R9;SHRL	$6, R9;LEAL	(BX)(R9*1), BX;LEAL	1(BX), BX;ad:;BTL	$7, R8;JCC	ae;LEAL	56(CX), R9;ADDQ	DX, R9;MOVLQSX	(R9), R9;BSRQ	R9, R9;MOVQ	$-1, R10;CMOVQEQ	R10, R9;ADDQ	$-63, R9;NEGQ	R9;NEGL	R9;LEAL	(R9)(R9*8), R9;LEAL	640(R9), R9;SHRL	$6, R9;LEAL	(BX)(R9*1), BX;LEAL	1(BX), BX;ae:;BTL	$8, R8;JCC	af;LEAL	60(CX), R9;ADDQ	DX, R9;MOVLQSX	(R9), R9;BSRQ	R9, R9;MOVQ	$-1, R10;CMOVQEQ	R10, R9;ADDQ	$-63, R9;NEGQ	R9;NEGL	R9;LEAL	(R9)(R9*8), R9;LEAL	640(R9), R9;SHRL	$6, R9;LEAL	(BX)(R9*1), BX;LEAL	1(BX), BX;af:;BTL	$9, R8;JCC	ag;LEAL	64(CX), R8;ADDQ	R8, DX;MOVLQSX	(DX), DX;BSRQ	DX, DX;MOVQ	$-1, R8;CMOVQEQ	R8, DX;ADDQ	$-63, DX;NEGQ	DX;NEGL	DX;LEAL	(DX)(DX*8), DX;LEAL	640(DX), DX;SHRL	$6, DX;LEAL	(BX)(DX*1), BX;LEAL	1(BX), BX;ag:;LEAL	12(CX), DI;MOVL	BX, DX;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	80(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	ai;MOVL	R8, 60(SP);MOVQ	SI, 104(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ	104(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	80(SP), BX;MOVL	60(SP), R8;JMP	ai;ah:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 84(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	84(SP), R8;ai:;MOVL	R8, 56(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 120(SP)
+MOVQ	m+0(FP), AX
+MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	80(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	120(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn4916(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	44(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn4917(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	48(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn4919(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	56(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn4920(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	64(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn4932(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	52(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn4944(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	60(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn495(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	112(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn4952(SB), $136-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 60(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 100(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 96(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 92(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	92(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	96(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	60(SP), SI;MOVL	100(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 120(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	100(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	120(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	60(SP), SI;a4:;TESTQ	CX, CX;JEQ	aa;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JNE	a5;XORL	BX, BX;JMP	a9;a5:;MOVL	R8, 88(SP);BTL	$0, R8;JCS	a6;XORL	BX, BX;JMP	a7;a6:;ADDL	$16, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;LEAL	1(AX), SI;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	88(SP), R8;MOVL	SI, BX;MOVL	60(SP), SI;a7:;BTL	$1, R8;JCC	a8;MOVL	BX, 84(SP);ADDL	$20, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	84(SP), SI;LEAL	(SI)(AX*1), BX;LEAL	1(BX), BX;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	60(SP), SI;MOVL	88(SP), R8;a8:;BTL	$2, R8;JCC	a9;MOVL	BX, 80(SP);ADDL	$24, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX;MOVL	80(SP), CX;LEAL	(CX)(AX*1), BX;LEAL	1(BX), BX
+MOVQ	m+0(FP), AX
+MOVQ	120(SP), CX;MOVL	60(SP), SI;a9:;LEAL	12(CX), DI;MOVL	BX, DX;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	60(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	ab;MOVL	R8, 76(SP);MOVQ	SI, 112(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	76(SP), BX;MOVQ	112(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	60(SP), BX;MOVL	76(SP), R8;JMP	ab;aa:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 64(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	64(SP), R8;ab:;MOVL	R8, 72(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 104(SP)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	60(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	104(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn4980(SB), $120-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 104(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	104(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	104(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	8(CX), R8;MOVBLZX	(DX)(R8*1), R8;BTL	$0, R8;JCC	a5;LEAL	16(CX), R8;ADDQ	R8, DX;MOVLQSX	(DX), DX;BSRQ	DX, DX;MOVQ	$-1, R8;CMOVQEQ	R8, DX;ADDQ	$-63, DX;NEGQ	DX;NEGL	DX;LEAL	(DX)(DX*8), DX;LEAL	640(DX), DX;SHRL	$6, DX;INCL	DX;JMP	a6;a5:;XORL	DX, DX;a6:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	56(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	a8;MOVL	R8, 72(SP);MOVQ	SI, 96(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ	96(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	56(SP), BX;MOVL	72(SP), R8;JMP	a8;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	60(SP), R8;a8:;MOVL	R8, 68(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn4992(SB), $120-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 104(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	104(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	104(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a6;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	(R8)(R8*1), R9;ANDL	$2, R9;BTL	$1, R8;JCC	a5;LEAL	20(CX), R8;ADDQ	R8, DX;MOVLQSX	(DX), DX;BSRQ	DX, DX;MOVQ	$-1, R8;CMOVQEQ	R8, DX;ADDQ	$-63, DX;NEGQ	DX;NEGL	DX;LEAL	(DX)(DX*8), DX;LEAL	640(DX), DX;SHRL	$6, DX;LEAL	(DX)(R9*1), R9;LEAL	1(R9), R9;a5:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	R9, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	56(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	a7;MOVL	R8, 72(SP);MOVQ	SI, 96(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ	96(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	56(SP), BX;MOVL	72(SP), R8;JMP	a7;a6:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	60(SP), R8;a7:;MOVL	R8, 68(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn5016(SB), $144-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 92(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 108(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 104(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 100(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	100(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	104(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	92(SP), SI;MOVL	108(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 120(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	108(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	120(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	92(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;MOVL	R8, R9;SHRL	$3, R8;ANDL	$2, R8;TESTL	$15, R9;JEQ	a9;MOVL	R9, 96(SP);BTL	$0, R9;JCC	ab;LEAL	20(CX), R10;MOVL	(DX)(R10*1), R10;TESTL	R10, R10;JEQ	ab;LEAL	16(CX), R11;MOVL	(DX)(R11*1), R11;BTL	$0, R11;JCC	a5;ADDL	$7, R11;JMP	a6;a5:;LEAL	16(CX), R11;a6:;ADDL	R10, R8;SHLL	$2, R10;JMP	af;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;a8:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 128(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	92(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	128(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+a9:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	R8, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	92(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	aa;MOVL	R8, 68(SP);MOVQ	SI, 112(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ	112(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	92(SP), BX;MOVL	68(SP), R8;aa:;MOVL	R8, AX;JMP	a8;ab:;BTL	$1, R9;JCC	ac;MOVL	R8, 88(SP);ADDL	$28, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	88(SP), SI;LEAL	(SI)(AX*1), R8;LEAL	1(R8), R8;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	92(SP), SI;MOVL	96(SP), R9;ac:;BTL	$2, R9;JCC	ad;MOVL	R8, 72(SP);ADDL	$32, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	72(SP), SI;LEAL	(SI)(AX*1), R8;LEAL	1(R8), R8;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	92(SP), SI;MOVL	96(SP), R9;ad:;BTL	$3, R9;JCC	a9;LEAL	36(CX), R9;ADDQ	R9, DX;MOVLQSX	(DX), DX;BSRQ	DX, DX;MOVQ	$-1, R9;CMOVQEQ	R9, DX;ADDQ	$-63, DX;NEGQ	DX;NEGL	DX;LEAL	(DX)(DX*8), DX;LEAL	704(DX), DX;SHRL	$6, DX;ADDL	DX, R8;JMP	a9;ae:;MOVL	R8, 84(SP);MOVL	R11, 80(SP);MOVL	R10, 76(SP);MOVL	R11, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	84(SP), SI;LEAL	(SI)(AX*1), R8;MOVL	80(SP), R11;ADDL	$4, R11;MOVL	76(SP), R10;ADDL	$-4, R10;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	92(SP), SI;MOVL	96(SP), R9;af:;TESTL	R10, R10;JNE	ae;JMP	ab
+
+TEXT ·Fn5058(SB), $144-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 92(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 108(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 104(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 100(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	100(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	104(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	92(SP), SI;MOVL	108(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 120(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	108(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	120(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	92(SP), SI;a4:;TESTQ	CX, CX;JEQ	a9;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JEQ	a8;MOVL	R8, 88(SP);BTL	$0, R8;JCC	a7;LEAL	16(CX), R9;MOVL	(DX)(R9*1), R9;BTL	$0, R9;JCC	a5;ADDL	$7, R9;JMP	a6;a5:;LEAL	16(CX), R9;a6:;LEAL	20(CX), R10;MOVL	(DX)(R10*1), R10;MOVL	R10, R11;SHLL	$2, R10;JMP	ak;a7:;XORL	BX, BX;JMP	ad;a8:;XORL	DX, DX;JMP	ab;a9:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 96(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	96(SP), AX;aa:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 128(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	92(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	128(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+ab:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	92(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	ac;MOVL	R8, 68(SP);MOVQ	SI, 112(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ	112(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	92(SP), BX;MOVL	68(SP), R8;ac:;MOVL	R8, AX;JMP	aa;ad:;BTL	$1, R8;JCC	ae;MOVL	BX, 72(SP);ADDL	$28, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	72(SP), SI;LEAL	(SI)(AX*1), BX;LEAL	1(BX), BX;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	92(SP), SI;MOVL	88(SP), R8;ae:;BTL	$2, R8;JCC	af;LEAL	32(CX), R9;ADDQ	DX, R9;MOVLQSX	(R9), R9;BSRQ	R9, R9;MOVQ	$-1, R10;CMOVQEQ	R10, R9;ADDQ	$-63, R9;NEGQ	R9;NEGL	R9;LEAL	(R9)(R9*8), R9;LEAL	704(R9), R9;SHRL	$6, R9;ADDL	R9, BX;af:;BTL	$3, R8;JCC	ag;LEAL	36(CX), R9;ADDQ	DX, R9;MOVLQSX	(R9), R9;BSRQ	R9, R9;MOVQ	$-1, R10;CMOVQEQ	R10, R9;ADDQ	$-63, R9;NEGQ	R9;NEGL	R9;LEAL	(R9)(R9*8), R9;LEAL	704(R9), R9;SHRL	$6, R9;ADDL	R9, BX;ag:;BTL	$4, R8;JCC	ah;LEAL	40(CX), R9;ADDQ	DX, R9;MOVLQSX	(R9), R9;BSRQ	R9, R9;MOVQ	$-1, R10;CMOVQEQ	R10, R9;ADDQ	$-63, R9;NEGQ	R9;NEGL	R9;LEAL	(R9)(R9*8), R9;LEAL	704(R9), R9;SHRL	$6, R9;ADDL	R9, BX;ah:;BTL	$5, R8;JCC	ai;LEAL	44(CX), R8;ADDQ	R8, DX;MOVLQSX	(DX), DX;BSRQ	DX, DX;MOVQ	$-1, R8;CMOVQEQ	R8, DX;ADDQ	$-63, DX;NEGQ	DX;NEGL	DX;LEAL	(DX)(DX*8), DX;LEAL	704(DX), DX;SHRL	$6, DX;ADDL	DX, BX;ai:;MOVL	BX, DX;JMP	ab;aj:;MOVL	R11, 84(SP);MOVL	R9, 80(SP);MOVL	R10, 76(SP);MOVL	R9, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23293(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	84(SP), SI;LEAL	(AX)(SI*1), R11;MOVL	80(SP), R9;ADDL	$4, R9;MOVL	76(SP), R10;ADDL	$-4, R10;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	92(SP), SI;MOVL	88(SP), R8;ak:;TESTL	R10, R10;JNE	aj;MOVL	R11, BX;JMP	ad
+
+TEXT ·Fn5078(SB), $136-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 60(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 100(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 96(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 92(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	92(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	96(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	60(SP), SI;MOVL	100(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 120(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	100(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	120(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	60(SP), SI;a4:;TESTQ	CX, CX;JEQ	aa;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JNE	a5;XORL	BX, BX;JMP	a9;a5:;MOVL	R8, 88(SP);BTL	$0, R8;JCS	a6;XORL	BX, BX;JMP	a7;a6:;ADDL	$16, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;LEAL	1(AX), SI;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	88(SP), R8;MOVL	SI, BX;MOVL	60(SP), SI;a7:;BTL	$1, R8;JCC	a8;MOVL	BX, 84(SP);ADDL	$20, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	84(SP), SI;LEAL	(SI)(AX*1), BX;LEAL	1(BX), BX;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	60(SP), SI;MOVL	88(SP), R8;a8:;BTL	$2, R8;JCC	a9;MOVL	BX, 80(SP);ADDL	$24, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23195(SB);MOVLQSX 16(SP), AX;MOVL	80(SP), CX;LEAL	(CX)(AX*1), BX;LEAL	1(BX), BX
+MOVQ	m+0(FP), AX
+MOVQ	120(SP), CX;MOVL	60(SP), SI;a9:;LEAL	12(CX), DI;MOVL	BX, DX;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	60(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	ab;MOVL	R8, 76(SP);MOVQ	SI, 112(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	76(SP), BX;MOVQ	112(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	60(SP), BX;MOVL	76(SP), R8;JMP	ab;aa:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 64(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	64(SP), R8;ab:;MOVL	R8, 72(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 104(SP)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	60(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	104(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn5103(SB), $128-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 80(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 92(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 88(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 84(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	84(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	88(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	80(SP), SI;MOVL	92(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 104(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	92(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	104(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	104(SP), CX;MOVL	80(SP), SI;a4:;TESTQ	CX, CX;JEQ	ab;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JNE	a5;XORL	BX, BX;JMP	aa;a5:;MOVL	R8, 76(SP);BTL	$0, R8;JCS	a6;XORL	BX, BX;JMP	a7;a6:;ADDL	$16, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn25111(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;LEAL	1(AX), SI;MOVQ	CX, AX;MOVQ	104(SP), CX;MOVL	76(SP), R8;MOVL	SI, BX;MOVL	80(SP), SI;a7:;BTL	$1, R8;JCC	a8;MOVL	BX, 72(SP);ADDL	$20, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn25111(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	72(SP), SI;LEAL	(SI)(AX*1), BX;LEAL	1(BX), BX;MOVQ	CX, AX;MOVQ	104(SP), CX;MOVL	80(SP), SI;MOVL	76(SP), R8;a8:;BTL	$2, R8;JCC	a9;LEAL	24(CX), R9;MOVQ	(DX)(R9*1), R9;BSRQ	R9, R9;MOVQ	$-1, R10;CMOVQEQ	R10, R9;ADDQ	$-63, R9;NEGQ	R9;NEGL	R9;LEAL	(R9)(R9*8), R9;LEAL	704(R9), R9;SHRL	$6, R9;ADDL	R9, BX;a9:;BTL	$3, R8;JCC	aa;LEAL	32(CX), R8;MOVQ	(DX)(R8*1), DX;BSRQ	DX, DX;MOVQ	$-1, R8;CMOVQEQ	R8, DX;ADDQ	$-63, DX;NEGQ	DX;NEGL	DX;LEAL	(DX)(DX*8), DX;LEAL	704(DX), DX;SHRL	$6, DX;ADDL	DX, BX;aa:;LEAL	12(CX), DI;MOVL	BX, DX;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	80(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	ac;MOVL	R8, 68(SP);MOVQ	SI, 96(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ	96(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	80(SP), BX;MOVL	68(SP), R8;JMP	ac;ab:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	56(SP), R8;ac:;MOVL	R8, 64(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 112(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	80(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	112(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn5121(SB), $128-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 92(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 88(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 84(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	84(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	88(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	92(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 112(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	92(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	112(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	aa;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JNE	a5;XORL	BX, BX;JMP	a9;a5:;MOVL	R8, 80(SP);BTL	$0, R8;JCS	a6;XORL	BX, BX;JMP	a7;a6:;LEAL	16(CX), BX;ADDL	$40, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn31389(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVQ	112(SP), CX;MOVL	80(SP), R8;MOVL	AX, BX;MOVQ	SI, DX
+MOVQ	m+0(FP), AX
+MOVL	56(SP), SI;a7:;BTL	$1, R8;JCC	a8;MOVL	BX, 76(SP);ADDL	$32, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;LEAL	(SI)(AX*1), BX;LEAL	1(BX), BX;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	56(SP), SI;MOVL	80(SP), R8;a8:;BTL	$2, R8;JCC	a9;LEAL	36(CX), R8;ADDQ	R8, DX;MOVLQSX	(DX), DX;BSRQ	DX, DX;MOVQ	$-1, R8;CMOVQEQ	R8, DX;ADDQ	$-63, DX;NEGQ	DX;NEGL	DX;LEAL	(DX)(DX*8), DX;LEAL	640(DX), DX;SHRL	$6, DX;LEAL	(BX)(DX*1), BX;LEAL	1(BX), BX;a9:;LEAL	12(CX), DI;MOVL	BX, DX;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	56(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	ab;MOVL	R8, 72(SP);MOVQ	SI, 104(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ	104(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	56(SP), BX;MOVL	72(SP), R8;JMP	ab;aa:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	60(SP), R8;ab:;MOVL	R8, 68(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 96(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	96(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn5131(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	36(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn514(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 76(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 72(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 68(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	72(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	48(SP), SI;MOVL	76(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;JMP	a6;a5:;LEAL	84(CX), SI;MOVL	(DX)(SI*1), BX;MOVL	$34412060, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p171·Fn47069(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	48(SP), BX;LEAL	-20(BX), DI;MOVL	$0, (SI)(DI*1);LEAL	-28(BX), DI;MOVQ	$0, (SI)(DI*1);ADDL	$-28, BX;MOVL	BX, 52(SP);MOVL	AX, DI;MOVQ	DX, AX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;a6:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn5150(SB), $136-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 88(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 100(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 96(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 92(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	92(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	96(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	88(SP), SI;MOVL	100(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 112(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	100(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	112(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	88(SP), SI;a4:;TESTQ	CX, CX;JEQ	a8;LEAL	8(CX), R8;MOVBLZX	(DX)(R8*1), R8;BTL	$0, R8;JCC	a7;LEAL	16(CX), R8;MOVL	(DX)(R8*1), R8;BTL	$0, R8;JCC	a5;ADDL	$7, R8;JMP	a6;a5:;LEAL	16(CX), R8;a6:;LEAL	20(CX), R9;MOVL	(DX)(R9*1), R9;MOVL	R9, R10;SHLL	$2, R9;JMP	ad;a7:;XORL	DX, DX;JMP	aa;a8:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	60(SP), AX;a9:;MOVL	AX, 68(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 120(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	88(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	120(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+aa:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	88(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	ab;MOVL	R8, 72(SP);MOVQ	SI, 104(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ	104(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	88(SP), BX;MOVL	72(SP), R8;ab:;MOVL	R8, AX;JMP	a9;ac:;MOVL	R10, 80(SP);MOVL	R8, 84(SP);MOVL	R9, 76(SP);MOVL	R8, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21122(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	80(SP), SI;LEAL	(SI)(AX*1), R10;MOVL	84(SP), R8;ADDL	$4, R8;MOVL	76(SP), R9;ADDL	$-4, R9;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	88(SP), SI;ad:;TESTL	R9, R9;JNE	ac;MOVL	R10, DX;JMP	aa
+
+TEXT ·Fn516(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	88(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn5169(SB), $128-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 60(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 92(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 88(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 84(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	84(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	88(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	60(SP), SI;MOVL	92(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 112(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	92(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	112(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	60(SP), SI;a4:;TESTQ	CX, CX;JEQ	a9;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JNE	a5;XORL	BX, BX;JMP	a8;a5:;BTL	$0, R8;JCS	a6;XORL	BX, BX;JMP	a7;a6:;MOVL	R8, 80(SP);ADDL	$16, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p171·Fn40761(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;LEAL	1(AX), SI;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	80(SP), R8;MOVL	SI, BX;MOVL	60(SP), SI;a7:;BTL	$1, R8;JCC	a8;LEAL	20(CX), R8;ADDQ	R8, DX;MOVLQSX	(DX), DX;BSRQ	DX, DX;MOVQ	$-1, R8;CMOVQEQ	R8, DX;ADDQ	$-63, DX;NEGQ	DX;NEGL	DX;LEAL	(DX)(DX*8), DX;LEAL	704(DX), DX;SHRL	$6, DX;ADDL	DX, BX;a8:;LEAL	12(CX), DI;MOVL	BX, DX;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	60(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	aa;MOVL	R8, 76(SP);MOVQ	SI, 104(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	76(SP), BX;MOVQ	104(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	60(SP), BX;MOVL	76(SP), R8;JMP	aa;a9:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 64(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	64(SP), R8;aa:;MOVL	R8, 72(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 96(SP)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	60(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	96(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn5247(SB), $136-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 88(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 100(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 96(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 92(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	92(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	96(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	88(SP), SI;MOVL	100(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 120(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	100(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	120(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	88(SP), SI;a4:;TESTQ	CX, CX;JEQ	ab;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JNE	a5;XORL	BX, BX;JMP	aa;a5:;MOVL	R8, 84(SP);BTL	$0, R8;JCS	a6;XORL	BX, BX;JMP	a7;a6:;ADDL	$16, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;LEAL	1(AX), SI;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	84(SP), R8;MOVL	SI, BX;MOVL	88(SP), SI;a7:;BTL	$1, R8;JCC	a8;MOVL	BX, 80(SP);ADDL	$20, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	80(SP), SI;LEAL	(SI)(AX*1), BX;LEAL	1(BX), BX;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	88(SP), SI;MOVL	84(SP), R8;a8:;BTL	$2, R8;JCC	a9;MOVL	BX, 76(SP);ADDL	$24, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23195(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;LEAL	(SI)(AX*1), BX;LEAL	1(BX), BX;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	88(SP), SI;MOVL	84(SP), R8;a9:;BTL	$3, R8;JCC	aa;MOVL	BX, 72(SP);ADDL	$28, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p169·Fn23184(SB);MOVLQSX 16(SP), AX;MOVL	AX, CX;LEAQ	(CX)(CX*1), CX;LEAQ	1(CX), CX;BSRQ	CX, CX;ADDQ	$-32, CX;NEGQ	CX;NEGL	CX;LEAL	(CX)(CX*8), CX;LEAL	352(CX), CX;SHRL	$6, CX;ADDL	AX, CX;MOVL	72(SP), DX;LEAL	(DX)(CX*1), BX;LEAL	1(BX), BX
+MOVQ	m+0(FP), AX
+MOVQ	120(SP), CX;MOVL	88(SP), SI;aa:;LEAL	12(CX), DI;MOVL	BX, DX;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	88(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	ac;MOVL	R8, 68(SP);MOVQ	SI, 112(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ	112(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	88(SP), BX;MOVL	68(SP), R8;JMP	ac;ab:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	56(SP), R8;ac:;MOVL	R8, 64(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 104(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	88(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	104(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn5280(SB), $184-36
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVLQSX l3+20(FP), SI
+MOVLQSX l4+24(FP), R8
+MOVLQSX l5+28(FP), R9
+MOVQ	32(AX), DX;MOVL	64(AX), BX;MOVL	BX, 104(SP);LEAL	-320(BX), SI;MOVL	SI, 64(AX);ADDL	$-32, BX;MOVL	BX, 60(SP);MOVL	CX, SI;MOVL	(SI)(DX*1), SI;LEAL	4(CX), R8;MOVL	(R8)(DX*1), DI;MOVL	SI, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn45218(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	104(SP), BX;LEAL	-16(BX), SI;MOVL	$1, (DX)(SI*1);LEAL	-20(BX), SI;MOVL	60(SP), R8;MOVL	R8, (DX)(SI*1);MOVQ	(SI)(DX*1), SI;LEAL	-304(BX), R8;MOVQ	SI, (DX)(R8*1);LEAL	-12(BX), SI;MOVL	SI, 72(SP);LEAL	-304(BX), R8;LEAL	-4(BX), R9;MOVL	$0, (DX)(R9*1);MOVL	SI, R9;MOVQ	$0, (DX)(R9*1);MOVL	R8, R8;MOVL	(R8)(DX*1), CX;LEAL	-300(BX), R8;MOVL	(R8)(DX*1), DX;LEAL	(DX)(DX*2), R8;LEAL	(CX)(R8*4), DI;MOVL	SI, BX;MOVL	DX, SI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn19643(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX
+MOVL	l4+24(FP), SI
+MOVL	SI, R8;MOVL	(R8)(DX*1), R9;MOVL	$0, (DX)(R8*1);ADDL	$4, SI;MOVQ	(SI)(DX*1), R8;MOVQ	$0, (DX)(SI*1)
+MOVL	l2+16(FP), SI
+MOVL	SI, SI;MOVQ	(SI)(DX*1), SI;MOVL	104(SP), BX;LEAL	-40(BX), R10;MOVL	R10, 172(SP);MOVQ	SI, (DX)(R10*1);LEAL	-52(BX), SI;MOVL	R9, (DX)(SI*1);LEAL	-48(BX), SI;MOVQ	R8, (DX)(SI*1);ADDL	$-292, BX
+MOVL	l5+28(FP), CX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn5730(SB);MOVLQSX 16(SP), AX;MOVL	AX, 80(SP);LEAL	16(AX), BX;MOVL	BX, 168(SP)
+MOVL	l5+28(FP), CX
+ADDL	$16, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn5730(SB);MOVLQSX 16(SP), AX;MOVL	80(SP), BX;ADDL	$32, BX;MOVL	BX, 164(SP)
+MOVL	l5+28(FP), CX
+ADDL	$32, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn5730(SB);MOVLQSX 16(SP), AX;MOVL	80(SP), BX;ADDL	$48, BX;MOVL	BX, 160(SP)
+MOVL	l5+28(FP), CX
+ADDL	$48, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn5730(SB);MOVLQSX 16(SP), AX;MOVL	80(SP), BX;ADDL	$64, BX;MOVL	BX, 156(SP)
+MOVL	l5+28(FP), CX
+ADDL	$64, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn5730(SB);MOVLQSX 16(SP), AX;MOVL	80(SP), BX;ADDL	$80, BX;MOVL	BX, 152(SP)
+MOVL	l5+28(FP), CX
+ADDL	$80, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn5730(SB);MOVLQSX 16(SP), AX;MOVL	80(SP), BX;ADDL	$96, BX;MOVL	BX, 148(SP)
+MOVL	l5+28(FP), CX
+ADDL	$96, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn5730(SB);MOVLQSX 16(SP), AX;MOVL	80(SP), BX;ADDL	$112, BX;MOVL	BX, 144(SP)
+MOVL	l5+28(FP), CX
+ADDL	$112, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn5730(SB);MOVLQSX 16(SP), AX;MOVL	80(SP), BX;SUBL	$-128, BX;MOVL	BX, 140(SP)
+MOVL	l5+28(FP), CX
+SUBL	$-128, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn5730(SB);MOVLQSX 16(SP), AX;MOVL	80(SP), BX;ADDL	$144, BX;MOVL	BX, 136(SP)
+MOVL	l5+28(FP), CX
+ADDL	$144, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn5730(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX
+MOVL	l5+28(FP), CX
+LEAL	160(CX), SI;MOVQ	(SI)(DX*1), SI;MOVL	80(SP), BX;LEAL	160(BX), R8;MOVQ	SI, (DX)(R8*1);LEAL	176(CX), SI;MOVL	(SI)(DX*1), R8;LEAL	176(BX), R9;MOVL	R8, (DX)(R9*1);LEAL	168(CX), R8;MOVQ	(R8)(DX*1), R9;LEAL	168(BX), R10;MOVQ	R9, (DX)(R10*1);MOVL	$0, (DX)(SI*1);MOVQ	$0, (DX)(R8*1);LEAL	188(BX), SI;LEAL	180(BX), R8;LEAL	180(CX), R9;LEAL	188(CX), R10;MOVL	(R10)(DX*1), R11;MOVL	R11, (DX)(SI*1);MOVQ	(R9)(DX*1), SI;MOVQ	SI, (DX)(R8*1);MOVQ	$0, (DX)(R9*1);MOVL	$0, (DX)(R10*1);LEAL	192(CX), SI;MOVQ	(SI)(DX*1), SI;LEAL	192(BX), R8;MOVQ	SI, (DX)(R8*1);LEAL	200(CX), SI;MOVQ	(SI)(DX*1), SI;LEAL	200(BX), R8;MOVQ	SI, (DX)(R8*1);ADDL	$208, BX;MOVL	BX, 132(SP);ADDL	$208, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p164·Fn5731(SB);MOVLQSX 16(SP), AX;MOVL	80(SP), BX;ADDL	$220, BX;MOVL	BX, 128(SP)
+MOVL	l5+28(FP), CX
+ADDL	$220, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn4582(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX
+MOVL	l5+28(FP), SI
+LEAL	235(SI), R8;MOVL	(R8)(DX*1), R8;MOVL	80(SP), R9;LEAL	235(R9), R10;MOVL	R8, (DX)(R10*1);ADDL	$232, SI;MOVL	(SI)(DX*1), SI;LEAL	232(R9), R8;MOVL	SI, (DX)(R8*1);MOVL	172(SP), SI;MOVQ	(SI)(DX*1), SI;MOVL	104(SP), R8;LEAL	-312(R8), R9;MOVQ	SI, (DX)(R9*1);LEAL	-52(R8), SI;MOVL	SI, 124(SP);MOVL	64(AX), SI;MOVL	SI, 92(SP);ADDL	$-48, SI;MOVL	SI, 76(SP);MOVL	SI, 64(AX)
+MOVL	l0+8(FP), BX
+MOVL	BX, SI;MOVL	$34507544, (DX)(SI*1);ADDL	$4, BX;MOVL	72(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn4582(SB);MOVLQSX 16(SP), AX
+MOVL	l0+8(FP), BX
+ADDL	$16, BX;MOVL	104(SP), CX;ADDL	$-312, CX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p172·Fn75(SB);MOVLQSX 16(SP), AX
+MOVL	l0+8(FP), BX
+ADDL	$28, BX
+MOVQ	m+0(FP), AX
+MOVL	124(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn4582(SB);MOVLQSX 16(SP), AX;MOVL	AX, 88(SP)
+MOVL	l0+8(FP), BX
+ADDL	$40, BX
+MOVQ	m+0(FP), AX
+MOVL	80(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p111·Fn5275(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX
+MOVL	l0+8(FP), CX
+LEAL	288(CX), SI;MOVL	$0, (DX)(SI*1);LEAL	280(CX), SI;MOVQ	$0, (DX)(SI*1);LEAL	296(CX), SI;MOVQ	$0, (DX)(SI*1);LEAL	292(CX), SI
+MOVL	l3+20(FP), R8
+MOVL	R8, (DX)(SI*1);MOVL	92(SP), BX;LEAL	-20(BX), SI;MOVL	SI, 172(SP);MOVL	$1, (DX)(SI*1);ADDL	$-40, BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p161·Fn23440(SB);MOVL	92(SP), BX;ADDL	$-20, BX;MOVL	BX, 120(SP)
+MOVQ	m+0(FP), AX
+MOVL	56(SP), CX;MOVL	$34041288, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn5244(SB);MOVLQSX 24(SP), AX;MOVL	AX, 116(SP)
+MOVQ	m+0(FP), AX
+MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn80(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVL	120(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn80(SB);MOVLQSX 16(SP), AX;MOVL	116(SP), SI;TESTL	SI, SI;JNE	a0
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX
+MOVL	l0+8(FP), CX
+LEAL	32(CX), SI;MOVL	88(SP), DI;MOVL	DI, DI;MOVL	(SI)(DX*1), SI;MOVL	SI, 84(SP);MOVL	(DI)(DX*1), DI;JMP	a3;a0:
+MOVQ	m+0(FP), AX
+MOVL	120(SP), BX;MOVL	$33805119, CX;MOVL	$161, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn25083(SB);MOVLQSX 24(SP), AX;MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn25077(SB)
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);CALL Fn25084(SB);CALL Hp1(SB);a1:;XCHGL	AX, AX;JMP	a1;a2:
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	68(SP), DI;ADDL	$216, DI
+MOVL	l0+8(FP), CX
+MOVL	84(SP), SI;a3:;CMPL	DI, SI;JEQ	a4;MOVL	DI, 68(SP);MOVL	172(SP), SI;MOVL	$1, (DX)(SI*1);MOVL	56(SP), BX;MOVL	DI, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p98·Fn23661(SB)
+MOVQ	m+0(FP), AX
+MOVL	120(SP), BX;MOVL	56(SP), CX;MOVL	$34041380, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn5244(SB);MOVLQSX 24(SP), AX;MOVL	AX, 112(SP)
+MOVQ	m+0(FP), AX
+MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn80(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVL	120(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn80(SB);MOVLQSX 16(SP), AX;MOVL	112(SP), SI;TESTL	SI, SI;JEQ	a2;MOVL	92(SP), BX;ADDL	$-8, BX
+MOVQ	m+0(FP), AX
+MOVL	$33805119, CX;MOVL	$163, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn25083(SB);MOVLQSX 24(SP), AX;MOVL	AX, 100(SP)
+MOVQ	m+0(FP), AX
+MOVL	56(SP), BX
+MOVL	l0+8(FP), CX
+MOVL	$1, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p115·Fn23441(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	92(SP), R8;LEAL	-36(R8), R9;MOVL	(R9)(DX*1), R9;LEAL	-29(R8), R10;ADDQ	DX, R10;MOVBQSX	(R10), R10;LEAL	-24(R8), R11;LEAL	-40(R8), R12;ADDL	$-28, R8;MOVL	76(SP), DI;MOVL	DI, R13;TESTL	R10, R10;CMOVLLT	R9, R10;MOVL	R10, (DX)(R11*1);MOVL	(R12)(DX*1), R9;MOVL	56(SP), R10;CMOVLLT	R9, R10;MOVL	R10, (DX)(R8*1);MOVQ	(R8)(DX*1), R8;MOVQ	R8, (DX)(R13*1);MOVL	120(SP), BX;MOVL	68(SP), CX;XORL	SI, SI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p64·Fn23600(SB)
+MOVQ	m+0(FP), AX
+MOVL	100(SP), BX;MOVL	120(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn25075(SB);MOVLQSX 16(SP), AX;MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn25077(SB)
+MOVQ	m+0(FP), AX
+MOVL	120(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);CALL Fn25084(SB);CALL Hp1(SB);JMP	a7;a4:;MOVL	172(SP), SI;MOVL	$1, (DX)(SI*1);MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p145·Fn23442(SB)
+MOVQ	m+0(FP), AX
+MOVL	120(SP), BX;MOVL	56(SP), CX;MOVL	$34041581, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn5244(SB);MOVLQSX 24(SP), AX;MOVL	AX, 108(SP)
+MOVQ	m+0(FP), AX
+MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn80(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVL	120(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn80(SB);MOVLQSX 16(SP), AX;MOVL	108(SP), SI;TESTL	SI, SI;JEQ	a5
+MOVQ	m+0(FP), AX
+MOVL	120(SP), BX;MOVL	$33805119, CX;MOVL	$166, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn25083(SB);MOVLQSX 24(SP), AX;MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn25077(SB)
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);CALL Fn25084(SB);CALL Hp1(SB);JMP	a6;a5:;MOVL	92(SP), CX
+MOVQ	m+0(FP), AX
+MOVL	CX, 64(AX);MOVL	128(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p170·Fn387(SB)
+MOVQ	m+0(FP), AX
+MOVL	132(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p173·Fn5196(SB);MOVL	80(SP), BX;ADDL	$180, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX;MOVL	80(SP), BX;ADDL	$168, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVL	136(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn5197(SB)
+MOVQ	m+0(FP), AX
+MOVL	140(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn5197(SB)
+MOVQ	m+0(FP), AX
+MOVL	144(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn5197(SB)
+MOVQ	m+0(FP), AX
+MOVL	148(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn5197(SB)
+MOVQ	m+0(FP), AX
+MOVL	152(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn5197(SB)
+MOVQ	m+0(FP), AX
+MOVL	156(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn5197(SB)
+MOVQ	m+0(FP), AX
+MOVL	160(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn5197(SB)
+MOVQ	m+0(FP), AX
+MOVL	164(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn5197(SB)
+MOVQ	m+0(FP), AX
+MOVL	168(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn5197(SB)
+MOVQ	m+0(FP), AX
+MOVL	80(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn5197(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(AX), BX;MOVL	BX, 96(SP);LEAL	-16(BX), CX;MOVL	CX, 64(SP);LEAL	-4(BX), DX;MOVL	DX, 172(SP);ADDQ	32(AX), DX;MOVL	CX, 64(AX);MOVL	124(SP), CX;MOVL	CX, (DX);ADDL	$-4, BX;MOVL	BX, 168(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p169·Fn5202(SB);MOVL	172(SP), CX
+MOVQ	m+0(FP), AX
+ADDQ	32(AX), CX;MOVL	64(SP), DX;MOVL	DX, 64(AX);MOVL	72(SP), DX;MOVL	DX, (CX);MOVL	168(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p169·Fn393(SB);MOVL	96(SP), CX
+MOVQ	m+0(FP), AX
+MOVL	CX, 64(AX);MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX;MOVL	104(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX)
+MOVL	l0+8(FP), AX
+MOVL AX, r0+32(FP)
+RET
+a6:;JMP	a6;a7:;JMP	a7
+
+TEXT ·Fn5313(SB), $120-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 52(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 84(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 80(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 76(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	80(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	52(SP), SI;MOVL	84(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	52(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	60(SP), CX;JMP	a6;a5:;MOVQ	DX, 104(SP);LEAL	32(CX), SI;MOVL	(DX)(SI*1), AX;ADDL	$28, CX;SUBL	(DX)(CX*1), AX;MOVL	$216, BX;MOVL AX, (SP);MOVL BX, 4(SP);CALL Hp0(SB);MOVLQSX 8(SP), AX;MOVL	52(SP), BX;LEAL	-20(BX), CX;MOVQ	104(SP), DX;MOVL	$0, (DX)(CX*1);LEAL	-28(BX), CX;MOVQ	$0, (DX)(CX*1);LEAL	-28(BX), CX;TESTL	AX, AX;JEQ	a6;MOVL	AX, 56(SP);MOVL	CX, 72(SP)
+MOVQ	m+0(FP), AX
+MOVL	CX, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	56(SP), DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB);MOVL	72(SP), CX;MOVL	52(SP), BX;a6:;MOVL	CX, 68(SP)
+MOVQ	m+0(FP), AX
+MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	52(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn5334(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	292(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn5338(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	300(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn5374(SB), $96-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 44(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 68(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 64(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 60(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	60(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	64(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	44(SP), SI;MOVL	68(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 80(SP);LEAL	-16(SI), BX;MOVL	BX, 52(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	68(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	52(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	52(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	80(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	80(SP), CX;MOVL	44(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVL	56(SP), CX;JMP	a6;a5:;ADDL	$32, CX;INCL	(DX)(CX*1);LEAL	-20(SI), CX;MOVL	$0, (DX)(CX*1);LEAL	-28(SI), CX;MOVQ	$0, (DX)(CX*1);LEAL	-28(SI), BX;MOVL	BX, 48(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVL	48(SP), CX;a6:;MOVQ	AX, 72(SP)
+MOVQ	m+0(FP), AX
+MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	44(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	72(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn5395(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 52(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	52(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	52(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	36(CX), R8;ADDQ	DX, R8;MOVWQSX	(R8), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 72(SP);MOVL	BX, 68(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	72(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVL	52(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	56(SP), BX;a6:;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	52(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn5403(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 52(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	52(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	52(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	38(CX), R8;ADDQ	DX, R8;MOVWQSX	(R8), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 72(SP);MOVL	BX, 68(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	72(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVL	52(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	56(SP), BX;a6:;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	52(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn5422(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;MOVL	CX, R8;MOVL	(DX)(R8*1), R8;ADDL	$88, R8;MOVBLZX	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;TESTL	R8, R8;JEQ	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn5427(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;MOVL	CX, R8;MOVL	(DX)(R8*1), R8;ADDL	$8, R8;MOVQ	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;TESTQ	R8, R8;JEQ	a6;MOVQ	R8, 88(SP);MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ	88(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn5428(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;MOVL	CX, R8;MOVL	(DX)(R8*1), R8;MOVQ	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;TESTQ	R8, R8;JEQ	a6;MOVQ	R8, 88(SP);MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ	88(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn5439(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;JMP	a6;a5:;MOVL	CX, R8;MOVL	(DX)(R8*1), R8;ADDL	$16, R8;MOVL	(DX)(R8*1), DI;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;a6:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn545(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	104(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn5475(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 76(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 72(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 68(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	72(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	48(SP), SI;MOVL	76(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), CX
+MOVL	52(SP), SI;JMP	a6;a5:;MOVQ	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23966(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	48(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (DX)(SI*1);MOVL	AX, DX;LEAL	-28(BX), SI;TESTQ	DX, DX;JEQ	a6;MOVL	SI, 64(SP);MOVQ	DX, 88(SP);MOVQ	CX, AX;MOVL	SI, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ	88(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), CX
+MOVL	48(SP), BX;MOVL	64(SP), SI;a6:;MOVL	SI, 60(SP);MOVQ	CX, AX;MOVL	SI, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn548(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	108(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn5491(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	40(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn5542(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	76(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn5543(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	68(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn5580(SB), $136-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 88(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 100(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 96(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 92(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	92(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	96(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	88(SP), SI;MOVL	100(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 112(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	100(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	112(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	88(SP), SI;a4:;TESTQ	CX, CX;JEQ	ad;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JNE	a5;XORL	BX, BX;JMP	ac;a5:;MOVL	R8, 84(SP);BTL	$0, R8;JCS	a6;XORL	BX, BX;JMP	a7;a6:;ADDL	$16, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23908(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;LEAL	1(AX), SI;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	84(SP), R8;MOVL	SI, BX;MOVL	88(SP), SI;a7:;BTL	$1, R8;JCC	a8;MOVL	BX, 80(SP);ADDL	$20, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23966(SB);MOVLQSX 16(SP), AX;MOVL	AX, CX;LEAQ	(CX)(CX*1), CX;LEAQ	1(CX), CX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;BSRQ	CX, CX;ADDQ	$-32, CX;NEGQ	CX;NEGL	CX;LEAL	(CX)(CX*8), CX;LEAL	352(CX), CX;SHRL	$6, CX;ADDL	AX, CX;MOVL	80(SP), DI;LEAL	(DI)(CX*1), BX;LEAL	1(BX), BX;MOVQ	DX, AX;MOVQ	112(SP), CX;MOVL	84(SP), R8;MOVQ	SI, DX;MOVL	88(SP), SI;a8:;BTL	$2, R8;JCC	a9;MOVL	BX, 76(SP);ADDL	$24, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p105·Fn23979(SB);MOVLQSX 16(SP), AX;MOVL	AX, CX;LEAQ	(CX)(CX*1), CX;LEAQ	1(CX), CX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;BSRQ	CX, CX;ADDQ	$-32, CX;NEGQ	CX;NEGL	CX;LEAL	(CX)(CX*8), CX;LEAL	352(CX), CX;SHRL	$6, CX;ADDL	AX, CX;MOVL	76(SP), DI;LEAL	(DI)(CX*1), BX;LEAL	1(BX), BX;MOVQ	DX, AX;MOVQ	112(SP), CX;MOVL	84(SP), R8;MOVQ	SI, DX;MOVL	88(SP), SI;a9:;BTL	$3, R8;JCC	aa;MOVL	BX, 72(SP);ADDL	$28, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p171·Fn23910(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	72(SP), SI;LEAL	(SI)(AX*1), BX;LEAL	1(BX), BX;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	88(SP), SI;MOVL	84(SP), R8;aa:;BTL	$4, R8;JCC	ab;LEAL	32(CX), R9;ADDQ	DX, R9;MOVLQSX	(R9), R9;BSRQ	R9, R9;MOVQ	$-1, R10;CMOVQEQ	R10, R9;ADDQ	$-63, R9;NEGQ	R9;NEGL	R9;LEAL	(R9)(R9*8), R9;LEAL	640(R9), R9;SHRL	$6, R9;LEAL	(BX)(R9*1), BX;LEAL	1(BX), BX;ab:;BTL	$5, R8;JCC	ac;LEAL	36(CX), R8;ADDQ	R8, DX;MOVLQSX	(DX), DX;BSRQ	DX, DX;MOVQ	$-1, R8;CMOVQEQ	R8, DX;ADDQ	$-63, DX;NEGQ	DX;NEGL	DX;LEAL	(DX)(DX*8), DX;LEAL	704(DX), DX;SHRL	$6, DX;ADDL	DX, BX;ac:;LEAL	12(CX), DI;MOVL	BX, DX;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	88(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	ae;MOVL	R8, 68(SP);MOVQ	SI, 104(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ	104(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	88(SP), BX;MOVL	68(SP), R8;JMP	ae;ad:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	56(SP), R8;ae:;MOVL	R8, 64(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 120(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	88(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	120(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn5593(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	32(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn5608(SB), $168-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 96(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 116(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 112(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 108(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	108(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	112(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	96(SP), SI;MOVL	116(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 128(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 104(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	116(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	104(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	104(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	128(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	128(SP), CX;MOVL	96(SP), SI;a4:;TESTQ	CX, CX;JEQ	ac;MOVQ	DX, 152(SP);LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;MOVL	R8, 92(SP);MOVL	R8, R9;ANDL	$552960, R8;MOVBLZX	Popcnt(SB), R10;TESTL	R10, R10;JEQ	a5;POPCNTL	R8, R8;JMP	a6;a5:;MOVL	R8, AX;MOVL AX, (SP);CALL ·gcasmBitsOnesCount32(SB);MOVQ 8(SP), AX;MOVQ	128(SP), CX;MOVQ	152(SP), DX;MOVL	96(SP), SI;MOVL	92(SP), R9;MOVBLZX	Popcnt(SB), R10;MOVQ	AX, R8
+MOVQ	m+0(FP), AX
+a6:;MOVL	R9, R11;ANDL	$495072, R9;TESTL	R10, R10;JEQ	a7;POPCNTL	R9, R9;JMP	a8;a7:;MOVQ	R8, 144(SP);MOVL	R9, AX;MOVL AX, (SP);CALL ·gcasmBitsOnesCount32(SB);MOVQ 8(SP), AX;MOVQ	128(SP), CX;MOVQ	152(SP), DX;MOVL	96(SP), SI;MOVQ	144(SP), R8;MOVL	92(SP), R11;MOVQ	AX, R9
+MOVQ	m+0(FP), AX
+a8:;LEAL	(R8)(R8*2), R8;LEAL	(R8)(R9*2), R8;TESTL	$543, R11;JEQ	ae;BTL	$0, R11;JCC	a9;MOVL	R8, 84(SP);LEAL	16(CX), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn31388(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVQ	128(SP), DI;LEAL	20(DI), SI;MOVL	84(SP), R8;ADDL	AX, R8;ADDL	(DX)(SI*1), R8;MOVQ	CX, AX;MOVQ	DI, CX;MOVL	96(SP), SI;MOVL	92(SP), R11;a9:;BTL	$1, R11;JCC	ag;LEAL	36(CX), R9;MOVL	(DX)(R9*1), R9;TESTL	R9, R9;JEQ	ag;LEAL	32(CX), R10;MOVL	(DX)(R10*1), R10;BTL	$0, R10;JCC	aa;ADDL	$7, R10;JMP	ab;aa:;LEAL	32(CX), R10;ab:;LEAL	(R8)(R9*2), R8;SHLL	$2, R9;JMP	al;ac:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 100(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	100(SP), AX;ad:;MOVL	AX, 60(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 136(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	96(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	136(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+ae:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	R8, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	96(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	af;MOVL	R8, 64(SP);MOVQ	SI, 120(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ	120(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	96(SP), BX;MOVL	64(SP), R8;af:;MOVL	R8, AX;JMP	ad;ag:;BTL	$2, R11;JCC	ah;MOVL	R8, 88(SP);ADDL	$44, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	88(SP), SI;LEAL	(SI)(AX*1), R8;LEAL	1(R8), R8;MOVQ	CX, AX;MOVQ	128(SP), CX;MOVL	96(SP), SI;MOVL	92(SP), R11;ah:;BTL	$3, R11;JCC	ai;MOVL	R8, 68(SP);ADDL	$48, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	68(SP), SI;LEAL	(SI)(AX*1), R8;LEAL	1(R8), R8;MOVQ	CX, AX;MOVQ	128(SP), CX;MOVL	96(SP), SI;MOVL	92(SP), R11;ai:;BTL	$4, R11;JCC	aj;LEAL	52(CX), R9;ADDQ	DX, R9;MOVLQSX	(R9), R9;BSRQ	R9, R9;MOVQ	$-1, R10;CMOVQEQ	R10, R9;ADDQ	$-63, R9;NEGQ	R9;NEGL	R9;LEAL	(R9)(R9*8), R9;LEAL	640(R9), R9;SHRL	$6, R9;LEAL	(R8)(R9*1), R8;LEAL	1(R8), R8;aj:;BTL	$9, R11;JCC	ae;LEAL	60(CX), R9;ADDQ	R9, DX;MOVLQSX	(DX), DX;BSRQ	DX, DX;MOVQ	$-1, R9;CMOVQEQ	R9, DX;ADDQ	$-63, DX;NEGQ	DX;NEGL	DX;LEAL	(DX)(DX*8), DX;LEAL	640(DX), DX;SHRL	$6, DX;LEAL	(R8)(DX*1), R8;LEAL	1(R8), R8;JMP	ae;ak:;MOVL	R8, 80(SP);MOVL	R10, 76(SP);MOVL	R9, 72(SP);MOVL	R10, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	80(SP), SI;LEAL	(AX)(SI*1), R8;MOVL	76(SP), R10;ADDL	$4, R10;MOVL	72(SP), R9;ADDL	$-4, R9;MOVQ	CX, AX;MOVQ	128(SP), CX;MOVL	96(SP), SI;MOVL	92(SP), R11;al:;TESTL	R9, R9;JNE	ak;JMP	ag
+
+TEXT ·Fn563(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	116(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn5674(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 76(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 72(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 68(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	72(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	48(SP), SI;MOVL	76(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), CX
+MOVL	52(SP), SI;JMP	a6;a5:;MOVQ	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p98·Fn24037(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	48(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (DX)(SI*1);MOVL	AX, DX;LEAL	-28(BX), SI;TESTQ	DX, DX;JEQ	a6;MOVL	SI, 64(SP);MOVQ	DX, 88(SP);MOVQ	CX, AX;MOVL	SI, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ	88(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), CX
+MOVL	48(SP), BX;MOVL	64(SP), SI;a6:;MOVL	SI, 60(SP);MOVQ	CX, AX;MOVL	SI, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn5694(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	72(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn5743(SB), $120-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 84(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 80(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 76(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	80(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	48(SP), SI;MOVL	84(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	BX, R9;JCC	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;MOVQ	DX, 104(SP);MOVL	CX, SI;MOVL	(DX)(SI*1), SI;MOVL	SI, 52(SP);ADDL	$4, CX;MOVL	(DX)(CX*1), AX;SUBL	SI, AX;MOVL	$40, BX;MOVL AX, (SP);MOVL BX, 4(SP);CALL Hp0(SB);MOVLQSX 8(SP), AX;MOVL	52(SP), CX;ADDL	$4, CX;MOVQ	104(SP), DX;XORL	BX, BX;JMP	a8;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;a6:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+a7:;INCL	BX;ADDL	$40, CX;a8:;CMPL	AX, BX;JEQ	a9;MOVL	CX, SI;MOVL	(DX)(SI*1), SI;MOVL	(DX)(SI*1), SI;ADDL	$104, SI;MOVBLZX	(DX)(SI*1), SI;CMPL	SI, $1;JNE	a7;JMP	aa;a9:;MOVL	$-1, BX;aa:;MOVL	48(SP), SI;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), DX;TESTL	BX, BX;JEQ	ab;MOVL	DX, 68(SP);MOVL	BX, 72(SP)
+MOVQ	m+0(FP), AX
+MOVL	DX, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	72(SP), DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB);MOVL	68(SP), DX;MOVL	48(SP), SI;ab:;MOVL	DX, AX;JMP	a6
+
+TEXT ·Fn5763(SB), $120-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 84(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 80(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 76(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	80(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	48(SP), SI;MOVL	84(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	BX, R9;JCC	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;MOVQ	DX, 104(SP);LEAL	4(CX), SI;MOVL	(DX)(SI*1), AX;MOVL	CX, CX;MOVL	(DX)(CX*1), CX;MOVL	CX, 52(SP);SUBL	CX, AX;MOVL	$40, BX;MOVL AX, (SP);MOVL BX, 4(SP);CALL Hp0(SB);MOVLQSX 8(SP), AX;LEAL	(AX)(AX*4), CX;MOVL	52(SP), DX;LEAL	(DX)(CX*8), CX;LEAL	-36(CX), CX;MOVQ	104(SP), DX;JMP	a8;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;a6:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+a7:;ADDL	$-40, CX;MOVL	R8, AX;a8:;TESTL	AX, AX;JLE	a9;MOVL	CX, SI;MOVL	(DX)(SI*1), SI;MOVL	(DX)(SI*1), SI;ADDL	$104, SI;MOVBLZX	(DX)(SI*1), SI;LEAL	-1(AX), R8;CMPL	SI, $1;JNE	a7;JMP	aa;a9:;MOVL	$-1, R8;aa:;MOVL	48(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (DX)(SI*1);LEAL	-28(BX), DX;TESTL	R8, R8;JEQ	ab;MOVL	DX, 68(SP);MOVL	R8, 72(SP)
+MOVQ	m+0(FP), AX
+MOVL	DX, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	72(SP), DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB);MOVL	68(SP), DX;MOVL	48(SP), BX;ab:;MOVL	DX, AX;JMP	a6
+
+TEXT ·Fn5766(SB), $120-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 52(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 84(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 80(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 76(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	80(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	52(SP), SI;MOVL	84(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 96(SP);CMPL	R9, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	52(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	60(SP), CX;JMP	a6;a5:;MOVQ	DX, 104(SP);LEAL	4(CX), SI;MOVL	(DX)(SI*1), AX;MOVL	CX, CX;SUBL	(DX)(CX*1), AX;MOVL	$40, BX;MOVL AX, (SP);MOVL BX, 4(SP);CALL Hp0(SB);MOVLQSX 8(SP), AX;MOVQ	96(SP), CX;LEAL	56(CX), DX;MOVQ	104(SP), SI;MOVL	(SI)(DX*1), DX;ADDL	$52, CX;ADDL	(SI)(CX*1), DX;SUBL	DX, AX;MOVL	52(SP), BX;LEAL	-20(BX), CX;MOVL	$0, (SI)(CX*1);LEAL	-28(BX), CX;MOVQ	$0, (SI)(CX*1);LEAL	-28(BX), CX;TESTL	AX, AX;JEQ	a6;MOVL	AX, 56(SP);MOVL	CX, 72(SP)
+MOVQ	m+0(FP), AX
+MOVL	CX, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	56(SP), DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB);MOVL	72(SP), CX;MOVL	52(SP), BX;a6:;MOVL	CX, 68(SP)
+MOVQ	m+0(FP), AX
+MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	52(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn5811(SB), $152-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 96(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 108(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 104(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 100(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	100(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	104(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	96(SP), SI;MOVL	108(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 120(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	108(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	120(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	96(SP), SI;a4:;TESTQ	CX, CX;JEQ	a9;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;MOVL	R8, 92(SP);MOVL	R8, R9;ANDL	$248, R8;MOVBLZX	Popcnt(SB), R10;TESTL	R10, R10;JEQ	a5;POPCNTL	R8, R8;JMP	a6;a5:;MOVQ	DX, 136(SP);MOVL	R8, AX;MOVL AX, (SP);CALL ·gcasmBitsOnesCount32(SB);MOVQ 8(SP), AX;MOVQ	120(SP), CX;MOVQ	136(SP), DX;MOVL	96(SP), SI;MOVL	92(SP), R9;MOVQ	AX, R8
+MOVQ	m+0(FP), AX
+a6:;LEAL	(R8)(R8*1), R10;TESTL	$7, R9;JEQ	ab;BTL	$0, R9;JCC	ad;LEAL	16(CX), R10;MOVL	(DX)(R10*1), R10;BTL	$0, R10;JCC	a7;ADDL	$7, R10;JMP	a8;a7:;LEAL	16(CX), R10;a8:;LEAL	20(CX), R11;MOVL	(DX)(R11*1), R11;LEAL	(R11)(R8*2), R8;SHLL	$2, R11;JMP	ag;a9:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;aa:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 128(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	96(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	128(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+ab:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	R10, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	96(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	ac;MOVL	R8, 68(SP);MOVQ	SI, 112(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ	112(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	96(SP), BX;MOVL	68(SP), R8;ac:;MOVL	R8, AX;JMP	aa;ad:;BTL	$1, R9;JCC	ae;MOVL	R10, 76(SP);LEAL	28(CX), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn31388(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVQ	120(SP), DI;LEAL	32(DI), SI;MOVL	76(SP), R8;LEAL	(R8)(AX*1), R10;ADDL	(DX)(SI*1), R10;MOVQ	CX, AX;MOVQ	DI, CX;MOVL	96(SP), SI;MOVL	92(SP), R9;ae:;BTL	$2, R9;JCC	ab;MOVL	R10, 72(SP);ADDL	$44, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL ·Fn23995(SB);MOVLQSX 16(SP), AX;MOVL	AX, CX;LEAQ	(CX)(CX*1), CX;LEAQ	1(CX), CX;BSRQ	CX, CX;ADDQ	$-32, CX;NEGQ	CX;NEGL	CX;LEAL	(CX)(CX*8), CX;LEAL	352(CX), CX;SHRL	$6, CX;ADDL	AX, CX;MOVL	72(SP), DX;LEAL	(DX)(CX*1), R10;LEAL	1(R10), R10
+MOVQ	m+0(FP), AX
+MOVQ	120(SP), CX;MOVL	96(SP), SI;JMP	ab;af:;MOVL	R8, 88(SP);MOVL	R10, 84(SP);MOVL	R11, 80(SP);MOVL	R10, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p171·Fn24007(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	88(SP), SI;LEAL	(SI)(AX*1), R8;MOVL	84(SP), R10;ADDL	$4, R10;MOVL	80(SP), R11;ADDL	$-4, R11;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	96(SP), SI;MOVL	92(SP), R9;ag:;TESTL	R11, R11;JNE	af;MOVL	R8, R10;JMP	ad
+
+TEXT ·Fn5852(SB), $144-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 96(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 108(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 104(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 100(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	100(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	104(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	96(SP), SI;MOVL	108(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 120(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	108(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	120(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	96(SP), SI;a4:;TESTQ	CX, CX;JEQ	a9;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JEQ	a8;MOVL	R8, 92(SP);BTL	$0, R8;JCC	a7;LEAL	16(CX), R9;MOVL	(DX)(R9*1), R9;BTL	$0, R9;JCC	a5;ADDL	$7, R9;JMP	a6;a5:;LEAL	16(CX), R9;a6:;LEAL	20(CX), R10;MOVL	(DX)(R10*1), R10;MOVL	R10, R11;SHLL	$2, R10;JMP	ai;a7:;XORL	BX, BX;JMP	ad;a8:;XORL	DX, DX;JMP	ab;a9:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;aa:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 128(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	96(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	128(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+ab:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	96(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	ac;MOVL	R8, 68(SP);MOVQ	SI, 112(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ	112(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	96(SP), BX;MOVL	68(SP), R8;ac:;MOVL	R8, AX;JMP	aa;ad:;BTL	$1, R8;JCC	ae;MOVL	BX, 76(SP);ADDL	$28, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23980(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;LEAL	(SI)(AX*1), BX;LEAL	1(BX), BX;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	96(SP), SI;MOVL	92(SP), R8;ae:;BTL	$2, R8;JCC	af;MOVL	BX, 72(SP);ADDL	$32, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p146·Fn24006(SB);MOVLQSX 16(SP), AX;MOVL	AX, CX;LEAQ	(CX)(CX*1), CX;LEAQ	1(CX), CX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;BSRQ	CX, CX;ADDQ	$-32, CX;NEGQ	CX;NEGL	CX;LEAL	(CX)(CX*8), CX;LEAL	352(CX), CX;SHRL	$6, CX;ADDL	AX, CX;MOVL	72(SP), DI;LEAL	(DI)(CX*1), BX;LEAL	1(BX), BX;MOVQ	DX, AX;MOVQ	120(SP), CX;MOVL	92(SP), R8;MOVQ	SI, DX;MOVL	96(SP), SI;af:;BTL	$3, R8;JCC	ag;LEAL	40(CX), R8;MOVQ	(DX)(R8*1), DX;BSRQ	DX, DX;MOVQ	$-1, R8;CMOVQEQ	R8, DX;ADDQ	$-63, DX;NEGQ	DX;NEGL	DX;LEAL	(DX)(DX*8), DX;LEAL	704(DX), DX;SHRL	$6, DX;ADDL	DX, BX;ag:;MOVL	BX, DX;JMP	ab;ah:;MOVL	R11, 88(SP);MOVL	R9, 84(SP);MOVL	R10, 80(SP);MOVL	R9, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23980(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	88(SP), SI;LEAL	(SI)(AX*1), R11;MOVL	84(SP), R9;ADDL	$4, R9;MOVL	80(SP), R10;ADDL	$-4, R10;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	96(SP), SI;MOVL	92(SP), R8;ai:;TESTL	R10, R10;JNE	ah;MOVL	R11, BX;JMP	ad
+
+TEXT ·Fn5887(SB), $152-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 96(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 108(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 104(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 100(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	100(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	104(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	96(SP), SI;MOVL	108(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 120(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	108(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	120(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	96(SP), SI;a4:;TESTQ	CX, CX;JEQ	a9;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;MOVL	R8, 92(SP);MOVL	R8, R9;ANDL	$24, R8;MOVBLZX	Popcnt(SB), R10;TESTL	R10, R10;JEQ	a5;POPCNTL	R8, R8;JMP	a6;a5:;MOVQ	DX, 136(SP);MOVL	R8, AX;MOVL AX, (SP);CALL ·gcasmBitsOnesCount32(SB);MOVQ 8(SP), AX;MOVQ	120(SP), CX;MOVQ	136(SP), DX;MOVL	96(SP), SI;MOVL	92(SP), R9;MOVQ	AX, R8
+MOVQ	m+0(FP), AX
+a6:;LEAL	(R8)(R8*1), R10;TESTL	$7, R9;JEQ	ab;BTL	$0, R9;JCC	ad;LEAL	20(CX), R11;MOVL	(DX)(R11*1), R11;TESTL	R11, R11;JEQ	ad;LEAL	16(CX), R10;MOVL	(DX)(R10*1), R10;BTL	$0, R10;JCC	a7;ADDL	$7, R10;JMP	a8;a7:;LEAL	16(CX), R10;a8:;LEAL	(R11)(R8*2), R8;SHLL	$2, R11;JMP	ag;a9:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	60(SP), AX;aa:;MOVL	AX, 68(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 128(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	96(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	128(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+ab:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	R10, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	96(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	ac;MOVL	R8, 72(SP);MOVQ	SI, 112(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ	112(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	96(SP), BX;MOVL	72(SP), R8;ac:;MOVL	R8, AX;JMP	aa;ad:;BTL	$1, R9;JCC	ae;MOVL	R10, 88(SP);ADDL	$28, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	88(SP), SI;LEAL	(SI)(AX*1), R10;LEAL	1(R10), R10;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	96(SP), SI;MOVL	92(SP), R9;ae:;BTL	$2, R9;JCC	ab;LEAL	32(CX), R8;ADDQ	R8, DX;MOVLQSX	(DX), DX;BSRQ	DX, DX;MOVQ	$-1, R8;CMOVQEQ	R8, DX;ADDQ	$-63, DX;NEGQ	DX;NEGL	DX;LEAL	(DX)(DX*8), DX;LEAL	640(DX), DX;SHRL	$6, DX;LEAL	(R10)(DX*1), R10;LEAL	1(R10), R10;JMP	ab;af:;MOVL	R8, 84(SP);MOVL	R10, 80(SP);MOVL	R11, 76(SP);MOVL	R10, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	84(SP), SI;LEAL	(SI)(AX*1), R8;MOVL	80(SP), R10;ADDL	$4, R10;MOVL	76(SP), R11;ADDL	$-4, R11;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	96(SP), SI;MOVL	92(SP), R9;ag:;TESTL	R11, R11;JNE	af;MOVL	R8, R10;JMP	ad
+
+TEXT ·Fn590(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	92(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn5906(SB), $144-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 96(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 108(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 104(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 100(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	100(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	104(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	96(SP), SI;MOVL	108(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 120(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	108(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	120(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	96(SP), SI;a4:;TESTQ	CX, CX;JEQ	ab;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JEQ	aa;MOVL	R8, 92(SP);BTL	$0, R8;JCS	a5;XORL	BX, BX;JMP	a6;a5:;LEAL	16(CX), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn31388(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVQ	120(SP), DI;LEAL	20(DI), SI;ADDL	(DX)(SI*1), AX;MOVQ	DI, CX;MOVL	96(SP), SI;MOVL	92(SP), R8;MOVL	AX, BX
+MOVQ	m+0(FP), AX
+a6:;BTL	$1, R8;JCC	a7;MOVL	BX, 88(SP);LEAL	32(CX), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn31388(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVQ	120(SP), DI;LEAL	36(DI), SI;MOVL	88(SP), R8;LEAL	(R8)(AX*1), BX;ADDL	(DX)(SI*1), BX;MOVQ	CX, AX;MOVQ	DI, CX;MOVL	96(SP), SI;MOVL	92(SP), R8;a7:;BTL	$2, R8;JCC	af;LEAL	48(CX), R9;MOVL	(DX)(R9*1), R9;BTL	$0, R9;JCC	a8;ADDL	$7, R9;JMP	a9;a8:;LEAL	48(CX), R9;a9:;LEAL	52(CX), R10;MOVL	(DX)(R10*1), R10;LEAL	(BX)(R10*1), R11;SHLL	$2, R10;JMP	ai;aa:;XORL	DX, DX;JMP	ad;ab:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;ac:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 128(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	96(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	128(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+ad:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	96(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	ae;MOVL	R8, 68(SP);MOVQ	SI, 112(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ	112(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	96(SP), BX;MOVL	68(SP), R8;ae:;MOVL	R8, AX;JMP	ac;af:;BTL	$3, R8;JCC	ag;MOVL	BX, 72(SP);ADDL	$60, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p171·Fn26056(SB);MOVLQSX 16(SP), AX;MOVL	72(SP), CX;LEAL	(CX)(AX*1), BX;LEAL	1(BX), BX
+MOVQ	m+0(FP), AX
+MOVQ	120(SP), CX;MOVL	96(SP), SI;ag:;MOVL	BX, DX;JMP	ad;ah:;MOVL	R11, 84(SP);MOVL	R9, 80(SP);MOVL	R10, 76(SP);MOVL	R9, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p167·Fn26062(SB);MOVLQSX 16(SP), AX;MOVL	AX, CX;LEAQ	(CX)(CX*1), CX;LEAQ	1(CX), CX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	80(SP), R9;ADDL	$4, R9;MOVL	76(SP), R10;ADDL	$-4, R10;BSRQ	CX, CX;ADDQ	$-32, CX;NEGQ	CX;NEGL	CX;LEAL	(CX)(CX*8), CX;LEAL	352(CX), CX;SHRL	$6, CX;ADDL	AX, CX;MOVL	84(SP), DI;LEAL	(CX)(DI*1), R11;MOVQ	DX, AX;MOVQ	120(SP), CX;MOVL	92(SP), R8;MOVQ	SI, DX;MOVL	96(SP), SI;ai:;TESTL	R10, R10;JNE	ah;MOVL	R11, BX;JMP	af
+
+TEXT ·Fn5945(SB), $128-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 92(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 88(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 84(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	84(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	88(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	92(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 112(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	92(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	112(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a9;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JNE	a5;XORL	BX, BX;JMP	a8;a5:;BTL	$0, R8;JCS	a6;XORL	BX, BX;JMP	a7;a6:;MOVL	R8, 80(SP);ADDL	$16, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;LEAL	1(AX), SI;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	80(SP), R8;MOVL	SI, BX;MOVL	56(SP), SI;a7:;BTL	$1, R8;JCC	a8;MOVL	BX, 76(SP);ADDL	$20, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p171·Fn40784(SB);MOVLQSX 16(SP), AX;MOVL	76(SP), CX;LEAL	(CX)(AX*1), BX;LEAL	1(BX), BX
+MOVQ	m+0(FP), AX
+MOVQ	112(SP), CX;MOVL	56(SP), SI;a8:;LEAL	12(CX), DI;MOVL	BX, DX;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	56(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	aa;MOVL	R8, 72(SP);MOVQ	SI, 104(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ	104(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	56(SP), BX;MOVL	72(SP), R8;JMP	aa;a9:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	60(SP), R8;aa:;MOVL	R8, 68(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 96(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	96(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn5980(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	12(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $1;JNE	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn5982(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	12(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn5989(SB), $160-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 100(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 124(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 120(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 116(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	116(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	120(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	100(SP), SI;MOVL	124(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 128(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 108(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	124(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	108(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	108(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	128(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	128(SP), CX;MOVL	100(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;MOVL	R8, R9;SHRL	$3, R8;ANDL	$2, R8;TESTL	$15, R9;JEQ	a9;MOVL	R9, 112(SP);BTL	$0, R9;JCC	ad;LEAL	16(CX), R10;MOVL	(DX)(R10*1), R10;BTL	$0, R10;JCC	a5;ADDL	$7, R10;JMP	a6;a5:;LEAL	16(CX), R10;a6:;LEAL	20(CX), R11;MOVL	(DX)(R11*1), R11;ADDL	R11, R8;SHLL	$2, R11;JMP	ac;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 104(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	104(SP), AX;a8:;MOVL	AX, 56(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 136(SP)
+MOVQ	m+0(FP), AX
+MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	100(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	136(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+a9:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	R8, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	100(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	aa;MOVL	R8, 60(SP);MOVQ	SI, 144(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ	144(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	100(SP), BX;MOVL	60(SP), R8;aa:;MOVL	R8, AX;JMP	a8;ab:;MOVL	R8, 92(SP);MOVL	R10, 96(SP);MOVL	R11, 88(SP);MOVL	R10, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p66·Fn26117(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	92(SP), SI;LEAL	(SI)(AX*1), R8;MOVL	96(SP), R10;ADDL	$4, R10;MOVL	88(SP), R11;ADDL	$-4, R11;MOVQ	CX, AX;MOVQ	128(SP), CX;MOVL	100(SP), SI;MOVL	112(SP), R9;ac:;TESTL	R11, R11;JNE	ab;ad:;BTL	$1, R9;JCC	ai;LEAL	32(CX), R10;MOVL	(DX)(R10*1), R10;TESTL	R10, R10;JEQ	ai;LEAL	28(CX), R11;MOVL	(DX)(R11*1), R11;BTL	$0, R11;JCC	ae;ADDL	$7, R11;JMP	af;ae:;LEAL	28(CX), R11;af:;ADDL	R10, R8;SHLL	$2, R10;JMP	ah;ag:;MOVL	R8, 80(SP);MOVL	R11, 84(SP);MOVL	R10, 76(SP);MOVL	R11, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	80(SP), SI;LEAL	(SI)(AX*1), R8;MOVL	84(SP), R11;ADDL	$4, R11;MOVL	76(SP), R10;ADDL	$-4, R10;MOVQ	CX, AX;MOVQ	128(SP), CX;MOVL	100(SP), SI;MOVL	112(SP), R9;ah:;TESTL	R10, R10;JNE	ag;ai:;BTL	$2, R9;JCC	al;LEAL	44(CX), R10;MOVL	(DX)(R10*1), R10;TESTL	R10, R10;JEQ	al;LEAL	40(CX), R11;MOVL	(DX)(R11*1), R11;BTL	$0, R11;JCC	aj;ADDL	$7, R11;JMP	ak;aj:;LEAL	40(CX), R11;ak:;ADDL	R10, R8;SHLL	$2, R10;JMP	an;al:;BTL	$3, R9;JCC	a9;LEAL	52(CX), R9;ADDQ	R9, DX;MOVLQSX	(DX), DX;BSRQ	DX, DX;MOVQ	$-1, R9;CMOVQEQ	R9, DX;ADDQ	$-63, DX;NEGQ	DX;NEGL	DX;LEAL	(DX)(DX*8), DX;LEAL	640(DX), DX;SHRL	$6, DX;LEAL	(R8)(DX*1), R8;LEAL	1(R8), R8;JMP	a9;am:;MOVL	R8, 68(SP);MOVL	R11, 72(SP);MOVL	R10, 64(SP);MOVL	R11, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	68(SP), SI;LEAL	(SI)(AX*1), R8;MOVL	72(SP), R11;ADDL	$4, R11;MOVL	64(SP), R10;ADDL	$-4, R10;MOVQ	CX, AX;MOVQ	128(SP), CX;MOVL	100(SP), SI;MOVL	112(SP), R9;an:;TESTL	R10, R10;JNE	am;JMP	al
+
+TEXT ·Fn6025(SB), $128-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 92(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 88(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 84(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	84(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	88(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	92(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 112(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	92(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	112(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a9;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JNE	a5;XORL	BX, BX;JMP	a8;a5:;BTL	$0, R8;JCS	a6;XORL	BX, BX;JMP	a7;a6:;MOVL	R8, 80(SP);ADDL	$16, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn44538(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;LEAL	1(AX), SI;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	80(SP), R8;MOVL	SI, BX;MOVL	56(SP), SI;a7:;BTL	$1, R8;JCC	a8;MOVL	BX, 76(SP);ADDL	$20, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn44538(SB);MOVLQSX 16(SP), AX;MOVL	76(SP), CX;LEAL	(CX)(AX*1), BX;LEAL	1(BX), BX
+MOVQ	m+0(FP), AX
+MOVQ	112(SP), CX;MOVL	56(SP), SI;a8:;LEAL	12(CX), DI;MOVL	BX, DX;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	56(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	aa;MOVL	R8, 72(SP);MOVQ	SI, 104(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ	104(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	56(SP), BX;MOVL	72(SP), R8;JMP	aa;a9:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	60(SP), R8;aa:;MOVL	R8, 68(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 96(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	96(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn6057(SB), $120-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 104(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	104(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	104(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a9;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JNE	a5;XORL	R9, R9;JMP	a8;a5:;BTL	$0, R8;JCC	a6;LEAL	16(CX), R9;MOVQ	(DX)(R9*1), R9;BSRQ	R9, R9;MOVQ	$-1, R10;CMOVQEQ	R10, R9;ADDQ	$-63, R9;NEGQ	R9;NEGL	R9;LEAL	(R9)(R9*8), R9;LEAL	704(R9), R9;SHRL	$6, R9;JMP	a7;a6:;XORL	R9, R9;a7:;BTL	$1, R8;JCC	a8;LEAL	24(CX), R8;MOVQ	(DX)(R8*1), DX;BSRQ	DX, DX;MOVQ	$-1, R8;CMOVQEQ	R8, DX;ADDQ	$-63, DX;NEGQ	DX;NEGL	DX;LEAL	(DX)(DX*8), DX;LEAL	704(DX), DX;SHRL	$6, DX;ADDL	DX, R9;a8:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	R9, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	56(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	aa;MOVL	R8, 72(SP);MOVQ	SI, 96(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ	96(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	56(SP), BX;MOVL	72(SP), R8;JMP	aa;a9:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	60(SP), R8;aa:;MOVL	R8, 68(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn6078(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a6;MOVL	CX, R8;MOVL	(DX)(R8*1), BX;LEAL	32(BX), R8;MOVL	(DX)(R8*1), R9;TESTL	R9, R9;JNE	a5;MOVL	R8, 76(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn19768(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;MOVL	AX, (DX)(SI*1);MOVL	48(SP), SI;MOVL	AX, R9;MOVQ	CX, AX;a5:;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);MOVL	R9, DX;LEAL	-28(SI), BX;TESTQ	DX, DX;JEQ	a7;MOVL	BX, 64(SP);MOVQ	DX, 88(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ	88(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a7;a6:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a7:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn6080(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a6;MOVL	CX, R8;MOVL	(DX)(R8*1), BX;LEAL	36(BX), R8;MOVL	(DX)(R8*1), R9;TESTL	R9, R9;JNE	a5;MOVL	R8, 76(SP);ADDL	$8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn19768(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;MOVL	AX, (DX)(SI*1);MOVL	48(SP), SI;MOVL	AX, R9;MOVQ	CX, AX;a5:;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);MOVL	R9, DX;LEAL	-28(SI), BX;TESTQ	DX, DX;JEQ	a7;MOVL	BX, 64(SP);MOVQ	DX, 88(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ	88(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a7;a6:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a7:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn6090(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(SI)(DX*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;MOVL	CX, R8;MOVL	(DX)(R8*1), R8;ADDL	$4, R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;TESTL	R8, R8;JNE	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn6091(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;MOVL	CX, R8;MOVL	(DX)(R8*1), R8;ADDL	$4, R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;TESTQ	R8, R8;JEQ	a6;MOVQ	R8, 96(SP);MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ	96(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn6092(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;MOVL	CX, R8;MOVL	(DX)(R8*1), R8;ADDL	$12, R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;TESTQ	R8, R8;JEQ	a6;MOVQ	R8, 96(SP);MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ	96(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn6094(SB), $88-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVLQSX l2+16(FP), DI
+MOVLQSX l3+20(FP), SI
+MOVQ	32(AX), DX;MOVL	64(AX), R8;LEAL	-16(R8), R9;MOVL	R9, 64(AX);LEAL	4(CX), R9;MOVL	(R9)(DX*1), R9;LEAL	11(CX), R10;ADDQ	DX, R10;MOVBQSX	(R10), R10;TESTL	R10, R10;MOVL	R10, R11;CMOVLLT	R9, R10;CMPL	DI, R10;JHI	a4;SUBL	DI, R10;CMPL	SI, R10;CMOVLHI	R10, SI;CMPL	SI, $2147483639;JCS	a0;MOVL	$33734617, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p170·Fn45236(SB);CALL Hp1(SB);JMP	a6;a0:
+MOVQ	AX, m+0(FP)
+MOVL	R8, 52(SP);MOVL	SI, 64(SP);MOVL	CX, R9;MOVL	(R9)(DX*1), R9;CMPL	SI, $10;JHI	a1;LEAL	11(BX), R10;MOVB	SIB, (DX)(R10*1);JMP	a2;a1:
+MOVL	BX, l0+8(FP)
+MOVL	CX, l1+12(FP)
+MOVL	DI, l2+16(FP)
+MOVL	R9, 48(SP);MOVL	R11, 68(SP);MOVL	SI, BX;ANDL	$2147483640, BX;MOVL	BX, 56(SP);ADDL	$8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX
+MOVL	l0+8(FP), SI
+LEAL	8(SI), DI;MOVL	56(SP), R8;ADDL	$-2147483640, R8;MOVL	R8, (DX)(DI*1);LEAL	4(SI), DI;MOVL	64(SP), R8;MOVL	R8, (DX)(DI*1);MOVL	SI, SI;MOVL	AX, (DX)(SI*1)
+MOVL	l1+12(FP), CX
+MOVL	R8, SI
+MOVL	l2+16(FP), DI
+MOVL	52(SP), R8;MOVL	48(SP), R9;MOVL	68(SP), R11;MOVL	AX, BX
+MOVQ	m+0(FP), AX
+a2:;TESTL	SI, SI;JEQ	a3;MOVL	BX, 60(SP);MOVQ	DX, 72(SP);TESTL	R11, R11;CMOVLLT	R9, CX;ADDL	DI, CX;MOVL	SI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Hp2(SB)
+MOVQ	m+0(FP), AX
+MOVQ	72(SP), DX;MOVL	60(SP), BX;MOVL	64(SP), SI;MOVL	52(SP), R8;a3:;LEAL	(BX)(SI*1), CX;MOVL	CX, CX;MOVB	$0, (DX)(CX*1);MOVL	R8, 64(AX)
+RET
+a4:;LEAL	-32(R8), CX;MOVL	CX, 64(AX);MOVL	CX, SI;MOVL	$33734617, (DX)(SI*1);MOVL	$34219402, BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p161·Fn45253(SB);CALL Hp1(SB);a5:;XCHGL	AX, AX;JMP	a5;a6:;JMP	a6
+
+TEXT ·Fn6138(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 76(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 72(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 68(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	72(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	48(SP), SI;MOVL	76(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), CX
+MOVL	52(SP), SI;JMP	a6;a5:;MOVQ	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23712(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;LEAL	60(AX), SI;MOVL	(SI)(DX*1), SI;LEAL	56(AX), DI;MOVL	48(SP), BX;LEAL	-20(BX), R8;LEAL	-28(BX), R9;SUBL	(DX)(DI*1), SI;MOVL	$0, (DX)(R8*1);MOVQ	$0, (DX)(R9*1);SARL	$3, SI;MOVL	SI, DX;LEAL	-28(BX), SI;TESTQ	DX, DX;JEQ	a6;MOVL	SI, 64(SP);MOVQ	DX, 88(SP);MOVQ	CX, AX;MOVL	SI, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ	88(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), CX
+MOVL	48(SP), BX;MOVL	64(SP), SI;a6:;MOVL	SI, 60(SP);MOVQ	CX, AX;MOVL	SI, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn6144(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	5(CX), R8;MOVBLZX	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;BTL	$0, R8;JCC	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn6177(SB), $96-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 44(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 68(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 64(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 60(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	60(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	64(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	44(SP), SI;MOVL	68(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 80(SP);LEAL	-16(SI), BX;MOVL	BX, 52(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	68(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	52(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	52(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	80(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	80(SP), CX;MOVL	44(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVL	56(SP), CX;JMP	a6;a5:;ADDL	$5, CX;MOVBLZX	(DX)(CX*1), DI;ORL	$4, DI;MOVB	DIB, (DX)(CX*1);LEAL	-20(SI), CX;MOVL	$0, (DX)(CX*1);LEAL	-28(SI), CX;MOVQ	$0, (DX)(CX*1);LEAL	-28(SI), BX;MOVL	BX, 48(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVL	48(SP), CX;a6:;MOVQ	AX, 72(SP)
+MOVQ	m+0(FP), AX
+MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	44(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	72(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn6184(SB), $144-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 96(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 108(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 104(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 100(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	100(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	104(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	96(SP), SI;MOVL	108(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 120(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	108(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	120(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	96(SP), SI;a4:;TESTQ	CX, CX;JEQ	a9;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JEQ	a8;MOVL	R8, 92(SP);BTL	$0, R8;JCC	a7;LEAL	16(CX), R9;MOVL	(DX)(R9*1), R9;BTL	$0, R9;JCC	a5;ADDL	$7, R9;JMP	a6;a5:;LEAL	16(CX), R9;a6:;LEAL	20(CX), R10;MOVL	(DX)(R10*1), R10;MOVL	R10, R11;SHLL	$2, R10;JMP	ah;a7:;XORL	BX, BX;JMP	ad;a8:;XORL	DX, DX;JMP	ab;a9:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	60(SP), AX;aa:;MOVL	AX, 68(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 128(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	96(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	128(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+ab:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	96(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	ac;MOVL	R8, 72(SP);MOVQ	SI, 112(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ	112(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	96(SP), BX;MOVL	72(SP), R8;ac:;MOVL	R8, AX;JMP	aa;ad:;BTL	$1, R8;JCC	ae;MOVL	BX, 76(SP);ADDL	$28, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;LEAL	(SI)(AX*1), BX;LEAL	1(BX), BX;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	96(SP), SI;MOVL	92(SP), R8;ae:;BTL	$2, R8;JCC	af;LEAL	32(CX), R8;ADDQ	R8, DX;MOVLQSX	(DX), DX;BSRQ	DX, DX;MOVQ	$-1, R8;CMOVQEQ	R8, DX;ADDQ	$-63, DX;NEGQ	DX;NEGL	DX;LEAL	(DX)(DX*8), DX;LEAL	704(DX), DX;SHRL	$6, DX;ADDL	DX, BX;af:;MOVL	BX, DX;JMP	ab;ag:;MOVL	R11, 88(SP);MOVL	R9, 84(SP);MOVL	R10, 80(SP);MOVL	R9, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23293(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	88(SP), SI;LEAL	(SI)(AX*1), R11;MOVL	84(SP), R9;ADDL	$4, R9;MOVL	80(SP), R10;ADDL	$-4, R10;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	96(SP), SI;MOVL	92(SP), R8;ah:;TESTL	R10, R10;JNE	ag;MOVL	R11, BX;JMP	ad
+
+TEXT ·Fn620(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	132(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn6214(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	12(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);ANDL	$1023, R8;LEAL	-28(SI), BX;TESTQ	R8, R8;JEQ	a6;MOVL	BX, 64(SP);MOVQ	R8, 88(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ	88(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn6230(SB), $120-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), R8;MOVL	R8, 56(SP);LEAL	-32(R8), R9;MOVL	R9, 64(AX);LEAL	-8(R8), R9;MOVL	R9, 84(SP);MOVQ	$0, (DX)(R9*1);LEAL	-16(R8), R10;MOVL	R10, 80(SP);MOVL	BX, (DX)(R10*1);LEAL	(CX)(BX*1), R11;LEAL	-12(R8), R12;MOVL	R12, 76(SP);MOVL	R11, (DX)(R12*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R12;MOVL	(DX)(R12*1), R11;MOVL	80(SP), R10;MOVL	(DX)(R10*1), BX;MOVL	56(SP), R8;MOVL	84(SP), R9;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R11, BX;JLS	a4;MOVQ	CX, 104(SP);LEAL	-16(R8), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	104(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	104(SP), CX;MOVL	56(SP), R8;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(R8), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(R8), SI;MOVQ	$0, (DX)(SI*1);LEAL	-28(R8), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	60(SP), R9;JMP	a6;a5:;MOVQ	CX, BX;MOVL	$33562125, CX;MOVL	$612, DI;MOVL	$2, SI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn46858(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), R8;MOVL	56(SP), BX;LEAL	-20(BX), R9;MOVL	$0, (R8)(R9*1);LEAL	-28(BX), R9;MOVQ	$0, (R8)(R9*1);MOVL	AX, R8;LEAL	-28(BX), R9;TESTQ	R8, R8;JEQ	a6;MOVL	R9, 72(SP);MOVQ	R8, 96(SP);MOVQ	DX, AX;MOVL	R9, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ	96(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	56(SP), BX;MOVL	72(SP), R9;a6:;MOVL	R9, 68(SP);MOVQ	DX, AX;MOVL	R9, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn6232(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 52(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 84(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 80(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 76(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	80(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	52(SP), SI;MOVL	84(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	52(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	56(SP), SI;JMP	a7;a5:;MOVL	CX, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p144·Fn24625(SB);MOVSD 16(SP), X0
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), CX;MOVL	52(SP), BX;LEAL	-20(BX), DX;MOVL	$0, (CX)(DX*1);LEAL	-28(BX), DX;MOVQ	$0, (CX)(DX*1);MOVL	64(AX), DX;LEAL	-16(DX), SI;MOVL	SI, 64(AX);LEAL	-8(DX), SI;MOVSD	X0, (CX)(SI*1);MOVQ	X0, CX;LEAL	-28(BX), SI;TESTQ	CX, CX;JEQ	a6;MOVL	SI, 68(SP);MOVL	DX, 72(SP);MOVL	SI, BX;MOVL	$1, CX;MOVL	CX, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	72(SP), CX;ADDL	$-8, CX
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVL	$8, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn101(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), DX;MOVL	52(SP), BX;MOVL	68(SP), SI;a6:;MOVL	DX, 64(AX);a7:;MOVL	SI, 64(SP);MOVL	SI, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	52(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn6235(SB), $120-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), R8;MOVL	R8, 56(SP);LEAL	-32(R8), R9;MOVL	R9, 64(AX);LEAL	-8(R8), R9;MOVL	R9, 84(SP);MOVQ	$0, (DX)(R9*1);LEAL	-16(R8), R10;MOVL	R10, 80(SP);MOVL	BX, (DX)(R10*1);LEAL	(CX)(BX*1), R11;LEAL	-12(R8), R12;MOVL	R12, 76(SP);MOVL	R11, (DX)(R12*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R12;MOVL	(DX)(R12*1), R11;MOVL	80(SP), R10;MOVL	(DX)(R10*1), BX;MOVL	56(SP), R8;MOVL	84(SP), R9;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R11, BX;JLS	a4;MOVQ	CX, 104(SP);LEAL	-16(R8), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	104(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	104(SP), CX;MOVL	56(SP), R8;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(R8), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(R8), SI;MOVQ	$0, (DX)(SI*1);LEAL	-28(R8), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	60(SP), R9;JMP	a6;a5:;MOVQ	CX, BX;MOVL	$33607483, CX;MOVL	$573, DI;MOVL	$1, SI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);MOVL SI, 20(SP);CALL Fn46858(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), R8;MOVL	56(SP), BX;LEAL	-20(BX), R9;MOVL	$0, (R8)(R9*1);LEAL	-28(BX), R9;MOVQ	$0, (R8)(R9*1);MOVL	AX, R8;LEAL	-28(BX), R9;TESTQ	R8, R8;JEQ	a6;MOVL	R9, 72(SP);MOVQ	R8, 96(SP);MOVQ	DX, AX;MOVL	R9, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ	96(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	56(SP), BX;MOVL	72(SP), R9;a6:;MOVL	R9, 68(SP);MOVQ	DX, AX;MOVL	R9, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn6240(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 76(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 72(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 68(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	72(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	48(SP), SI;MOVL	76(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), CX
+MOVL	52(SP), SI;JMP	a6;a5:;MOVQ	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p80·Fn24667(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	48(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (DX)(SI*1);MOVL	AX, DX;LEAL	-28(BX), SI;TESTQ	DX, DX;JEQ	a6;MOVL	SI, 64(SP);MOVQ	DX, 88(SP);MOVQ	CX, AX;MOVL	SI, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ	88(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), CX
+MOVL	48(SP), BX;MOVL	64(SP), SI;a6:;MOVL	SI, 60(SP);MOVQ	CX, AX;MOVL	SI, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn627(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(SI)(DX*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	88(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), BX;TESTL	R8, R8;JEQ	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn6319(SB), $168-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 100(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 132(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 128(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 124(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	124(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	128(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	100(SP), SI;MOVL	132(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 136(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 108(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	132(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	108(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	108(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	136(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	136(SP), CX;MOVL	100(SP), SI;a4:;TESTQ	CX, CX;JEQ	a9;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;MOVL	R8, R9;SHRL	$6, R8;ANDL	$2, R8;TESTL	$127, R9;JEQ	ab;MOVL	R9, 120(SP);BTL	$0, R9;JCC	a5;MOVL	R8, 96(SP);LEAL	16(CX), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn31388(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVQ	136(SP), DI;LEAL	20(DI), SI;MOVL	96(SP), R8;ADDL	AX, R8;ADDL	(DX)(SI*1), R8;MOVQ	CX, AX;MOVQ	DI, CX;MOVL	100(SP), SI;MOVL	120(SP), R9;a5:;BTL	$1, R9;JCC	a6;MOVL	R8, 92(SP);LEAL	32(CX), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn31388(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVQ	136(SP), DI;LEAL	36(DI), SI;MOVL	92(SP), R8;ADDL	AX, R8;ADDL	(DX)(SI*1), R8;MOVQ	CX, AX;MOVQ	DI, CX;MOVL	100(SP), SI;MOVL	120(SP), R9;a6:;BTL	$2, R9;JCC	af;LEAL	52(CX), R10;MOVL	(DX)(R10*1), R10;TESTL	R10, R10;JEQ	af;LEAL	48(CX), R11;MOVL	(DX)(R11*1), R11;BTL	$0, R11;JCC	a7;ADDL	$7, R11;JMP	a8;a7:;LEAL	48(CX), R11;a8:;ADDL	R10, R8;SHLL	$2, R10;JMP	ae;a9:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 104(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	104(SP), AX;aa:;MOVL	AX, 112(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 144(SP)
+MOVQ	m+0(FP), AX
+MOVL	112(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	100(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	144(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+ab:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	R8, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	100(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	ac;MOVL	R8, 116(SP);MOVQ	SI, 152(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	116(SP), BX;MOVQ	152(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	100(SP), BX;MOVL	116(SP), R8;ac:;MOVL	R8, AX;JMP	aa;ad:;MOVL	R8, 88(SP);MOVL	R11, 84(SP);MOVL	R10, 80(SP);MOVL	R11, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	88(SP), SI;LEAL	(AX)(SI*1), R8;MOVL	84(SP), R11;ADDL	$4, R11;MOVL	80(SP), R10;ADDL	$-4, R10;MOVQ	CX, AX;MOVQ	136(SP), CX;MOVL	100(SP), SI;MOVL	120(SP), R9;ae:;TESTL	R10, R10;JNE	ad;af:;BTL	$3, R9;JCC	ak;LEAL	64(CX), R10;MOVL	(DX)(R10*1), R10;TESTL	R10, R10;JEQ	ak;LEAL	60(CX), R11;MOVL	(DX)(R11*1), R11;BTL	$0, R11;JCC	ag;ADDL	$7, R11;JMP	ah;ag:;LEAL	60(CX), R11;ah:;ADDL	R10, R8;SHLL	$2, R10;JMP	aj;ai:;MOVL	R8, 76(SP);MOVL	R11, 72(SP);MOVL	R10, 68(SP);MOVL	R11, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;LEAL	(AX)(SI*1), R8;MOVL	72(SP), R11;ADDL	$4, R11;MOVL	68(SP), R10;ADDL	$-4, R10;MOVQ	CX, AX;MOVQ	136(SP), CX;MOVL	100(SP), SI;MOVL	120(SP), R9;aj:;TESTL	R10, R10;JNE	ai;ak:;BTL	$4, R9;JCC	an;LEAL	76(CX), R10;MOVL	(DX)(R10*1), R10;TESTL	R10, R10;JEQ	an;LEAL	72(CX), R11;MOVL	(DX)(R11*1), R11;BTL	$0, R11;JCC	al;ADDL	$7, R11;JMP	am;al:;LEAL	72(CX), R11;am:;ADDL	R10, R8;SHLL	$2, R10;JMP	aq;an:;BTL	$5, R9;JCC	ao;LEAL	84(CX), R10;ADDQ	DX, R10;MOVLQSX	(R10), R10;BSRQ	R10, R10;MOVQ	$-1, R11;CMOVQEQ	R11, R10;ADDQ	$-63, R10;NEGQ	R10;NEGL	R10;LEAL	(R10)(R10*8), R10;LEAL	640(R10), R10;SHRL	$6, R10;LEAL	(R8)(R10*1), R8;LEAL	1(R8), R8;ao:;BTL	$6, R9;JCC	ab;LEAL	88(CX), R9;ADDQ	R9, DX;MOVLQSX	(DX), DX;BSRQ	DX, DX;MOVQ	$-1, R9;CMOVQEQ	R9, DX;ADDQ	$-63, DX;NEGQ	DX;NEGL	DX;LEAL	(DX)(DX*8), DX;LEAL	640(DX), DX;SHRL	$6, DX;LEAL	(R8)(DX*1), R8;LEAL	1(R8), R8;JMP	ab;ap:;MOVL	R8, 64(SP);MOVL	R11, 60(SP);MOVL	R10, 56(SP);MOVL	R11, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	64(SP), SI;LEAL	(AX)(SI*1), R8;MOVL	60(SP), R11;ADDL	$4, R11;MOVL	56(SP), R10;ADDL	$-4, R10;MOVQ	CX, AX;MOVQ	136(SP), CX;MOVL	100(SP), SI;MOVL	120(SP), R9;aq:;TESTL	R10, R10;JNE	ap;JMP	an
+
+TEXT ·Fn6359(SB), $128-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 92(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 88(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 84(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	84(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	88(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	92(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 112(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	92(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	112(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a9;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JNE	a5;XORL	BX, BX;JMP	a8;a5:;BTL	$0, R8;JCS	a6;XORL	BX, BX;JMP	a7;a6:;MOVL	R8, 80(SP);ADDL	$16, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23908(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;LEAL	1(AX), SI;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	80(SP), R8;MOVL	SI, BX;MOVL	56(SP), SI;a7:;BTL	$1, R8;JCC	a8;MOVL	BX, 76(SP);ADDL	$20, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23908(SB);MOVLQSX 16(SP), AX;MOVL	76(SP), CX;LEAL	(CX)(AX*1), BX;LEAL	1(BX), BX
+MOVQ	m+0(FP), AX
+MOVQ	112(SP), CX;MOVL	56(SP), SI;a8:;LEAL	12(CX), DI;MOVL	BX, DX;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	56(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	aa;MOVL	R8, 72(SP);MOVQ	SI, 104(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ	104(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	56(SP), BX;MOVL	72(SP), R8;JMP	aa;a9:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	60(SP), R8;aa:;MOVL	R8, 68(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 96(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	96(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn6387(SB), $128-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 92(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 88(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 84(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	84(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	88(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	92(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 112(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	92(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	112(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	aa;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JNE	a5;XORL	BX, BX;JMP	a9;a5:;MOVL	R8, 80(SP);BTL	$0, R8;JCS	a6;XORL	BX, BX;JMP	a7;a6:;ADDL	$16, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;LEAL	1(AX), SI;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	80(SP), R8;MOVL	SI, BX;MOVL	56(SP), SI;a7:;BTL	$1, R8;JCC	a8;MOVL	BX, 76(SP);ADDL	$20, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;LEAL	(SI)(AX*1), BX;LEAL	1(BX), BX;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	56(SP), SI;MOVL	80(SP), R8;a8:;BTL	$2, R8;JCC	a9;LEAL	24(CX), R8;MOVQ	(DX)(R8*1), DX;BSRQ	DX, DX;MOVQ	$-1, R8;CMOVQEQ	R8, DX;ADDQ	$-63, DX;NEGQ	DX;NEGL	DX;LEAL	(DX)(DX*8), DX;LEAL	704(DX), DX;SHRL	$6, DX;ADDL	DX, BX;a9:;LEAL	12(CX), DI;MOVL	BX, DX;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	56(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	ab;MOVL	R8, 72(SP);MOVQ	SI, 104(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ	104(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	56(SP), BX;MOVL	72(SP), R8;JMP	ab;aa:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	60(SP), R8;ab:;MOVL	R8, 68(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 96(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	96(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn6407(SB), $120-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 84(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 80(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 76(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	80(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	56(SP), SI;MOVL	84(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 104(SP);CMPL	R9, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	104(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	104(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	60(SP), R8;JMP	a9;a5:;LEAL	8(CX), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn31054(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVQ	104(SP), DI;LEAL	12(DI), SI;MOVBLZX	(DX)(SI*1), SI;BTL	$0, SI;JCC	a6;LEAL	24(DI), SI;MOVQ	(SI)(DX*1), SI;BSRQ	SI, SI;MOVQ	$-1, R8;CMOVQEQ	R8, SI;ADDQ	$-63, SI;NEGQ	SI;NEGL	SI;LEAL	(SI)(SI*8), SI;LEAL	704(SI), SI;SHRL	$6, SI;ADDL	SI, AX;a6:;LEAL	40(DI), SI;MOVL	(SI)(DX*1), SI;CMPL	SI, $1;JNE	a7;LEAL	32(DI), SI;MOVQ	(SI)(DX*1), DX;BSRQ	DX, DX;MOVQ	$-1, SI;CMOVQEQ	SI, DX;ADDQ	$-63, DX;NEGQ	DX;NEGL	DX;LEAL	(DX)(DX*8), DX;LEAL	704(DX), DX;SHRL	$6, DX;ADDL	DX, AX;JMP	a8;a7:;CMPL	SI, $2;JNE	a8;ADDL	$2, AX;a8:;LEAL	16(DI), DX;MOVQ	DI, BX;MOVL	DX, DI;MOVL	AX, DX;MOVQ	CX, AX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	56(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	a9;MOVL	R8, 72(SP);MOVQ	SI, 96(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ	96(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	56(SP), BX;MOVL	72(SP), R8;a9:;MOVL	R8, 68(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn6423(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	12(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;BTL	$0, R8;JCC	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn6433(SB), $136-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 68(SP);LEAL	-48(SI), DI;MOVL	DI, 60(SP);MOVL	DI, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);ADDL	BX, CX;LEAL	-12(SI), R10;MOVL	R10, 76(SP);MOVL	CX, (DX)(R10*1);XORL	R11, R11;JMP	a1;a0:;MOVL	76(SP), R10;MOVL	(DX)(R10*1), CX;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	68(SP), SI;MOVL	60(SP), DI;MOVL	84(SP), R8;a1:;CMPL	CX, BX;JLS	a4;MOVQ	R11, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 52(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DI;CMPL	DI, $1;JNE	a2;MOVL	64(CX), SI;MOVL	SI, 64(SP);LEAL	-16(SI), DI;MOVL	DI, 64(CX);LEAL	-8(SI), DI;MOVL	DI, 72(SP);MOVQ	$0, (DX)(DI*1);LEAL	-8(SI), DX;MOVQ	CX, AX;MOVL	52(SP), BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn82(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	72(SP), SI;MOVQ	(SI)(DX*1), R11;MOVL	64(SP), SI;MOVL	SI, 64(AX);JMP	a0;a2:;MOVQ	CX, AX;MOVL	52(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	96(SP), R11;JMP	a0;a3:;MOVQ	CX, AX;MOVL	68(SP), SI;MOVL	60(SP), DI;MOVQ	96(SP), R11;a4:;MOVQ	R11, CX;SHRQ	$32, R11;MOVL	$4294967295, R8;ANDQ	CX, R8;IMUL3Q	$1000000000, R8, R8;MOVQ	R8, R9;SHRQ	$32, R8;IMUL3Q	$1000000000, R11, R10;ADDQ	R10, R8;MOVL	$4294967295, R10;ANDQ	R8, R10;ADDL	$-40, SI;SARQ	$63, CX;IMUL3Q	$1000000000, CX, CX;SHRQ	$32, R8;ADDQ	R8, CX;MOVQ	CX, (DX)(SI*1);MOVL	DI, CX;MOVQ	CX, 120(SP);MOVL	$4294967295, DI;ANDQ	DI, R9;SHLQ	$32, R10;ORQ	R10, R9;MOVQ	R9, (DX)(CX*1);MOVQ	(SI)(DX*1), CX;MOVQ	CX, 112(SP);MOVL	$16, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;LEAL	8(AX), SI;MOVQ	112(SP), DI;MOVQ	DI, (DX)(SI*1);MOVQ	120(SP), SI;MOVQ	(SI)(DX*1), SI;MOVL	AX, DI;MOVQ	SI, (DX)(DI*1);MOVL	68(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (DX)(SI*1);MOVL	AX, DX;LEAL	-28(BX), SI;MOVL	SI, 56(SP);TESTQ	DX, DX;JEQ	a5;MOVQ	DX, 88(SP);MOVQ	CX, AX;MOVL	SI, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	56(SP), BX;MOVQ	88(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), CX
+MOVL	56(SP), SI;a5:;MOVQ	CX, AX;MOVL	SI, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 104(SP)
+MOVQ	m+0(FP), AX
+MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	68(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	104(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn6435(SB), $136-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 68(SP);LEAL	-48(SI), DI;MOVL	DI, 60(SP);MOVL	DI, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);ADDL	BX, CX;LEAL	-12(SI), R10;MOVL	R10, 76(SP);MOVL	CX, (DX)(R10*1);XORL	R11, R11;JMP	a1;a0:;MOVL	76(SP), R10;MOVL	(DX)(R10*1), CX;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	68(SP), SI;MOVL	60(SP), DI;MOVL	84(SP), R8;a1:;CMPL	CX, BX;JLS	a4;MOVQ	R11, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 52(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DI;CMPL	DI, $1;JNE	a2;MOVL	64(CX), SI;MOVL	SI, 64(SP);LEAL	-16(SI), DI;MOVL	DI, 64(CX);LEAL	-8(SI), DI;MOVL	DI, 72(SP);MOVQ	$0, (DX)(DI*1);LEAL	-8(SI), DX;MOVQ	CX, AX;MOVL	52(SP), BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn82(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVL	72(SP), SI;MOVQ	(SI)(DX*1), R11;MOVL	64(SP), SI;MOVL	SI, 64(AX);JMP	a0;a2:;MOVQ	CX, AX;MOVL	52(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	96(SP), R11;JMP	a0;a3:;MOVQ	CX, AX;MOVL	68(SP), SI;MOVL	60(SP), DI;MOVQ	96(SP), R11;a4:;MOVQ	R11, CX;SHRQ	$32, R11;MOVL	$4294967295, R8;ANDQ	R8, CX;IMUL3Q	$1000000000, CX, CX;MOVQ	CX, R9;SHRQ	$32, CX;IMUL3Q	$1000000000, R11, R10;ADDQ	R10, CX;ANDQ	CX, R8;ADDL	$-40, SI;SHRQ	$32, CX;MOVQ	CX, (DX)(SI*1);MOVL	DI, CX;MOVQ	CX, 120(SP);MOVL	$4294967295, DI;ANDQ	DI, R9;SHLQ	$32, R8;ORQ	R8, R9;MOVQ	R9, (DX)(CX*1);MOVQ	(SI)(DX*1), CX;MOVQ	CX, 112(SP);MOVL	$16, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;LEAL	8(AX), SI;MOVQ	112(SP), DI;MOVQ	DI, (DX)(SI*1);MOVQ	120(SP), SI;MOVQ	(SI)(DX*1), SI;MOVL	AX, DI;MOVQ	SI, (DX)(DI*1);MOVL	68(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (DX)(SI*1);MOVL	AX, DX;LEAL	-28(BX), SI;MOVL	SI, 56(SP);TESTQ	DX, DX;JEQ	a5;MOVQ	DX, 88(SP);MOVQ	CX, AX;MOVL	SI, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	56(SP), BX;MOVQ	88(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), CX
+MOVL	56(SP), SI;a5:;MOVQ	CX, AX;MOVL	SI, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 104(SP)
+MOVQ	m+0(FP), AX
+MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	68(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	104(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn6466(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 52(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	52(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	52(SP), SI;a4:;TESTQ	CX, CX;JEQ	a7;LEAL	8(CX), R8;MOVQ	(DX)(R8*1), R8;TESTQ	R8, R8;JGE	a5;MOVL	$-1, R8;JMP	a6;a5:;MOVL	CX, R9;MOVQ	(DX)(R9*1), R9;ORQ	R9, R8;TESTQ	R8, R8;SETNE	R8B;MOVBLZX	R8B, R8;a6:;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;TESTL	R8, R8;JEQ	a8;MOVL	BX, 68(SP);MOVL	R8, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	72(SP), DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVL	52(SP), SI;JMP	a8;a7:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	56(SP), BX;a8:;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	52(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn6469(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 52(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 84(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 80(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 76(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	80(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	52(SP), SI;MOVL	84(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	52(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	56(SP), SI;JMP	a7;a5:;MOVQ	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p97·Fn25873(SB);MOVSD 16(SP), X0
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), CX;MOVL	52(SP), BX;LEAL	-20(BX), DX;MOVL	$0, (CX)(DX*1);LEAL	-28(BX), DX;MOVQ	$0, (CX)(DX*1);MOVL	64(AX), DX;LEAL	-16(DX), SI;MOVL	SI, 64(AX);LEAL	-8(DX), SI;MOVSD	X0, (CX)(SI*1);MOVQ	X0, CX;LEAL	-28(BX), SI;TESTQ	CX, CX;JEQ	a6;MOVL	SI, 68(SP);MOVL	DX, 72(SP);MOVL	SI, BX;MOVL	$1, CX;MOVL	CX, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	72(SP), CX;ADDL	$-8, CX
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVL	$8, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn101(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), DX;MOVL	52(SP), BX;MOVL	68(SP), SI;a6:;MOVL	DX, 64(AX);a7:;MOVL	SI, 64(SP);MOVL	SI, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	52(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn6485(SB), $96-16
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), DI;MOVL	DI, 52(SP);LEAL	-176(DI), SI;MOVL	SI, 64(AX);LEAL	8(CX), R8;MOVL	(R8)(DX*1), R9;TESTL	R9, R9;JLT	a2;MOVL	SI, 64(SP);MOVL	R8, 76(SP);LEAL	4(CX), R9;MOVL	(R9)(DX*1), R9;TESTL	R9, R9;JEQ	a0;LEAL	-132(DI), SI;MOVL	$1, (DX)(SI*1);LEAL	-136(DI), SI;MOVL	$33888358, (DX)(SI*1);MOVL	CX, SI;MOVQ	(DX)(SI*1), SI;LEAL	-96(DI), R8;MOVQ	SI, (DX)(R8*1);LEAL	-52(DI), BX;LEAL	-96(DI), CX;ADDL	$-136, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn41688(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;JMP	a1;a0:;MOVL	$34412023, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45835(SB);MOVLQSX 16(SP), AX;MOVL	52(SP), BX;ADDL	$-52, BX;MOVL	$34412023, CX;MOVL	AX, DI
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn45218(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;a1:;MOVL	52(SP), CX;LEAL	-48(CX), SI;MOVL	(SI)(DX*1), SI;LEAL	-41(CX), DI;ADDQ	DX, DI;MOVBQSX	(DI), DI;LEAL	-36(CX), R8;LEAL	-52(CX), R9;LEAL	-52(CX), R10;MOVL	R10, 56(SP);LEAL	-40(CX), R11;LEAL	-168(CX), R12;MOVL	R12, 60(SP);MOVL	64(SP), R13;MOVL	R13, R13;MOVQ	R13, 80(SP);LEAL	-172(CX), R13;MOVL	R13, 72(SP);LEAL	-40(CX), R13;MOVL	R13, 68(SP);TESTL	DI, DI;CMOVLLT	SI, DI;MOVL	DI, (DX)(R8*1);MOVL	(R9)(DX*1), SI;CMOVLLT	SI, R10;MOVL	R10, (DX)(R11*1);MOVL	76(SP), SI;MOVL	(DX)(SI*1), BX;MOVL	R12, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn41679(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVQ	80(SP), DI;MOVL	60(SP), R8;MOVL	R8, (SI)(DI*1);MOVL	52(SP), DI;SUBL	DI, AX;LEAL	168(AX), DI;MOVL	72(SP), R8;MOVL	DI, (SI)(R8*1);MOVQ	DX, AX
+MOVL	l0+8(FP), BX
+MOVL	68(SP), CX;MOVL	64(SP), DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn41688(SB)
+MOVQ	m+0(FP), AX
+MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45221(SB);MOVLQSX 16(SP), AX;JMP	a3;a2:;MOVL	$33878577, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45835(SB);MOVLQSX 16(SP), AX
+MOVL	l0+8(FP), BX
+MOVL	$33878577, CX;MOVL	AX, DI
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn45218(SB);a3:;MOVL	52(SP), AX
+MOVQ	m+0(FP), CX
+MOVL	AX, 64(CX)
+RET
+
+TEXT ·Fn6514(SB), $128-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 80(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 92(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 88(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 84(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	84(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	88(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	80(SP), SI;MOVL	92(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 112(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	92(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	112(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	80(SP), SI;a4:;TESTQ	CX, CX;JEQ	aa;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JNE	a5;XORL	BX, BX;JMP	a9;a5:;BTL	$0, R8;JCS	a6;XORL	BX, BX;JMP	a7;a6:;MOVL	R8, 76(SP);ADDL	$16, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;LEAL	1(AX), SI;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	76(SP), R8;MOVL	SI, BX;MOVL	80(SP), SI;a7:;BTL	$1, R8;JCC	a8;LEAL	20(CX), R9;ADDQ	DX, R9;MOVLQSX	(R9), R9;BSRQ	R9, R9;MOVQ	$-1, R10;CMOVQEQ	R10, R9;ADDQ	$-63, R9;NEGQ	R9;NEGL	R9;LEAL	(R9)(R9*8), R9;LEAL	704(R9), R9;SHRL	$6, R9;ADDL	R9, BX;a8:;BTL	$2, R8;JCC	a9;LEAL	24(CX), R8;ADDQ	R8, DX;MOVLQSX	(DX), DX;BSRQ	DX, DX;MOVQ	$-1, R8;CMOVQEQ	R8, DX;ADDQ	$-63, DX;NEGQ	DX;NEGL	DX;LEAL	(DX)(DX*8), DX;LEAL	704(DX), DX;SHRL	$6, DX;ADDL	DX, BX;a9:;LEAL	12(CX), DI;MOVL	BX, DX;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	80(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	ab;MOVL	R8, 72(SP);MOVQ	SI, 104(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ	104(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	80(SP), BX;MOVL	72(SP), R8;JMP	ab;aa:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	60(SP), R8;ab:;MOVL	R8, 68(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 96(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	80(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	96(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn6547(SB), $136-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 84(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 100(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 96(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 92(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	92(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	96(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	84(SP), SI;MOVL	100(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 120(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	100(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	120(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	84(SP), SI;a4:;TESTQ	CX, CX;JEQ	a8;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;MOVL	R8, R9;SHRL	$2, R8;ANDL	$2, R8;TESTL	$7, R9;JEQ	a7;MOVL	R9, 88(SP);BTL	$0, R9;JCC	a5;MOVL	R8, 80(SP);ADDL	$16, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	80(SP), SI;LEAL	(AX)(SI*1), R8;LEAL	1(R8), R8;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	84(SP), SI;MOVL	88(SP), R9;a5:;BTL	$1, R9;JCC	a6;MOVL	R8, 76(SP);ADDL	$20, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;LEAL	(SI)(AX*1), R8;LEAL	1(R8), R8;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	84(SP), SI;MOVL	88(SP), R9;a6:;BTL	$2, R9;JCC	a7;LEAL	24(CX), R9;ADDQ	R9, DX;MOVLQSX	(DX), DX;BSRQ	DX, DX;MOVQ	$-1, R9;CMOVQEQ	R9, DX;ADDQ	$-63, DX;NEGQ	DX;NEGL	DX;LEAL	(DX)(DX*8), DX;LEAL	704(DX), DX;SHRL	$6, DX;ADDL	DX, R8;a7:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	R8, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	84(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	a9;MOVL	R8, 72(SP);MOVQ	SI, 112(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ	112(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	84(SP), BX;MOVL	72(SP), R8;JMP	a9;a8:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	60(SP), R8;a9:;MOVL	R8, 68(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 104(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	84(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	104(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn655(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	100(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn6580(SB), $96-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 44(SP);LEAL	-48(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 68(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 64(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 60(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	60(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	64(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	44(SP), SI;MOVL	68(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 80(SP);LEAL	-16(SI), BX;MOVL	BX, 52(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	68(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	52(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	52(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	80(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	80(SP), CX;MOVL	44(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVL	56(SP), CX;JMP	a6;a5:;LEAL	-36(SI), DI;LEAL	60(CX), R8;MOVL	(DX)(R8*1), R8;MOVL	DI, DI;MOVL	R8, (DX)(DI*1);ADDL	$64, CX;MOVL	(DX)(CX*1), CX;LEAL	-32(SI), DI;SUBL	R8, CX;SARL	$2, CX;MOVL	CX, (DX)(DI*1);LEAL	-20(SI), CX;MOVL	$0, (DX)(CX*1);LEAL	-28(SI), CX;MOVQ	$0, (DX)(CX*1);LEAL	-28(SI), BX;MOVL	BX, 48(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVL	48(SP), CX;a6:;MOVQ	AX, 72(SP)
+MOVQ	m+0(FP), AX
+MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	44(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	72(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn6605(SB), $144-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 96(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 108(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 104(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 100(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	100(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	104(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	96(SP), SI;MOVL	108(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 120(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	108(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	120(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	96(SP), SI;a4:;TESTQ	CX, CX;JEQ	aa;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JEQ	a9;BTL	$0, R8;JCC	a8;LEAL	20(CX), R9;MOVL	(DX)(R9*1), R9;TESTL	R9, R9;JEQ	a7;LEAL	16(CX), R10;MOVL	(DX)(R10*1), R10;BTL	$0, R10;JCC	a5;ADDL	$7, R10;JMP	a6;a5:;LEAL	16(CX), R10;a6:;MOVL	R8, 88(SP);MOVL	R9, R11;SHLL	$2, R11;JMP	ah;a7:;XORL	BX, BX;JMP	ae;a8:;XORL	BX, BX;JMP	ae;a9:;XORL	DX, DX;JMP	ac;aa:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	60(SP), AX;ab:;MOVL	AX, 68(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 128(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	96(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	128(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+ac:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	96(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	ad;MOVL	R8, 72(SP);MOVQ	SI, 112(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ	112(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	96(SP), BX;MOVL	72(SP), R8;ad:;MOVL	R8, AX;JMP	ab;ae:;BTL	$1, R8;JCC	af;MOVL	BX, 92(SP);ADDL	$28, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p171·Fn24038(SB);MOVLQSX 16(SP), AX;MOVL	92(SP), CX;LEAL	(CX)(AX*1), BX;LEAL	1(BX), BX
+MOVQ	m+0(FP), AX
+MOVQ	120(SP), CX;MOVL	96(SP), SI;af:;MOVL	BX, DX;JMP	ac;ag:;MOVL	R9, 80(SP);MOVL	R10, 76(SP);MOVL	R11, 84(SP);MOVL	R10, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	80(SP), SI;LEAL	(SI)(AX*1), R9;MOVL	84(SP), R11;ADDL	$-4, R11;MOVL	76(SP), R10;ADDL	$4, R10;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	96(SP), SI;MOVL	88(SP), R8;ah:;TESTL	R11, R11;JNE	ag;MOVL	R9, BX;JMP	ae
+
+TEXT ·Fn665(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	124(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn6659(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 76(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 72(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 68(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	72(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	48(SP), SI;MOVL	76(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;JMP	a6;a5:;ADDL	$12, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p169·Fn29451(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	48(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (DX)(SI*1);ADDL	$-28, BX;MOVL	BX, 52(SP);MOVL	AX, DI;MOVQ	CX, AX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;a6:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn6660(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 76(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 72(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 68(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	72(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	48(SP), SI;MOVL	76(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;JMP	a6;a5:;ADDL	$12, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p169·Fn29452(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	48(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (DX)(SI*1);ADDL	$-28, BX;MOVL	BX, 52(SP);MOVL	AX, DI;MOVQ	CX, AX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;a6:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn6663(SB), $144-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 96(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 108(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 104(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 100(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	100(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	104(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	96(SP), SI;MOVL	108(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 120(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	108(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	120(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	96(SP), SI;a4:;TESTQ	CX, CX;JEQ	aa;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JEQ	a9;MOVL	R8, 92(SP);BTL	$0, R8;JCC	a8;LEAL	20(CX), R9;MOVL	(DX)(R9*1), R9;TESTL	R9, R9;JEQ	a7;LEAL	16(CX), R10;MOVL	(DX)(R10*1), R10;BTL	$0, R10;JCC	a5;ADDL	$7, R10;JMP	a6;a5:;LEAL	16(CX), R10;a6:;MOVL	R9, R11;SHLL	$2, R11;JMP	aj;a7:;XORL	BX, BX;JMP	ae;a8:;XORL	BX, BX;JMP	ae;a9:;XORL	DX, DX;JMP	ac;aa:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;ab:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 128(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	96(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	128(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+ac:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	96(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	ad;MOVL	R8, 68(SP);MOVQ	SI, 112(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ	112(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	96(SP), BX;MOVL	68(SP), R8;ad:;MOVL	R8, AX;JMP	ab;ae:;BTL	$1, R8;JCC	af;MOVL	BX, 88(SP);ADDL	$28, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	88(SP), SI;LEAL	(SI)(AX*1), BX;LEAL	1(BX), BX;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	96(SP), SI;MOVL	92(SP), R8;af:;BTL	$2, R8;JCC	ag;MOVL	BX, 72(SP);ADDL	$32, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	72(SP), SI;LEAL	(SI)(AX*1), BX;LEAL	1(BX), BX;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	96(SP), SI;MOVL	92(SP), R8;ag:;BTL	$3, R8;JCC	ah;LEAL	36(CX), R8;ADDQ	R8, DX;MOVLQSX	(DX), DX;BSRQ	DX, DX;MOVQ	$-1, R8;CMOVQEQ	R8, DX;ADDQ	$-63, DX;NEGQ	DX;NEGL	DX;LEAL	(DX)(DX*8), DX;LEAL	704(DX), DX;SHRL	$6, DX;ADDL	DX, BX;ah:;MOVL	BX, DX;JMP	ac;ai:;MOVL	R9, 80(SP);MOVL	R10, 76(SP);MOVL	R11, 84(SP);MOVL	R10, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	80(SP), SI;LEAL	(SI)(AX*1), R9;MOVL	84(SP), R11;ADDL	$-4, R11;MOVL	76(SP), R10;ADDL	$4, R10;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	96(SP), SI;MOVL	92(SP), R8;aj:;TESTL	R11, R11;JNE	ai;MOVL	R9, BX;JMP	ae
+
+TEXT ·Fn673(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	120(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn677(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 52(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	52(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	52(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	128(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;TESTL	R8, R8;JEQ	a6;MOVL	R8, 56(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	56(SP), DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	52(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	52(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn719(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	4(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn720(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	60(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);SHRL	$1, R8;LEAL	-28(SI), BX;TESTL	R8, R8;JEQ	a6;MOVL	BX, 64(SP);MOVL	R8, 76(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	76(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn736(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	92(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $2;JNE	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn742(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;JMP	a6;a5:;LEAL	84(CX), R8;MOVL	(DX)(R8*1), R8;MOVL	(DX)(R8*1), DI;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;a6:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn7423(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), SI;MOVL	64(AX), DI;MOVL	DI, 52(SP);LEAL	-32(DI), R8;MOVL	R8, 64(AX);LEAL	-8(DI), R8;MOVL	R8, 76(SP);MOVQ	$0, (SI)(R8*1);LEAL	-16(DI), R9;MOVL	R9, 72(SP);MOVL	BX, (SI)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(DI), R11;MOVL	R11, 68(SP);MOVL	R10, (SI)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	52(SP), DI;MOVL	76(SP), R8;MOVQ	AX, CX;MOVQ	DX, SI
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(DI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	52(SP), DI;MOVQ	DX, SI;a4:;TESTQ	CX, CX;JEQ	a5;MOVL	CX, R8;MOVL	(SI)(R8*1), R8;ADDL	$44, R8;ADDQ	R8, SI;MOVLQSX	(SI), SI;MOVQ	48(AX), R8;CMPQ	R8, SI;JLS	a8;MOVQ	40(AX), R8;SHLQ	$4, SI;MOVQ	(R8)(SI*1), R9;MOVQ	8(R8)(SI*1), DX;MOVQ	Ty3(SB), BX;CMPQ	R9, BX;JNE	a7;MOVQ	(DX), SI;MOVQ	CX, BX;ADJSP $-24;CALL	SI;ADJSP $24
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), CX;MOVL	52(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (CX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (CX)(SI*1);ADDL	$-28, BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVL	56(SP), CX;JMP	a6;a5:;LEAL	-20(DI), DX;MOVL	$0, (SI)(DX*1);LEAL	-28(DI), DX;MOVQ	$0, (SI)(DX*1);LEAL	-28(DI), BX;MOVL	BX, 64(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVL	64(SP), CX;a6:;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	52(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+a7:;MOVQ	R9, AX;MOVQ	Ty1(SB), CX;CALL	Tsig(SB);a8:;CALL	Tbnd(SB);XCHGL	AX, AX
+
+TEXT ·Fn7425(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), SI;MOVL	64(AX), DI;MOVL	DI, 52(SP);LEAL	-32(DI), R8;MOVL	R8, 64(AX);LEAL	-8(DI), R8;MOVL	R8, 76(SP);MOVQ	$0, (SI)(R8*1);LEAL	-16(DI), R9;MOVL	R9, 72(SP);MOVL	BX, (SI)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(DI), R11;MOVL	R11, 68(SP);MOVL	R10, (SI)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	52(SP), DI;MOVL	76(SP), R8;MOVQ	AX, CX;MOVQ	DX, SI
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(DI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	52(SP), DI;MOVQ	DX, SI;a4:;TESTQ	CX, CX;JEQ	a5;MOVL	CX, R8;MOVL	(SI)(R8*1), R8;ADDL	$48, R8;ADDQ	R8, SI;MOVLQSX	(SI), SI;MOVQ	48(AX), R8;CMPQ	R8, SI;JLS	a8;MOVQ	40(AX), R8;SHLQ	$4, SI;MOVQ	(R8)(SI*1), R9;MOVQ	8(R8)(SI*1), DX;MOVQ	Ty3(SB), BX;CMPQ	R9, BX;JNE	a7;MOVQ	(DX), SI;MOVQ	CX, BX;ADJSP $-24;CALL	SI;ADJSP $24
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), CX;MOVL	52(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (CX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (CX)(SI*1);ADDL	$-28, BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVL	56(SP), CX;JMP	a6;a5:;LEAL	-20(DI), DX;MOVL	$0, (SI)(DX*1);LEAL	-28(DI), DX;MOVQ	$0, (SI)(DX*1);LEAL	-28(DI), BX;MOVL	BX, 64(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVL	64(SP), CX;a6:;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	52(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+a7:;MOVQ	R9, AX;MOVQ	Ty1(SB), CX;CALL	Tsig(SB);a8:;CALL	Tbnd(SB);XCHGL	AX, AX
+
+TEXT ·Fn788(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 76(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 72(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 68(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	72(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	48(SP), SI;MOVL	76(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;JMP	a6;a5:;MOVQ	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p171·Fn27950(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	48(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (DX)(SI*1);ADDL	$-28, BX;MOVL	BX, 52(SP);MOVL	AX, DI;MOVQ	CX, AX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;a6:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn816(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 76(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 72(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 68(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	72(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	48(SP), SI;MOVL	76(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), CX
+MOVL	52(SP), SI;JMP	a6;a5:;MOVQ	CX, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p97·Fn26094(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	48(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (DX)(SI*1);MOVL	AX, DX;LEAL	-28(BX), SI;TESTQ	DX, DX;JEQ	a6;MOVL	SI, 64(SP);MOVQ	DX, 88(SP);MOVQ	CX, AX;MOVL	SI, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ	88(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), CX
+MOVL	48(SP), BX;MOVL	64(SP), SI;a6:;MOVL	SI, 60(SP);MOVQ	CX, AX;MOVL	SI, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn8413(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	28(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn846(SB), $136-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 100(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 96(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 92(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	92(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	96(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	100(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 120(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	100(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	120(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a8;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;MOVL	R8, R9;SHRL	$2, R8;ANDL	$2, R8;TESTL	$7, R9;JEQ	a7;MOVL	R9, 88(SP);BTL	$0, R9;JCC	a5;MOVL	R8, 84(SP);ADDL	$16, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	84(SP), SI;LEAL	(AX)(SI*1), R8;LEAL	1(R8), R8;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	56(SP), SI;MOVL	88(SP), R9;a5:;BTL	$1, R9;JCC	a6;MOVL	R8, 80(SP);ADDL	$20, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	80(SP), SI;LEAL	(SI)(AX*1), R8;LEAL	1(R8), R8;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	56(SP), SI;MOVL	88(SP), R9;a6:;BTL	$2, R9;JCC	a7;MOVL	R8, 76(SP);ADDL	$24, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23908(SB);MOVLQSX 16(SP), AX;MOVL	76(SP), CX;LEAL	(CX)(AX*1), R8;LEAL	1(R8), R8
+MOVQ	m+0(FP), AX
+MOVQ	120(SP), CX;MOVL	56(SP), SI;a7:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	R8, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	56(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	a9;MOVL	R8, 72(SP);MOVQ	SI, 112(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ	112(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	56(SP), BX;MOVL	72(SP), R8;JMP	a9;a8:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	60(SP), R8;a9:;MOVL	R8, 68(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 104(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	104(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn863(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;BTL	$0, R8;JCC	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn886(SB), $136-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 84(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 100(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 96(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 92(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	92(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	96(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	84(SP), SI;MOVL	100(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 120(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	100(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	120(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	84(SP), SI;a4:;TESTQ	CX, CX;JEQ	a8;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;MOVL	R8, R9;SHRL	$2, R8;ANDL	$2, R8;TESTL	$7, R9;JEQ	a7;MOVL	R9, 88(SP);BTL	$0, R9;JCC	a5;MOVL	R8, 80(SP);ADDL	$16, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	80(SP), SI;LEAL	(AX)(SI*1), R8;LEAL	1(R8), R8;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	84(SP), SI;MOVL	88(SP), R9;a5:;BTL	$1, R9;JCC	a6;MOVL	R8, 76(SP);ADDL	$20, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23908(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;LEAL	(SI)(AX*1), R8;LEAL	1(R8), R8;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	84(SP), SI;MOVL	88(SP), R9;a6:;BTL	$2, R9;JCC	a7;LEAL	24(CX), R9;ADDQ	R9, DX;MOVLQSX	(DX), DX;BSRQ	DX, DX;MOVQ	$-1, R9;CMOVQEQ	R9, DX;ADDQ	$-63, DX;NEGQ	DX;NEGL	DX;LEAL	(DX)(DX*8), DX;LEAL	640(DX), DX;SHRL	$6, DX;LEAL	(R8)(DX*1), R8;LEAL	1(R8), R8;a7:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	R8, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	84(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	a9;MOVL	R8, 72(SP);MOVQ	SI, 112(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ	112(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	84(SP), BX;MOVL	72(SP), R8;JMP	a9;a8:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	60(SP), R8;a9:;MOVL	R8, 68(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 104(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	84(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	104(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn8919(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	156(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn901(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	24(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn909(SB), $144-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 96(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 108(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 104(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 100(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	100(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	104(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	96(SP), SI;MOVL	108(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 120(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	108(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	120(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	96(SP), SI;a4:;TESTQ	CX, CX;JEQ	a9;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JEQ	a8;MOVL	R8, 92(SP);BTL	$0, R8;JCC	a7;LEAL	16(CX), R9;MOVL	(DX)(R9*1), R9;BTL	$0, R9;JCC	a5;ADDL	$7, R9;JMP	a6;a5:;LEAL	16(CX), R9;a6:;LEAL	20(CX), R10;MOVL	(DX)(R10*1), R10;MOVL	R10, R11;SHLL	$2, R10;JMP	ah;a7:;XORL	BX, BX;JMP	ad;a8:;XORL	DX, DX;JMP	ab;a9:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	60(SP), AX;aa:;MOVL	AX, 68(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 128(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	96(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	128(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+ab:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	96(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	ac;MOVL	R8, 72(SP);MOVQ	SI, 112(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ	112(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	96(SP), BX;MOVL	72(SP), R8;ac:;MOVL	R8, AX;JMP	aa;ad:;BTL	$1, R8;JCC	ae;MOVL	BX, 76(SP);ADDL	$28, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn25120(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;LEAL	(SI)(AX*1), BX;LEAL	1(BX), BX;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	96(SP), SI;MOVL	92(SP), R8;ae:;BTL	$2, R8;JCC	af;LEAL	32(CX), R8;MOVQ	(DX)(R8*1), DX;BSRQ	DX, DX;MOVQ	$-1, R8;CMOVQEQ	R8, DX;ADDQ	$-63, DX;NEGQ	DX;NEGL	DX;LEAL	(DX)(DX*8), DX;LEAL	704(DX), DX;SHRL	$6, DX;ADDL	DX, BX;af:;MOVL	BX, DX;JMP	ab;ag:;MOVL	R11, 88(SP);MOVL	R9, 84(SP);MOVL	R10, 80(SP);MOVL	R9, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p164·Fn25119(SB);MOVLQSX 16(SP), AX;MOVL	AX, CX;LEAQ	(CX)(CX*1), CX;LEAQ	1(CX), CX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	84(SP), R9;ADDL	$4, R9;MOVL	80(SP), R10;ADDL	$-4, R10;BSRQ	CX, CX;ADDQ	$-32, CX;NEGQ	CX;NEGL	CX;LEAL	(CX)(CX*8), CX;LEAL	352(CX), CX;SHRL	$6, CX;ADDL	AX, CX;MOVL	88(SP), DI;LEAL	(CX)(DI*1), R11;MOVQ	DX, AX;MOVQ	120(SP), CX;MOVL	92(SP), R8;MOVQ	SI, DX;MOVL	96(SP), SI;ah:;TESTL	R10, R10;JNE	ag;MOVL	R11, BX;JMP	ad
+
+TEXT ·Fn914(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), DI;MOVL	DI, 64(AX);LEAL	-8(SI), DI;MOVL	DI, 76(SP);MOVQ	$0, (DX)(DI*1);LEAL	-16(SI), R8;MOVL	R8, 72(SP);MOVL	BX, (DX)(R8*1);LEAL	(CX)(BX*1), R9;LEAL	-12(SI), R10;MOVL	R10, 68(SP);MOVL	R9, (DX)(R10*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R10;MOVL	(DX)(R10*1), R9;MOVL	72(SP), R8;MOVL	(DX)(R8*1), BX;MOVL	48(SP), SI;MOVL	76(SP), DI;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R9, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;JMP	a6;a5:;MOVL	$40, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn45746(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;LEAL	8(AX), SI;MOVQ	$0, (DX)(SI*1);MOVL	AX, SI;MOVL	$34554000, (DX)(SI*1);LEAL	4(AX), SI;MOVL	$0, (DX)(SI*1);LEAL	16(AX), SI;MOVQ	$0, (DX)(SI*1);LEAL	28(AX), SI;MOVQ	$0, (DX)(SI*1);LEAL	24(AX), SI;MOVL	$-12, (DX)(SI*1);LEAL	36(AX), SI;MOVL	$0, (DX)(SI*1);MOVL	48(SP), BX;LEAL	-20(BX), SI;MOVL	$0, (DX)(SI*1);LEAL	-28(BX), SI;MOVQ	$0, (DX)(SI*1);ADDL	$-28, BX;MOVL	BX, 52(SP);MOVL	AX, DI;MOVQ	CX, AX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;a6:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn9195(SB), $144-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 96(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 108(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 104(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 100(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	100(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	104(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	96(SP), SI;MOVL	108(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 120(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	108(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	120(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	120(SP), CX;MOVL	96(SP), SI;a4:;TESTQ	CX, CX;JEQ	a9;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JEQ	a8;BTL	$0, R8;JCC	a7;LEAL	16(CX), R9;MOVL	(DX)(R9*1), R9;BTL	$0, R9;JCC	a5;ADDL	$7, R9;JMP	a6;a5:;LEAL	16(CX), R9;a6:;MOVL	R8, 92(SP);LEAL	20(CX), R10;MOVL	(DX)(R10*1), R10;MOVL	R10, R11;SHLL	$2, R10;JMP	ag;a7:;XORL	BX, BX;JMP	ad;a8:;XORL	DX, DX;JMP	ab;a9:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	60(SP), AX;aa:;MOVL	AX, 68(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 128(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	96(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	128(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+ab:;LEAL	12(CX), DI;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	96(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	ac;MOVL	R8, 72(SP);MOVQ	SI, 112(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ	112(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	96(SP), BX;MOVL	72(SP), R8;ac:;MOVL	R8, AX;JMP	aa;ad:;BTL	$1, R8;JCC	ae;MOVL	BX, 76(SP);ADDL	$28, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX;MOVL	76(SP), CX;LEAL	(CX)(AX*1), BX;LEAL	1(BX), BX
+MOVQ	m+0(FP), AX
+MOVQ	120(SP), CX;MOVL	96(SP), SI;ae:;MOVL	BX, DX;JMP	ab;af:;MOVL	R11, 88(SP);MOVL	R9, 84(SP);MOVL	R10, 80(SP);MOVL	R9, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL github·com∕goccy∕googlesqlwasm2go∕p158·Fn40769(SB);MOVLQSX 16(SP), AX;MOVL	AX, CX;LEAQ	(CX)(CX*1), CX;LEAQ	1(CX), CX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	84(SP), R9;ADDL	$4, R9;MOVL	80(SP), R10;ADDL	$-4, R10;BSRQ	CX, CX;ADDQ	$-32, CX;NEGQ	CX;NEGL	CX;LEAL	(CX)(CX*8), CX;LEAL	352(CX), CX;SHRL	$6, CX;ADDL	AX, CX;MOVL	88(SP), DI;LEAL	(CX)(DI*1), R11;MOVQ	DX, AX;MOVQ	120(SP), CX;MOVL	92(SP), R8;MOVQ	SI, DX;MOVL	96(SP), SI;ag:;TESTL	R10, R10;JNE	af;MOVL	R11, BX;JMP	ad
+
+TEXT ·Fn9209(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(SI)(DX*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;MOVL	CX, R8;MOVL	(DX)(R8*1), R8;LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), BX;TESTL	R8, R8;JLE	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn936(SB), $128-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 60(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 92(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 88(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 84(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	84(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	88(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	60(SP), SI;MOVL	92(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 112(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	92(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	112(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	60(SP), SI;a4:;TESTQ	CX, CX;JEQ	a9;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JNE	a5;XORL	BX, BX;JMP	a8;a5:;BTL	$0, R8;JCS	a6;XORL	BX, BX;JMP	a7;a6:;MOVL	R8, 80(SP);ADDL	$16, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn25120(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;LEAL	1(AX), SI;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	80(SP), R8;MOVL	SI, BX;MOVL	60(SP), SI;a7:;BTL	$1, R8;JCC	a8;LEAL	20(CX), R8;ADDQ	R8, DX;MOVLQSX	(DX), DX;BSRQ	DX, DX;MOVQ	$-1, R8;CMOVQEQ	R8, DX;ADDQ	$-63, DX;NEGQ	DX;NEGL	DX;LEAL	(DX)(DX*8), DX;LEAL	640(DX), DX;SHRL	$6, DX;LEAL	(BX)(DX*1), BX;LEAL	1(BX), BX;a8:;LEAL	12(CX), DI;MOVL	BX, DX;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	60(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	aa;MOVL	R8, 76(SP);MOVQ	SI, 104(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	76(SP), BX;MOVQ	104(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	60(SP), BX;MOVL	76(SP), R8;JMP	aa;a9:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 64(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	64(SP), R8;aa:;MOVL	R8, 72(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 96(SP)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	60(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	96(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn9375(SB), $136-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 88(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 100(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 96(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 92(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	92(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	96(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	88(SP), SI;MOVL	100(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;MOVQ	CX, 112(SP);CMPL	R10, BX;JLS	a4;LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	100(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	112(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	88(SP), SI;a4:;TESTQ	CX, CX;JEQ	ac;LEAL	8(CX), R8;MOVL	(DX)(R8*1), R8;TESTL	R8, R8;JNE	a5;XORL	BX, BX;JMP	ab;a5:;MOVL	R8, 84(SP);BTL	$0, R8;JCS	a6;XORL	BX, BX;JMP	a7;a6:;ADDL	$16, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;LEAL	1(AX), SI;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	84(SP), R8;MOVL	SI, BX;MOVL	88(SP), SI;a7:;BTL	$1, R8;JCC	a8;MOVL	BX, 80(SP);ADDL	$20, CX;MOVL	(DX)(CX*1), BX;ANDL	$-4, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21191(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	80(SP), SI;LEAL	(SI)(AX*1), BX;LEAL	1(BX), BX;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	88(SP), SI;MOVL	84(SP), R8;a8:;BTL	$2, R8;JCC	a9;MOVL	BX, 76(SP);ADDL	$24, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn23908(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	76(SP), SI;LEAL	(SI)(AX*1), BX;LEAL	1(BX), BX;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	88(SP), SI;MOVL	84(SP), R8;a9:;BTL	$3, R8;JCC	aa;MOVL	BX, 72(SP);ADDL	$28, CX;MOVL	(DX)(CX*1), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn21138(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;MOVL	72(SP), SI;LEAL	(SI)(AX*1), BX;LEAL	1(BX), BX;MOVQ	CX, AX;MOVQ	112(SP), CX;MOVL	88(SP), SI;MOVL	84(SP), R8;aa:;BTL	$4, R8;JCC	ab;LEAL	32(CX), R8;MOVQ	(DX)(R8*1), DX;BSRQ	DX, DX;MOVQ	$-1, R8;CMOVQEQ	R8, DX;ADDQ	$-63, DX;NEGQ	DX;NEGL	DX;LEAL	(DX)(DX*8), DX;LEAL	704(DX), DX;SHRL	$6, DX;ADDL	DX, BX;ab:;LEAL	12(CX), DI;MOVL	BX, DX;MOVQ	CX, BX;MOVL	DX, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn30638(SB);MOVLQSX 24(SP), AX
+MOVQ	m+0(FP), DX
+MOVQ	32(DX), SI;MOVL	88(SP), BX;LEAL	-20(BX), R8;MOVL	$0, (SI)(R8*1);LEAL	-28(BX), R8;MOVQ	$0, (SI)(R8*1);MOVL	AX, SI;LEAL	-28(BX), R8;TESTQ	SI, SI;JEQ	ad;MOVL	R8, 68(SP);MOVQ	SI, 104(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ	104(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), DX
+MOVL	88(SP), BX;MOVL	68(SP), R8;JMP	ad;ac:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), DX
+MOVL	56(SP), R8;ad:;MOVL	R8, 64(SP);MOVQ	DX, AX;MOVL	R8, BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 120(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	88(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	120(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn947(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 56(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 84(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 80(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 76(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	76(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	80(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	56(SP), SI;MOVL	84(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 64(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	84(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	56(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;LEAL	20(CX), R8;MOVL	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;CMPL	R8, $-1;JEQ	a6;MOVL	R8, 52(SP);MOVL	BX, 72(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB);MOVL	52(SP), DX;INCL	DX;MOVL	DX, CX
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	72(SP), BX;MOVL	56(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 60(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;a6:;MOVL	BX, 68(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 88(SP)
+MOVQ	m+0(FP), AX
+MOVL	68(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	56(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	88(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn970(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;MOVL	CX, R8;MOVL	(DX)(R8*1), R8;ADDL	$526, R8;MOVBLZX	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;TESTL	R8, R8;JEQ	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn977(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;MOVL	CX, R8;MOVL	(DX)(R8*1), R8;ADDL	$425, R8;MOVBLZX	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;TESTL	R8, R8;JEQ	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn978(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;MOVL	CX, R8;MOVL	(DX)(R8*1), R8;ADDL	$329, R8;MOVBLZX	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;TESTL	R8, R8;JEQ	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn981(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;MOVL	CX, R8;MOVL	(DX)(R8*1), R8;ADDL	$288, R8;MOVBLZX	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;TESTL	R8, R8;JEQ	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn987(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;JMP	a6;a5:;MOVL	CX, R8;MOVL	(DX)(R8*1), R8;ADDL	$260, R8;MOVL	(DX)(R8*1), DI;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;a6:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn988(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;JMP	a6;a5:;MOVL	CX, R8;MOVL	(DX)(R8*1), R8;ADDL	$528, R8;MOVL	(DX)(R8*1), DI;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;a6:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn989(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;MOVL	CX, R8;MOVL	(DX)(R8*1), R8;ADDL	$328, R8;MOVBLZX	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;TESTL	R8, R8;JEQ	a6;MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn991(SB), $112-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 96(SP);LEAL	-16(SI), BX;MOVL	BX, 56(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	56(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	96(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	96(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JEQ	a5;MOVL	CX, R8;MOVL	(DX)(R8*1), R8;ADDL	$312, R8;MOVQ	(DX)(R8*1), R8;LEAL	-20(SI), R9;MOVL	$0, (DX)(R9*1);LEAL	-28(SI), R9;MOVQ	$0, (DX)(R9*1);LEAL	-28(SI), BX;TESTQ	R8, R8;JEQ	a6;MOVQ	R8, 88(SP);MOVL	BX, 64(SP);MOVL	$1, CX;XORL	DI, DI;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVL DI, 16(SP);CALL Fn94(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ	88(SP), CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVQ CX, 16(SP);CALL Fn95(SB)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVL	48(SP), SI;JMP	a6;a5:;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB)
+MOVQ	m+0(FP), AX
+MOVL	52(SP), BX;a6:;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+TEXT ·Fn992(SB), $104-24
+NO_LOCAL_POINTERS
+MOVQ m+0(FP), AX
+MOVLQSX l0+8(FP), BX
+MOVLQSX l1+12(FP), CX
+MOVQ	32(AX), DX;MOVL	64(AX), SI;MOVL	SI, 48(SP);LEAL	-32(SI), R8;MOVL	R8, 64(AX);LEAL	-8(SI), R8;MOVL	R8, 76(SP);MOVQ	$0, (DX)(R8*1);LEAL	-16(SI), R9;MOVL	R9, 72(SP);MOVL	BX, (DX)(R9*1);LEAL	(CX)(BX*1), R10;LEAL	-12(SI), R11;MOVL	R11, 68(SP);MOVL	R10, (DX)(R11*1);XORL	CX, CX;JMP	a1;a0:;MOVL	68(SP), R11;MOVL	(DX)(R11*1), R10;MOVL	72(SP), R9;MOVL	(DX)(R9*1), BX;MOVL	48(SP), SI;MOVL	76(SP), R8;MOVQ	AX, CX
+MOVQ	m+0(FP), AX
+a1:;CMPL	R10, BX;JLS	a4;MOVQ	CX, 88(SP);LEAL	-16(SI), BX;MOVL	BX, 60(SP);MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn68(SB);MOVLQSX 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;TESTL	AX, AX;JEQ	a3;MOVL	76(SP), SI;MOVL	(DX)(SI*1), DX;CMPL	DX, $1;JNE	a2;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn71(SB);MOVQ 16(SP), AX
+MOVQ	m+0(FP), CX
+MOVQ	32(CX), DX;JMP	a0;a2:;MOVQ	CX, AX;MOVL	60(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn72(SB)
+MOVQ	m+0(FP), AX
+MOVQ	32(AX), DX;MOVQ	AX, CX;MOVQ	88(SP), AX;JMP	a0;a3:;MOVQ	CX, AX;MOVQ	88(SP), CX;MOVL	48(SP), SI;a4:;TESTQ	CX, CX;JNE	a5;LEAL	-20(SI), DI;MOVL	$0, (DX)(DI*1);LEAL	-28(SI), DI;MOVQ	$0, (DX)(DI*1);LEAL	-28(SI), BX;MOVL	BX, 56(SP);MOVL	$33759519, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);CALL Fn118(SB);MOVL	56(SP), AX;JMP	a6;a5:;MOVL	CX, R8;MOVL	(DX)(R8*1), R8;ADDL	$172, R8;MOVL	(DX)(R8*1), DI;LEAL	-20(SI), R8;MOVL	$0, (DX)(R8*1);LEAL	-28(SI), R8;MOVQ	$0, (DX)(R8*1);LEAL	-28(SI), BX;MOVL	BX, 52(SP);MOVL	$1, CX;MOVQ AX, (SP);MOVL BX, 8(SP);MOVL CX, 12(SP);MOVQ DI, 16(SP);CALL Fn77(SB);MOVL	52(SP), AX;a6:;MOVL	AX, 64(SP);MOVL	AX, BX
+MOVQ	m+0(FP), AX
+MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn78(SB);MOVQ 16(SP), AX;MOVQ	AX, 80(SP)
+MOVQ	m+0(FP), AX
+MOVL	64(SP), BX;MOVQ AX, (SP);MOVL BX, 8(SP);CALL Fn79(SB);MOVL	48(SP), CX
+MOVQ	m+0(FP), DX
+MOVL	CX, 64(DX);MOVQ	80(SP), AX
+MOVQ AX, r0+16(FP)
+RET
+
+DATA ·gcf64_4000000000000000+0(SB)/8, $0x4000000000000000
+GLOBL ·gcf64_4000000000000000(SB), RODATA|NOPTR, $8
+DATA ·gcf64_3ff0000000000000+0(SB)/8, $0x3ff0000000000000
+GLOBL ·gcf64_3ff0000000000000(SB), RODATA|NOPTR, $8
+DATA ·gcf64_4010000000000000+0(SB)/8, $0x4010000000000000
+GLOBL ·gcf64_4010000000000000(SB), RODATA|NOPTR, $8
+DATA ·gcf64_4030000000000000+0(SB)/8, $0x4030000000000000
+GLOBL ·gcf64_4030000000000000(SB), RODATA|NOPTR, $8
+DATA ·gcf64_4070000000000000+0(SB)/8, $0x4070000000000000
+GLOBL ·gcf64_4070000000000000(SB), RODATA|NOPTR, $8
+TEXT ·Fn36269_jtpc(SB), NOSPLIT, $0-8
+LEAQ ·Fn36269(SB), AX
+MOVQ AX, ret+0(FP)
+RET
+TEXT ·Fn41131_jtpc(SB), NOSPLIT, $0-8
+LEAQ ·Fn41131(SB), AX
+MOVQ AX, ret+0(FP)
+RET
