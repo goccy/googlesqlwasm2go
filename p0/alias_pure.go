@@ -1,4 +1,4 @@
-//go:build (!amd64 && !arm64) || purego
+//go:build !arm64 && !amd64
 
 package p0
 
@@ -7,3362 +7,3557 @@ import (
 	_ "unsafe"
 )
 
-//go:linkname Fn56 github.com/goccy/googlesqlwasm2go/p10.Fn56
-func Fn56(m *base.Module, l0 int32) int32
+//go:linkname Fn70 github.com/goccy/googlesqlwasm2go/p163.Fn70
+func Fn70(*base.Module, int32, int32)
 
-//go:linkname Fn145 github.com/goccy/googlesqlwasm2go/p10.Fn145
-func Fn145(m *base.Module, l0 int32) int32
+//go:linkname Fn74 github.com/goccy/googlesqlwasm2go/p164.Fn74
+func Fn74(*base.Module, int32, int32)
 
-//go:linkname Fn486 github.com/goccy/googlesqlwasm2go/p10.Fn486
-func Fn486(m *base.Module, l0 int32)
+//go:linkname Fn75 github.com/goccy/googlesqlwasm2go/p172.Fn75
+func Fn75(*base.Module, int32, int32) int32
 
-//go:linkname Fn4096 github.com/goccy/googlesqlwasm2go/p9.Fn4096
-func Fn4096(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn80 github.com/goccy/googlesqlwasm2go/p175.Fn80
+func Fn80(*base.Module, int32) int32
 
-//go:linkname Fn4098 github.com/goccy/googlesqlwasm2go/p9.Fn4098
-func Fn4098(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn84 github.com/goccy/googlesqlwasm2go/p172.Fn84
+func Fn84(*base.Module, int32, int32) int32
 
-//go:linkname Fn4099 github.com/goccy/googlesqlwasm2go/p9.Fn4099
-func Fn4099(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn87 github.com/goccy/googlesqlwasm2go/p171.Fn87
+func Fn87(*base.Module, int32, int32) int32
 
-//go:linkname Fn4100 github.com/goccy/googlesqlwasm2go/p10.Fn4100
-func Fn4100(m *base.Module, l0 int32)
+//go:linkname Fn136 github.com/goccy/googlesqlwasm2go/p144.Fn136
+func Fn136(*base.Module, int32, int32) int32
 
-//go:linkname Fn4171 github.com/goccy/googlesqlwasm2go/p10.Fn4171
-func Fn4171(m *base.Module, l0 int32)
+//go:linkname Fn182 github.com/goccy/googlesqlwasm2go/p170.Fn182
+func Fn182(*base.Module, int32) int32
 
-//go:linkname Fn5232 github.com/goccy/googlesqlwasm2go/p9.Fn5232
-func Fn5232(m *base.Module, l0 int32) int32
+//go:linkname Fn183 github.com/goccy/googlesqlwasm2go/p169.Fn183
+func Fn183(*base.Module, int32)
 
-//go:linkname Fn5234 github.com/goccy/googlesqlwasm2go/p10.Fn5234
-func Fn5234(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn463 github.com/goccy/googlesqlwasm2go/p169.Fn463
+func Fn463(*base.Module, int32, int32, int32)
 
-//go:linkname Fn5577 github.com/goccy/googlesqlwasm2go/p9.Fn5577
-func Fn5577(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn580 github.com/goccy/googlesqlwasm2go/p172.Fn580
+func Fn580(*base.Module, int32)
 
-//go:linkname Fn6037 github.com/goccy/googlesqlwasm2go/p10.Fn6037
-func Fn6037(m *base.Module, l0 int32)
+//go:linkname Fn649 github.com/goccy/googlesqlwasm2go/p174.Fn649
+func Fn649(*base.Module, int32, int32)
 
-//go:linkname Fn6038 github.com/goccy/googlesqlwasm2go/p9.Fn6038
-func Fn6038(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn660 github.com/goccy/googlesqlwasm2go/p136.Fn660
+func Fn660(*base.Module, int32, int32)
 
-//go:linkname Fn6040 github.com/goccy/googlesqlwasm2go/p9.Fn6040
-func Fn6040(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn783 github.com/goccy/googlesqlwasm2go/p169.Fn783
+func Fn783(*base.Module, int32, int32)
 
-//go:linkname Fn6071 github.com/goccy/googlesqlwasm2go/p10.Fn6071
-func Fn6071(m *base.Module, l0 int32)
+//go:linkname Fn1028 github.com/goccy/googlesqlwasm2go/p141.Fn1028
+func Fn1028(*base.Module, int32, int32)
 
-//go:linkname Fn6082 github.com/goccy/googlesqlwasm2go/p10.Fn6082
-func Fn6082(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn4624 github.com/goccy/googlesqlwasm2go/p165.Fn4624
+func Fn4624(*base.Module, int32, int32) int32
 
-//go:linkname Fn6083 github.com/goccy/googlesqlwasm2go/p10.Fn6083
-func Fn6083(m *base.Module, l0 int32)
+//go:linkname Fn4628 github.com/goccy/googlesqlwasm2go/p172.Fn4628
+func Fn4628(*base.Module, int32)
 
-//go:linkname Fn6088 github.com/goccy/googlesqlwasm2go/p9.Fn6088
-func Fn6088(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn4825 github.com/goccy/googlesqlwasm2go/p168.Fn4825
+func Fn4825(*base.Module, int32) int32
 
-//go:linkname Fn6148 github.com/goccy/googlesqlwasm2go/p10.Fn6148
-func Fn6148(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn5163 github.com/goccy/googlesqlwasm2go/p170.Fn5163
+func Fn5163(*base.Module, int32, int32)
 
-//go:linkname Fn6181 github.com/goccy/googlesqlwasm2go/p10.Fn6181
-func Fn6181(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn5219 github.com/goccy/googlesqlwasm2go/p163.Fn5219
+func Fn5219(*base.Module, int32, int32, int32, int32, int32, int32)
 
-//go:linkname Fn6182 github.com/goccy/googlesqlwasm2go/p10.Fn6182
-func Fn6182(m *base.Module, l0 int32)
+//go:linkname Fn6073 github.com/goccy/googlesqlwasm2go/p156.Fn6073
+func Fn6073(*base.Module, int32, int32, int64) int32
 
-//go:linkname Fn6190 github.com/goccy/googlesqlwasm2go/p9.Fn6190
-func Fn6190(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn6290 github.com/goccy/googlesqlwasm2go/p101.Fn6290
+func Fn6290(*base.Module, int32, int32) int32
 
-//go:linkname Fn6218 github.com/goccy/googlesqlwasm2go/p10.Fn6218
-func Fn6218(m *base.Module, l0 int32)
+//go:linkname Fn6295 github.com/goccy/googlesqlwasm2go/p170.Fn6295
+func Fn6295(*base.Module, int32, int32) int32
 
-//go:linkname Fn6222 github.com/goccy/googlesqlwasm2go/p10.Fn6222
-func Fn6222(m *base.Module, l0 int32)
+//go:linkname Fn6296 github.com/goccy/googlesqlwasm2go/p169.Fn6296
+func Fn6296(*base.Module, int32, int32) int32
 
-//go:linkname Fn6246 github.com/goccy/googlesqlwasm2go/p10.Fn6246
-func Fn6246(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn6497 github.com/goccy/googlesqlwasm2go/p167.Fn6497
+func Fn6497(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn6248 github.com/goccy/googlesqlwasm2go/p10.Fn6248
-func Fn6248(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn6499 github.com/goccy/googlesqlwasm2go/p159.Fn6499
+func Fn6499(*base.Module, int32, int32) int32
 
-//go:linkname Fn6250 github.com/goccy/googlesqlwasm2go/p10.Fn6250
-func Fn6250(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn17536 github.com/goccy/googlesqlwasm2go/p168.Fn17536
+func Fn17536(*base.Module, int32, int32) int32
 
-//go:linkname Fn6251 github.com/goccy/googlesqlwasm2go/p10.Fn6251
-func Fn6251(m *base.Module, l0 int32)
+//go:linkname Fn18146 github.com/goccy/googlesqlwasm2go/p161.Fn18146
+func Fn18146(*base.Module, int32, int32)
 
-//go:linkname Fn6255 github.com/goccy/googlesqlwasm2go/p10.Fn6255
-func Fn6255(m *base.Module, l0 int32)
+//go:linkname Fn19206 github.com/goccy/googlesqlwasm2go/p170.Fn19206
+func Fn19206(*base.Module, int32)
 
-//go:linkname Fn6256 github.com/goccy/googlesqlwasm2go/p9.Fn6256
-func Fn6256(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn19268 github.com/goccy/googlesqlwasm2go/p117.Fn19268
+func Fn19268(*base.Module, int32)
 
-//go:linkname Fn6259 github.com/goccy/googlesqlwasm2go/p10.Fn6259
-func Fn6259(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn19294 github.com/goccy/googlesqlwasm2go/p170.Fn19294
+func Fn19294(*base.Module, int32, int32) int32
 
-//go:linkname Fn6260 github.com/goccy/googlesqlwasm2go/p10.Fn6260
-func Fn6260(m *base.Module, l0 int32)
+//go:linkname Fn19352 github.com/goccy/googlesqlwasm2go/p169.Fn19352
+func Fn19352(*base.Module, int32)
 
-//go:linkname Fn6267 github.com/goccy/googlesqlwasm2go/p9.Fn6267
-func Fn6267(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn19353 github.com/goccy/googlesqlwasm2go/p168.Fn19353
+func Fn19353(*base.Module, int32, int32)
 
-//go:linkname Fn6273 github.com/goccy/googlesqlwasm2go/p9.Fn6273
-func Fn6273(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn19383 github.com/goccy/googlesqlwasm2go/p174.Fn19383
+func Fn19383(*base.Module, int32, int32)
 
-//go:linkname Fn6371 github.com/goccy/googlesqlwasm2go/p10.Fn6371
-func Fn6371(m *base.Module, l0 int32)
+//go:linkname Fn19384 github.com/goccy/googlesqlwasm2go/p147.Fn19384
+func Fn19384(*base.Module, int32, int32, int32)
 
-//go:linkname Fn6375 github.com/goccy/googlesqlwasm2go/p10.Fn6375
-func Fn6375(m *base.Module, l0 int32)
+//go:linkname Fn19467 github.com/goccy/googlesqlwasm2go/p147.Fn19467
+func Fn19467(*base.Module, int32, int32) int32
 
-//go:linkname Fn6400 github.com/goccy/googlesqlwasm2go/p10.Fn6400
-func Fn6400(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn19527 github.com/goccy/googlesqlwasm2go/p172.Fn19527
+func Fn19527(*base.Module, int32)
 
-//go:linkname Fn6402 github.com/goccy/googlesqlwasm2go/p10.Fn6402
-func Fn6402(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn19605 github.com/goccy/googlesqlwasm2go/p164.Fn19605
+func Fn19605(*base.Module, int32, int32)
 
-//go:linkname Fn6405 github.com/goccy/googlesqlwasm2go/p10.Fn6405
-func Fn6405(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn20386 github.com/goccy/googlesqlwasm2go/p170.Fn20386
+func Fn20386(*base.Module)
 
-//go:linkname Fn6407 github.com/goccy/googlesqlwasm2go/p10.Fn6407
-func Fn6407(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn20751 github.com/goccy/googlesqlwasm2go/p173.Fn20751
+func Fn20751(*base.Module, int32)
 
-//go:linkname Fn6408 github.com/goccy/googlesqlwasm2go/p10.Fn6408
-func Fn6408(m *base.Module, l0 int32)
+//go:linkname Fn20824 github.com/goccy/googlesqlwasm2go/p175.Fn20824
+func Fn20824(*base.Module, int32) int32
 
-//go:linkname Fn6411 github.com/goccy/googlesqlwasm2go/p10.Fn6411
-func Fn6411(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn20925 github.com/goccy/googlesqlwasm2go/p168.Fn20925
+func Fn20925(*base.Module, int32)
 
-//go:linkname Fn6414 github.com/goccy/googlesqlwasm2go/p10.Fn6414
-func Fn6414(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn20926 github.com/goccy/googlesqlwasm2go/p158.Fn20926
+func Fn20926(*base.Module, int32, int32)
 
-//go:linkname Fn6415 github.com/goccy/googlesqlwasm2go/p10.Fn6415
-func Fn6415(m *base.Module, l0 int32)
+//go:linkname Fn20934 github.com/goccy/googlesqlwasm2go/p160.Fn20934
+func Fn20934(*base.Module, int32, int32) int32
 
-//go:linkname Fn6426 github.com/goccy/googlesqlwasm2go/p9.Fn6426
-func Fn6426(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn20991 github.com/goccy/googlesqlwasm2go/p170.Fn20991
+func Fn20991(*base.Module, int32, int32)
 
-//go:linkname Fn6430 github.com/goccy/googlesqlwasm2go/p9.Fn6430
-func Fn6430(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn21058 github.com/goccy/googlesqlwasm2go/p168.Fn21058
+func Fn21058(*base.Module, int32, int32)
 
-//go:linkname Fn6486 github.com/goccy/googlesqlwasm2go/p10.Fn6486
-func Fn6486(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn21068 github.com/goccy/googlesqlwasm2go/p165.Fn21068
+func Fn21068(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn6512 github.com/goccy/googlesqlwasm2go/p10.Fn6512
-func Fn6512(m *base.Module, l0 int32)
+//go:linkname Fn21373 github.com/goccy/googlesqlwasm2go/p175.Fn21373
+func Fn21373(*base.Module, int32)
 
-//go:linkname Fn6515 github.com/goccy/googlesqlwasm2go/p10.Fn6515
-func Fn6515(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn21675 github.com/goccy/googlesqlwasm2go/p126.Fn21675
+func Fn21675(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn6592 github.com/goccy/googlesqlwasm2go/p10.Fn6592
-func Fn6592(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn21676 github.com/goccy/googlesqlwasm2go/p168.Fn21676
+func Fn21676(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn6614 github.com/goccy/googlesqlwasm2go/p8.Fn6614
-func Fn6614(m *base.Module, l0 int32)
+//go:linkname Fn21773 github.com/goccy/googlesqlwasm2go/p168.Fn21773
+func Fn21773(*base.Module, int32, int32) int32
 
-//go:linkname Fn6615 github.com/goccy/googlesqlwasm2go/p8.Fn6615
-func Fn6615(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn21838 github.com/goccy/googlesqlwasm2go/p175.Fn21838
+func Fn21838(*base.Module, int32) int32
 
-//go:linkname Fn6617 github.com/goccy/googlesqlwasm2go/p10.Fn6617
-func Fn6617(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn22104 github.com/goccy/googlesqlwasm2go/p163.Fn22104
+func Fn22104(*base.Module, int32, int32) int32
 
-//go:linkname Fn6650 github.com/goccy/googlesqlwasm2go/p10.Fn6650
-func Fn6650(m *base.Module, l0 int32)
+//go:linkname Fn22140 github.com/goccy/googlesqlwasm2go/p170.Fn22140
+func Fn22140(*base.Module, int32, int32) int32
 
-//go:linkname Fn6653 github.com/goccy/googlesqlwasm2go/p10.Fn6653
-func Fn6653(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn22210 github.com/goccy/googlesqlwasm2go/p136.Fn22210
+func Fn22210(*base.Module, int32, int32)
 
-//go:linkname Fn6672 github.com/goccy/googlesqlwasm2go/p10.Fn6672
-func Fn6672(m *base.Module, l0 int32)
+//go:linkname Fn22238 github.com/goccy/googlesqlwasm2go/p161.Fn22238
+func Fn22238(*base.Module, int32, int32) int32
 
-//go:linkname Fn6675 github.com/goccy/googlesqlwasm2go/p10.Fn6675
-func Fn6675(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn22497 github.com/goccy/googlesqlwasm2go/p170.Fn22497
+func Fn22497(*base.Module, int32) int32
 
-//go:linkname Fn6747 github.com/goccy/googlesqlwasm2go/p10.Fn6747
-func Fn6747(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn22568 github.com/goccy/googlesqlwasm2go/p168.Fn22568
+func Fn22568(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn6793 github.com/goccy/googlesqlwasm2go/p10.Fn6793
-func Fn6793(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn24936 github.com/goccy/googlesqlwasm2go/p165.Fn24936
+func Fn24936(*base.Module, int32, int32)
 
-//go:linkname Fn6795 github.com/goccy/googlesqlwasm2go/p10.Fn6795
-func Fn6795(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn24937 github.com/goccy/googlesqlwasm2go/p170.Fn24937
+func Fn24937(*base.Module, int32)
 
-//go:linkname Fn6821 github.com/goccy/googlesqlwasm2go/p10.Fn6821
-func Fn6821(m *base.Module, l0 int32)
+//go:linkname Fn25306 github.com/goccy/googlesqlwasm2go/p134.Fn25306
+func Fn25306(*base.Module, int32, int32)
 
-//go:linkname Fn6830 github.com/goccy/googlesqlwasm2go/p10.Fn6830
-func Fn6830(m *base.Module, l0 int32)
+//go:linkname Fn26206 github.com/goccy/googlesqlwasm2go/p159.Fn26206
+func Fn26206(*base.Module, int32, int32, int32, int32, int32)
 
-//go:linkname Fn6833 github.com/goccy/googlesqlwasm2go/p9.Fn6833
-func Fn6833(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn26207 github.com/goccy/googlesqlwasm2go/p163.Fn26207
+func Fn26207(*base.Module, int32, int32)
 
-//go:linkname Fn6859 github.com/goccy/googlesqlwasm2go/p10.Fn6859
-func Fn6859(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn26251 github.com/goccy/googlesqlwasm2go/p163.Fn26251
+func Fn26251(*base.Module, int32, int32)
 
-//go:linkname Fn6964 github.com/goccy/googlesqlwasm2go/p10.Fn6964
-func Fn6964(m *base.Module, l0 int32)
+//go:linkname Fn27976 github.com/goccy/googlesqlwasm2go/p170.Fn27976
+func Fn27976(*base.Module, int32, int32)
 
-//go:linkname Fn7001 github.com/goccy/googlesqlwasm2go/p10.Fn7001
-func Fn7001(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn27977 github.com/goccy/googlesqlwasm2go/p172.Fn27977
+func Fn27977(*base.Module, int32, int32)
 
-//go:linkname Fn7003 github.com/goccy/googlesqlwasm2go/p10.Fn7003
-func Fn7003(m *base.Module, l0 int32)
+//go:linkname Fn28621 github.com/goccy/googlesqlwasm2go/p175.Fn28621
+func Fn28621(*base.Module, int32) int32
 
-//go:linkname Fn7006 github.com/goccy/googlesqlwasm2go/p10.Fn7006
-func Fn7006(m *base.Module, l0 int32)
+//go:linkname Fn29182 github.com/goccy/googlesqlwasm2go/p173.Fn29182
+func Fn29182(*base.Module, int32, int32, int32)
 
-//go:linkname Fn7010 github.com/goccy/googlesqlwasm2go/p9.Fn7010
-func Fn7010(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn29186 github.com/goccy/googlesqlwasm2go/p172.Fn29186
+func Fn29186(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn7012 github.com/goccy/googlesqlwasm2go/p9.Fn7012
-func Fn7012(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn39938 github.com/goccy/googlesqlwasm2go/p173.Fn39938
+func Fn39938(*base.Module, int32) int32
 
-//go:linkname Fn7042 github.com/goccy/googlesqlwasm2go/p10.Fn7042
-func Fn7042(m *base.Module, l0 int32)
+//go:linkname Fn39973 github.com/goccy/googlesqlwasm2go/p164.Fn39973
+func Fn39973(*base.Module, int32, int32)
 
-//go:linkname Fn7051 github.com/goccy/googlesqlwasm2go/p10.Fn7051
-func Fn7051(m *base.Module, l0 int32)
+//go:linkname Fn40474 github.com/goccy/googlesqlwasm2go/p163.Fn40474
+func Fn40474(*base.Module, int32, int32, int32)
 
-//go:linkname Fn7054 github.com/goccy/googlesqlwasm2go/p9.Fn7054
-func Fn7054(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn41410 github.com/goccy/googlesqlwasm2go/p173.Fn41410
+func Fn41410(*base.Module, int32, int32, int32)
 
-//go:linkname Fn7081 github.com/goccy/googlesqlwasm2go/p10.Fn7081
-func Fn7081(m *base.Module, l0 int32)
+//go:linkname Fn41635 github.com/goccy/googlesqlwasm2go/p173.Fn41635
+func Fn41635(*base.Module, int32, int32, int32)
 
-//go:linkname Fn7090 github.com/goccy/googlesqlwasm2go/p10.Fn7090
-func Fn7090(m *base.Module, l0 int32)
+//go:linkname Fn41688 github.com/goccy/googlesqlwasm2go/p134.Fn41688
+func Fn41688(*base.Module, int32, int32, int32)
 
-//go:linkname Fn7094 github.com/goccy/googlesqlwasm2go/p9.Fn7094
-func Fn7094(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn41689 github.com/goccy/googlesqlwasm2go/p124.Fn41689
+func Fn41689(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn7123 github.com/goccy/googlesqlwasm2go/p10.Fn7123
-func Fn7123(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn41690 github.com/goccy/googlesqlwasm2go/p110.Fn41690
+func Fn41690(*base.Module, int32, int32, int32, int32, int32)
 
-//go:linkname Fn7170 github.com/goccy/googlesqlwasm2go/p10.Fn7170
-func Fn7170(m *base.Module, l0 int32)
+//go:linkname Fn41719 github.com/goccy/googlesqlwasm2go/p165.Fn41719
+func Fn41719(*base.Module, int32, int32, int32, int32, int32)
 
-//go:linkname Fn7178 github.com/goccy/googlesqlwasm2go/p10.Fn7178
-func Fn7178(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn41721 github.com/goccy/googlesqlwasm2go/p78.Fn41721
+func Fn41721(*base.Module, int32, int32, int32)
 
-//go:linkname Fn7179 github.com/goccy/googlesqlwasm2go/p10.Fn7179
-func Fn7179(m *base.Module, l0 int32)
+//go:linkname Fn41932 github.com/goccy/googlesqlwasm2go/p75.Fn41932
+func Fn41932(*base.Module, int32, int32, int32, int32, int32, int32, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn7183 github.com/goccy/googlesqlwasm2go/p9.Fn7183
-func Fn7183(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn41948 github.com/goccy/googlesqlwasm2go/p172.Fn41948
+func Fn41948(*base.Module, int32) int32
 
-//go:linkname Fn7238 github.com/goccy/googlesqlwasm2go/p10.Fn7238
-func Fn7238(m *base.Module, l0 int32)
+//go:linkname Fn41950 github.com/goccy/googlesqlwasm2go/p175.Fn41950
+func Fn41950(*base.Module, int32) int32
 
-//go:linkname Fn7242 github.com/goccy/googlesqlwasm2go/p10.Fn7242
-func Fn7242(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn41952 github.com/goccy/googlesqlwasm2go/p175.Fn41952
+func Fn41952(*base.Module, int32)
 
-//go:linkname Fn7305 github.com/goccy/googlesqlwasm2go/p9.Fn7305
-func Fn7305(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn41953 github.com/goccy/googlesqlwasm2go/p111.Fn41953
+func Fn41953(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn7316 github.com/goccy/googlesqlwasm2go/p10.Fn7316
-func Fn7316(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn41954 github.com/goccy/googlesqlwasm2go/p162.Fn41954
+func Fn41954(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn7489 github.com/goccy/googlesqlwasm2go/p10.Fn7489
-func Fn7489(m *base.Module, l0 int32)
+//go:linkname Fn41956 github.com/goccy/googlesqlwasm2go/p165.Fn41956
+func Fn41956(*base.Module, int32, int32, int32)
 
-//go:linkname Fn7495 github.com/goccy/googlesqlwasm2go/p10.Fn7495
-func Fn7495(m *base.Module, l0 int32)
+//go:linkname Fn41959 github.com/goccy/googlesqlwasm2go/p175.Fn41959
+func Fn41959(*base.Module, int32) int32
 
-//go:linkname Fn7550 github.com/goccy/googlesqlwasm2go/p10.Fn7550
-func Fn7550(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn41960 github.com/goccy/googlesqlwasm2go/p164.Fn41960
+func Fn41960(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn7551 github.com/goccy/googlesqlwasm2go/p10.Fn7551
-func Fn7551(m *base.Module, l0 int32)
+//go:linkname Fn41961 github.com/goccy/googlesqlwasm2go/p172.Fn41961
+func Fn41961(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn7554 github.com/goccy/googlesqlwasm2go/p10.Fn7554
-func Fn7554(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn41963 github.com/goccy/googlesqlwasm2go/p164.Fn41963
+func Fn41963(*base.Module, int32, int32, int32)
 
-//go:linkname Fn7556 github.com/goccy/googlesqlwasm2go/p10.Fn7556
-func Fn7556(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn41964 github.com/goccy/googlesqlwasm2go/p159.Fn41964
+func Fn41964(*base.Module, int32, int32, int32)
 
-//go:linkname Fn7557 github.com/goccy/googlesqlwasm2go/p10.Fn7557
-func Fn7557(m *base.Module, l0 int32)
+//go:linkname Fn41965 github.com/goccy/googlesqlwasm2go/p175.Fn41965
+func Fn41965(*base.Module, int32)
 
-//go:linkname Fn7561 github.com/goccy/googlesqlwasm2go/p10.Fn7561
-func Fn7561(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn41966 github.com/goccy/googlesqlwasm2go/p175.Fn41966
+func Fn41966(*base.Module, int32) int32
 
-//go:linkname Fn7562 github.com/goccy/googlesqlwasm2go/p10.Fn7562
-func Fn7562(m *base.Module, l0 int32)
+//go:linkname Fn41967 github.com/goccy/googlesqlwasm2go/p175.Fn41967
+func Fn41967(*base.Module, int32) int32
 
-//go:linkname Fn7565 github.com/goccy/googlesqlwasm2go/p10.Fn7565
-func Fn7565(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn41968 github.com/goccy/googlesqlwasm2go/p82.Fn41968
+func Fn41968(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn7568 github.com/goccy/googlesqlwasm2go/p10.Fn7568
-func Fn7568(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn41969 github.com/goccy/googlesqlwasm2go/p123.Fn41969
+func Fn41969(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn7570 github.com/goccy/googlesqlwasm2go/p10.Fn7570
-func Fn7570(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn41970 github.com/goccy/googlesqlwasm2go/p131.Fn41970
+func Fn41970(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn7572 github.com/goccy/googlesqlwasm2go/p10.Fn7572
-func Fn7572(m *base.Module, l0 int32)
+//go:linkname Fn41973 github.com/goccy/googlesqlwasm2go/p175.Fn41973
+func Fn41973(*base.Module, int32)
 
-//go:linkname Fn7573 github.com/goccy/googlesqlwasm2go/p9.Fn7573
-func Fn7573(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn41974 github.com/goccy/googlesqlwasm2go/p175.Fn41974
+func Fn41974(*base.Module, int32) int32
 
-//go:linkname Fn7575 github.com/goccy/googlesqlwasm2go/p10.Fn7575
-func Fn7575(m *base.Module, l0 int32)
+//go:linkname Fn41975 github.com/goccy/googlesqlwasm2go/p131.Fn41975
+func Fn41975(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn7578 github.com/goccy/googlesqlwasm2go/p10.Fn7578
-func Fn7578(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn41976 github.com/goccy/googlesqlwasm2go/p175.Fn41976
+func Fn41976(*base.Module, int32) int32
 
-//go:linkname Fn7580 github.com/goccy/googlesqlwasm2go/p10.Fn7580
-func Fn7580(m *base.Module, l0 int32)
+//go:linkname Fn41978 github.com/goccy/googlesqlwasm2go/p175.Fn41978
+func Fn41978(*base.Module, int32)
 
-//go:linkname Fn7583 github.com/goccy/googlesqlwasm2go/p9.Fn7583
-func Fn7583(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn41979 github.com/goccy/googlesqlwasm2go/p175.Fn41979
+func Fn41979(*base.Module, int32) int32
 
-//go:linkname Fn7587 github.com/goccy/googlesqlwasm2go/p9.Fn7587
-func Fn7587(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn41980 github.com/goccy/googlesqlwasm2go/p159.Fn41980
+func Fn41980(*base.Module, int32, int32, int32)
 
-//go:linkname Fn7589 github.com/goccy/googlesqlwasm2go/p10.Fn7589
-func Fn7589(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn41981 github.com/goccy/googlesqlwasm2go/p162.Fn41981
+func Fn41981(*base.Module, int32, int32, int32)
 
-//go:linkname Fn7591 github.com/goccy/googlesqlwasm2go/p9.Fn7591
-func Fn7591(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn41982 github.com/goccy/googlesqlwasm2go/p172.Fn41982
+func Fn41982(*base.Module, int32, int32) int32
 
-//go:linkname Fn7598 github.com/goccy/googlesqlwasm2go/p10.Fn7598
-func Fn7598(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn41983 github.com/goccy/googlesqlwasm2go/p110.Fn41983
+func Fn41983(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn7603 github.com/goccy/googlesqlwasm2go/p10.Fn7603
-func Fn7603(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn41985 github.com/goccy/googlesqlwasm2go/p175.Fn41985
+func Fn41985(*base.Module, int32) int32
 
-//go:linkname Fn7693 github.com/goccy/googlesqlwasm2go/p9.Fn7693
-func Fn7693(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn41987 github.com/goccy/googlesqlwasm2go/p129.Fn41987
+func Fn41987(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn7744 github.com/goccy/googlesqlwasm2go/p10.Fn7744
-func Fn7744(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn41990 github.com/goccy/googlesqlwasm2go/p115.Fn41990
+func Fn41990(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn7780 github.com/goccy/googlesqlwasm2go/p10.Fn7780
-func Fn7780(m *base.Module, l0 int32)
+//go:linkname Fn41991 github.com/goccy/googlesqlwasm2go/p175.Fn41991
+func Fn41991(*base.Module, int32) int32
 
-//go:linkname Fn7785 github.com/goccy/googlesqlwasm2go/p9.Fn7785
-func Fn7785(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn41993 github.com/goccy/googlesqlwasm2go/p114.Fn41993
+func Fn41993(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn7933 github.com/goccy/googlesqlwasm2go/p8.Fn7933
-func Fn7933(m *base.Module, l0 int32)
+//go:linkname Fn41994 github.com/goccy/googlesqlwasm2go/p175.Fn41994
+func Fn41994(*base.Module, int32) int32
 
-//go:linkname Fn7937 github.com/goccy/googlesqlwasm2go/p9.Fn7937
-func Fn7937(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn41995 github.com/goccy/googlesqlwasm2go/p114.Fn41995
+func Fn41995(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn8000 github.com/goccy/googlesqlwasm2go/p10.Fn8000
-func Fn8000(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn41997 github.com/goccy/googlesqlwasm2go/p172.Fn41997
+func Fn41997(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn8003 github.com/goccy/googlesqlwasm2go/p10.Fn8003
-func Fn8003(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn41998 github.com/goccy/googlesqlwasm2go/p175.Fn41998
+func Fn41998(*base.Module, int32) int32
 
-//go:linkname Fn8005 github.com/goccy/googlesqlwasm2go/p10.Fn8005
-func Fn8005(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42000 github.com/goccy/googlesqlwasm2go/p110.Fn42000
+func Fn42000(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn8241 github.com/goccy/googlesqlwasm2go/p10.Fn8241
-func Fn8241(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42001 github.com/goccy/googlesqlwasm2go/p108.Fn42001
+func Fn42001(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn8273 github.com/goccy/googlesqlwasm2go/p10.Fn8273
-func Fn8273(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42003 github.com/goccy/googlesqlwasm2go/p110.Fn42003
+func Fn42003(*base.Module, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn8299 github.com/goccy/googlesqlwasm2go/p10.Fn8299
-func Fn8299(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42008 github.com/goccy/googlesqlwasm2go/p108.Fn42008
+func Fn42008(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn8347 github.com/goccy/googlesqlwasm2go/p10.Fn8347
-func Fn8347(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42009 github.com/goccy/googlesqlwasm2go/p108.Fn42009
+func Fn42009(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn8351 github.com/goccy/googlesqlwasm2go/p10.Fn8351
-func Fn8351(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42011 github.com/goccy/googlesqlwasm2go/p108.Fn42011
+func Fn42011(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn8356 github.com/goccy/googlesqlwasm2go/p10.Fn8356
-func Fn8356(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42014 github.com/goccy/googlesqlwasm2go/p108.Fn42014
+func Fn42014(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn8439 github.com/goccy/googlesqlwasm2go/p10.Fn8439
-func Fn8439(m *base.Module, l0 int32)
+//go:linkname Fn42020 github.com/goccy/googlesqlwasm2go/p104.Fn42020
+func Fn42020(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn8444 github.com/goccy/googlesqlwasm2go/p10.Fn8444
-func Fn8444(m *base.Module, l0 int32)
+//go:linkname Fn42022 github.com/goccy/googlesqlwasm2go/p160.Fn42022
+func Fn42022(*base.Module, int32, int32, int32, int32, int32)
 
-//go:linkname Fn8470 github.com/goccy/googlesqlwasm2go/p10.Fn8470
-func Fn8470(m *base.Module, l0 int32)
+//go:linkname Fn42024 github.com/goccy/googlesqlwasm2go/p108.Fn42024
+func Fn42024(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn8476 github.com/goccy/googlesqlwasm2go/p10.Fn8476
-func Fn8476(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42025 github.com/goccy/googlesqlwasm2go/p117.Fn42025
+func Fn42025(*base.Module, int32, int32, int32)
 
-//go:linkname Fn8477 github.com/goccy/googlesqlwasm2go/p10.Fn8477
-func Fn8477(m *base.Module, l0 int32)
+//go:linkname Fn42026 github.com/goccy/googlesqlwasm2go/p175.Fn42026
+func Fn42026(*base.Module, int32) int32
 
-//go:linkname Fn8482 github.com/goccy/googlesqlwasm2go/p9.Fn8482
-func Fn8482(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42028 github.com/goccy/googlesqlwasm2go/p172.Fn42028
+func Fn42028(*base.Module, int32, int32) int32
 
-//go:linkname Fn8489 github.com/goccy/googlesqlwasm2go/p9.Fn8489
-func Fn8489(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42029 github.com/goccy/googlesqlwasm2go/p168.Fn42029
+func Fn42029(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn8491 github.com/goccy/googlesqlwasm2go/p9.Fn8491
-func Fn8491(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42030 github.com/goccy/googlesqlwasm2go/p173.Fn42030
+func Fn42030(*base.Module, int32, int32, int32)
 
-//go:linkname Fn8621 github.com/goccy/googlesqlwasm2go/p10.Fn8621
-func Fn8621(m *base.Module, l0 int32)
+//go:linkname Fn42031 github.com/goccy/googlesqlwasm2go/p175.Fn42031
+func Fn42031(*base.Module, int32)
 
-//go:linkname Fn8655 github.com/goccy/googlesqlwasm2go/p10.Fn8655
-func Fn8655(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42032 github.com/goccy/googlesqlwasm2go/p162.Fn42032
+func Fn42032(*base.Module, int32, int32, int32)
 
-//go:linkname Fn8656 github.com/goccy/googlesqlwasm2go/p10.Fn8656
-func Fn8656(m *base.Module, l0 int32)
+//go:linkname Fn42036 github.com/goccy/googlesqlwasm2go/p172.Fn42036
+func Fn42036(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn8661 github.com/goccy/googlesqlwasm2go/p10.Fn8661
-func Fn8661(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42038 github.com/goccy/googlesqlwasm2go/p136.Fn42038
+func Fn42038(*base.Module, int32, int32) int32
 
-//go:linkname Fn8669 github.com/goccy/googlesqlwasm2go/p9.Fn8669
-func Fn8669(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42040 github.com/goccy/googlesqlwasm2go/p171.Fn42040
+func Fn42040(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn8671 github.com/goccy/googlesqlwasm2go/p10.Fn8671
-func Fn8671(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42041 github.com/goccy/googlesqlwasm2go/p140.Fn42041
+func Fn42041(*base.Module, int32, int32) int32
 
-//go:linkname Fn8802 github.com/goccy/googlesqlwasm2go/p10.Fn8802
-func Fn8802(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42043 github.com/goccy/googlesqlwasm2go/p175.Fn42043
+func Fn42043(*base.Module, int32) int32
 
-//go:linkname Fn8805 github.com/goccy/googlesqlwasm2go/p10.Fn8805
-func Fn8805(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42044 github.com/goccy/googlesqlwasm2go/p175.Fn42044
+func Fn42044(*base.Module, int32) int32
 
-//go:linkname Fn8856 github.com/goccy/googlesqlwasm2go/p10.Fn8856
-func Fn8856(m *base.Module, l0 int32)
+//go:linkname Fn42046 github.com/goccy/googlesqlwasm2go/p133.Fn42046
+func Fn42046(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn8859 github.com/goccy/googlesqlwasm2go/p10.Fn8859
-func Fn8859(m *base.Module, l0 int32)
+//go:linkname Fn42055 github.com/goccy/googlesqlwasm2go/p122.Fn42055
+func Fn42055(*base.Module, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn8886 github.com/goccy/googlesqlwasm2go/p10.Fn8886
-func Fn8886(m *base.Module, l0 int32)
+//go:linkname Fn42060 github.com/goccy/googlesqlwasm2go/p139.Fn42060
+func Fn42060(*base.Module, int32, int32) int32
 
-//go:linkname Fn8889 github.com/goccy/googlesqlwasm2go/p10.Fn8889
-func Fn8889(m *base.Module, l0 int32)
+//go:linkname Fn42062 github.com/goccy/googlesqlwasm2go/p103.Fn42062
+func Fn42062(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn8893 github.com/goccy/googlesqlwasm2go/p10.Fn8893
-func Fn8893(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42064 github.com/goccy/googlesqlwasm2go/p104.Fn42064
+func Fn42064(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn8897 github.com/goccy/googlesqlwasm2go/p9.Fn8897
-func Fn8897(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42066 github.com/goccy/googlesqlwasm2go/p99.Fn42066
+func Fn42066(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn8899 github.com/goccy/googlesqlwasm2go/p9.Fn8899
-func Fn8899(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42068 github.com/goccy/googlesqlwasm2go/p175.Fn42068
+func Fn42068(*base.Module, int32) int32
 
-//go:linkname Fn8952 github.com/goccy/googlesqlwasm2go/p10.Fn8952
-func Fn8952(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42069 github.com/goccy/googlesqlwasm2go/p111.Fn42069
+func Fn42069(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn8954 github.com/goccy/googlesqlwasm2go/p10.Fn8954
-func Fn8954(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42070 github.com/goccy/googlesqlwasm2go/p175.Fn42070
+func Fn42070(*base.Module, int32) int32
 
-//go:linkname Fn8958 github.com/goccy/googlesqlwasm2go/p10.Fn8958
-func Fn8958(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42072 github.com/goccy/googlesqlwasm2go/p163.Fn42072
+func Fn42072(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn8964 github.com/goccy/googlesqlwasm2go/p10.Fn8964
-func Fn8964(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42073 github.com/goccy/googlesqlwasm2go/p85.Fn42073
+func Fn42073(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn9076 github.com/goccy/googlesqlwasm2go/p10.Fn9076
-func Fn9076(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42074 github.com/goccy/googlesqlwasm2go/p175.Fn42074
+func Fn42074(*base.Module, int32) int32
 
-//go:linkname Fn9134 github.com/goccy/googlesqlwasm2go/p10.Fn9134
-func Fn9134(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42075 github.com/goccy/googlesqlwasm2go/p165.Fn42075
+func Fn42075(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn9189 github.com/goccy/googlesqlwasm2go/p10.Fn9189
-func Fn9189(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42076 github.com/goccy/googlesqlwasm2go/p165.Fn42076
+func Fn42076(*base.Module, int32, int32)
 
-//go:linkname Fn9192 github.com/goccy/googlesqlwasm2go/p10.Fn9192
-func Fn9192(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42077 github.com/goccy/googlesqlwasm2go/p111.Fn42077
+func Fn42077(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn9344 github.com/goccy/googlesqlwasm2go/p10.Fn9344
-func Fn9344(m *base.Module, l0 int32)
+//go:linkname Fn42078 github.com/goccy/googlesqlwasm2go/p126.Fn42078
+func Fn42078(*base.Module, int32, int32) int32
 
-//go:linkname Fn9345 github.com/goccy/googlesqlwasm2go/p9.Fn9345
-func Fn9345(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42080 github.com/goccy/googlesqlwasm2go/p139.Fn42080
+func Fn42080(*base.Module, int32, int32) int32
 
-//go:linkname Fn9347 github.com/goccy/googlesqlwasm2go/p9.Fn9347
-func Fn9347(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42083 github.com/goccy/googlesqlwasm2go/p106.Fn42083
+func Fn42083(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn9366 github.com/goccy/googlesqlwasm2go/p10.Fn9366
-func Fn9366(m *base.Module, l0 int32)
+//go:linkname Fn42084 github.com/goccy/googlesqlwasm2go/p123.Fn42084
+func Fn42084(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn9370 github.com/goccy/googlesqlwasm2go/p10.Fn9370
-func Fn9370(m *base.Module, l0 int32)
+//go:linkname Fn42085 github.com/goccy/googlesqlwasm2go/p165.Fn42085
+func Fn42085(*base.Module, int32, int32, int32)
 
-//go:linkname Fn9373 github.com/goccy/googlesqlwasm2go/p9.Fn9373
-func Fn9373(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42086 github.com/goccy/googlesqlwasm2go/p106.Fn42086
+func Fn42086(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn9454 github.com/goccy/googlesqlwasm2go/p10.Fn9454
-func Fn9454(m *base.Module, l0 int32)
+//go:linkname Fn42087 github.com/goccy/googlesqlwasm2go/p111.Fn42087
+func Fn42087(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn9458 github.com/goccy/googlesqlwasm2go/p10.Fn9458
-func Fn9458(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42090 github.com/goccy/googlesqlwasm2go/p111.Fn42090
+func Fn42090(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn9460 github.com/goccy/googlesqlwasm2go/p10.Fn9460
-func Fn9460(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42093 github.com/goccy/googlesqlwasm2go/p114.Fn42093
+func Fn42093(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn9463 github.com/goccy/googlesqlwasm2go/p10.Fn9463
-func Fn9463(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42096 github.com/goccy/googlesqlwasm2go/p106.Fn42096
+func Fn42096(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn9532 github.com/goccy/googlesqlwasm2go/p9.Fn9532
-func Fn9532(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42097 github.com/goccy/googlesqlwasm2go/p175.Fn42097
+func Fn42097(*base.Module, int32) int32
 
-//go:linkname Fn9534 github.com/goccy/googlesqlwasm2go/p9.Fn9534
-func Fn9534(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42102 github.com/goccy/googlesqlwasm2go/p112.Fn42102
+func Fn42102(*base.Module, int32, int32, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn9649 github.com/goccy/googlesqlwasm2go/p10.Fn9649
-func Fn9649(m *base.Module, l0 int32)
+//go:linkname Fn42103 github.com/goccy/googlesqlwasm2go/p175.Fn42103
+func Fn42103(*base.Module, int32) int32
 
-//go:linkname Fn9652 github.com/goccy/googlesqlwasm2go/p10.Fn9652
-func Fn9652(m *base.Module, l0 int32)
+//go:linkname Fn42108 github.com/goccy/googlesqlwasm2go/p172.Fn42108
+func Fn42108(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn9655 github.com/goccy/googlesqlwasm2go/p10.Fn9655
-func Fn9655(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42109 github.com/goccy/googlesqlwasm2go/p175.Fn42109
+func Fn42109(*base.Module, int32)
 
-//go:linkname Fn9657 github.com/goccy/googlesqlwasm2go/p9.Fn9657
-func Fn9657(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42112 github.com/goccy/googlesqlwasm2go/p175.Fn42112
+func Fn42112(*base.Module, int32) int32
 
-//go:linkname Fn9867 github.com/goccy/googlesqlwasm2go/p10.Fn9867
-func Fn9867(m *base.Module, l0 int32)
+//go:linkname Fn42113 github.com/goccy/googlesqlwasm2go/p173.Fn42113
+func Fn42113(*base.Module, int32, int32) int32
 
-//go:linkname Fn9870 github.com/goccy/googlesqlwasm2go/p9.Fn9870
-func Fn9870(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42114 github.com/goccy/googlesqlwasm2go/p131.Fn42114
+func Fn42114(*base.Module, int32, int32) int32
 
-//go:linkname Fn9929 github.com/goccy/googlesqlwasm2go/p10.Fn9929
-func Fn9929(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42115 github.com/goccy/googlesqlwasm2go/p158.Fn42115
+func Fn42115(*base.Module, int32, int32, int32, int32, int32, int32)
 
-//go:linkname Fn9974 github.com/goccy/googlesqlwasm2go/p10.Fn9974
-func Fn9974(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42117 github.com/goccy/googlesqlwasm2go/p175.Fn42117
+func Fn42117(*base.Module, int32)
 
-//go:linkname Fn10018 github.com/goccy/googlesqlwasm2go/p10.Fn10018
-func Fn10018(m *base.Module, l0 int32)
+//go:linkname Fn42118 github.com/goccy/googlesqlwasm2go/p175.Fn42118
+func Fn42118(*base.Module, int32) int32
 
-//go:linkname Fn10021 github.com/goccy/googlesqlwasm2go/p9.Fn10021
-func Fn10021(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42121 github.com/goccy/googlesqlwasm2go/p107.Fn42121
+func Fn42121(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn10253 github.com/goccy/googlesqlwasm2go/p10.Fn10253
-func Fn10253(m *base.Module, l0 int32)
+//go:linkname Fn42123 github.com/goccy/googlesqlwasm2go/p172.Fn42123
+func Fn42123(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn10256 github.com/goccy/googlesqlwasm2go/p10.Fn10256
-func Fn10256(m *base.Module, l0 int32)
+//go:linkname Fn42124 github.com/goccy/googlesqlwasm2go/p175.Fn42124
+func Fn42124(*base.Module, int32) int32
 
-//go:linkname Fn10265 github.com/goccy/googlesqlwasm2go/p10.Fn10265
-func Fn10265(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42125 github.com/goccy/googlesqlwasm2go/p96.Fn42125
+func Fn42125(*base.Module, int32, int32, int32, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn10267 github.com/goccy/googlesqlwasm2go/p9.Fn10267
-func Fn10267(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42126 github.com/goccy/googlesqlwasm2go/p172.Fn42126
+func Fn42126(*base.Module, int32, int32) int32
 
-//go:linkname Fn10270 github.com/goccy/googlesqlwasm2go/p9.Fn10270
-func Fn10270(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42128 github.com/goccy/googlesqlwasm2go/p175.Fn42128
+func Fn42128(*base.Module, int32) int32
 
-//go:linkname Fn10272 github.com/goccy/googlesqlwasm2go/p10.Fn10272
-func Fn10272(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42131 github.com/goccy/googlesqlwasm2go/p175.Fn42131
+func Fn42131(*base.Module, int32) int32
 
-//go:linkname Fn10274 github.com/goccy/googlesqlwasm2go/p10.Fn10274
-func Fn10274(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42133 github.com/goccy/googlesqlwasm2go/p175.Fn42133
+func Fn42133(*base.Module, int32)
 
-//go:linkname Fn10347 github.com/goccy/googlesqlwasm2go/p10.Fn10347
-func Fn10347(m *base.Module, l0 int32)
+//go:linkname Fn42135 github.com/goccy/googlesqlwasm2go/p175.Fn42135
+func Fn42135(*base.Module, int32) int32
 
-//go:linkname Fn10371 github.com/goccy/googlesqlwasm2go/p10.Fn10371
-func Fn10371(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42138 github.com/goccy/googlesqlwasm2go/p128.Fn42138
+func Fn42138(*base.Module, int32) int32
 
-//go:linkname Fn10372 github.com/goccy/googlesqlwasm2go/p10.Fn10372
-func Fn10372(m *base.Module, l0 int32)
+//go:linkname Fn42139 github.com/goccy/googlesqlwasm2go/p169.Fn42139
+func Fn42139(*base.Module, int32, int32, int32)
 
-//go:linkname Fn10375 github.com/goccy/googlesqlwasm2go/p10.Fn10375
-func Fn10375(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42140 github.com/goccy/googlesqlwasm2go/p173.Fn42140
+func Fn42140(*base.Module, int32, int32, int32)
 
-//go:linkname Fn10379 github.com/goccy/googlesqlwasm2go/p9.Fn10379
-func Fn10379(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42141 github.com/goccy/googlesqlwasm2go/p170.Fn42141
+func Fn42141(*base.Module, int32, int32)
 
-//go:linkname Fn10455 github.com/goccy/googlesqlwasm2go/p10.Fn10455
-func Fn10455(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42142 github.com/goccy/googlesqlwasm2go/p117.Fn42142
+func Fn42142(*base.Module, int32, int32, int32)
 
-//go:linkname Fn10477 github.com/goccy/googlesqlwasm2go/p10.Fn10477
-func Fn10477(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42143 github.com/goccy/googlesqlwasm2go/p175.Fn42143
+func Fn42143(*base.Module, int32)
 
-//go:linkname Fn10479 github.com/goccy/googlesqlwasm2go/p10.Fn10479
-func Fn10479(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42147 github.com/goccy/googlesqlwasm2go/p114.Fn42147
+func Fn42147(*base.Module, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn10505 github.com/goccy/googlesqlwasm2go/p10.Fn10505
-func Fn10505(m *base.Module, l0 int32)
+//go:linkname Fn42149 github.com/goccy/googlesqlwasm2go/p112.Fn42149
+func Fn42149(*base.Module, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn10509 github.com/goccy/googlesqlwasm2go/p9.Fn10509
-func Fn10509(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42151 github.com/goccy/googlesqlwasm2go/p115.Fn42151
+func Fn42151(*base.Module, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn10782 github.com/goccy/googlesqlwasm2go/p9.Fn10782
-func Fn10782(m *base.Module, l0 int32)
+//go:linkname Fn42152 github.com/goccy/googlesqlwasm2go/p126.Fn42152
+func Fn42152(*base.Module, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn10786 github.com/goccy/googlesqlwasm2go/p10.Fn10786
-func Fn10786(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42154 github.com/goccy/googlesqlwasm2go/p173.Fn42154
+func Fn42154(*base.Module, int32, int32, int32)
 
-//go:linkname Fn10788 github.com/goccy/googlesqlwasm2go/p10.Fn10788
-func Fn10788(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42155 github.com/goccy/googlesqlwasm2go/p101.Fn42155
+func Fn42155(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn10883 github.com/goccy/googlesqlwasm2go/p10.Fn10883
-func Fn10883(m *base.Module, l0 int32)
+//go:linkname Fn42157 github.com/goccy/googlesqlwasm2go/p173.Fn42157
+func Fn42157(*base.Module, int32, int32, int32)
 
-//go:linkname Fn10904 github.com/goccy/googlesqlwasm2go/p10.Fn10904
-func Fn10904(m *base.Module, l0 int32)
+//go:linkname Fn42158 github.com/goccy/googlesqlwasm2go/p146.Fn42158
+func Fn42158(*base.Module, int32, int32)
 
-//go:linkname Fn10910 github.com/goccy/googlesqlwasm2go/p10.Fn10910
-func Fn10910(m *base.Module, l0 int32)
+//go:linkname Fn42159 github.com/goccy/googlesqlwasm2go/p114.Fn42159
+func Fn42159(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn10921 github.com/goccy/googlesqlwasm2go/p9.Fn10921
-func Fn10921(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42161 github.com/goccy/googlesqlwasm2go/p114.Fn42161
+func Fn42161(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn11104 github.com/goccy/googlesqlwasm2go/p10.Fn11104
-func Fn11104(m *base.Module, l0 int32)
+//go:linkname Fn42162 github.com/goccy/googlesqlwasm2go/p175.Fn42162
+func Fn42162(*base.Module, int32)
 
-//go:linkname Fn11107 github.com/goccy/googlesqlwasm2go/p10.Fn11107
-func Fn11107(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42163 github.com/goccy/googlesqlwasm2go/p104.Fn42163
+func Fn42163(*base.Module, int32, int32, int32, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn11110 github.com/goccy/googlesqlwasm2go/p9.Fn11110
-func Fn11110(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42164 github.com/goccy/googlesqlwasm2go/p129.Fn42164
+func Fn42164(*base.Module, int32, int32, int32, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn11236 github.com/goccy/googlesqlwasm2go/p10.Fn11236
-func Fn11236(m *base.Module, l0 int32)
+//go:linkname Fn42166 github.com/goccy/googlesqlwasm2go/p175.Fn42166
+func Fn42166(*base.Module, int32) int32
 
-//go:linkname Fn11383 github.com/goccy/googlesqlwasm2go/p10.Fn11383
-func Fn11383(m *base.Module, l0 int32)
+//go:linkname Fn42170 github.com/goccy/googlesqlwasm2go/p175.Fn42170
+func Fn42170(*base.Module, int32) int32
 
-//go:linkname Fn11395 github.com/goccy/googlesqlwasm2go/p10.Fn11395
-func Fn11395(m *base.Module, l0 int32)
+//go:linkname Fn42171 github.com/goccy/googlesqlwasm2go/p175.Fn42171
+func Fn42171(*base.Module, int32) int32
 
-//go:linkname Fn11399 github.com/goccy/googlesqlwasm2go/p9.Fn11399
-func Fn11399(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42172 github.com/goccy/googlesqlwasm2go/p93.Fn42172
+func Fn42172(*base.Module, int32, int32, int32, int32, int32, int32, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn11675 github.com/goccy/googlesqlwasm2go/p10.Fn11675
-func Fn11675(m *base.Module, l0 int32)
+//go:linkname Fn42174 github.com/goccy/googlesqlwasm2go/p175.Fn42174
+func Fn42174(*base.Module, int32)
 
-//go:linkname Fn11678 github.com/goccy/googlesqlwasm2go/p9.Fn11678
-func Fn11678(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42175 github.com/goccy/googlesqlwasm2go/p175.Fn42175
+func Fn42175(*base.Module, int32) int32
 
-//go:linkname Fn11701 github.com/goccy/googlesqlwasm2go/p10.Fn11701
-func Fn11701(m *base.Module, l0 int32)
+//go:linkname Fn42177 github.com/goccy/googlesqlwasm2go/p146.Fn42177
+func Fn42177(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn11735 github.com/goccy/googlesqlwasm2go/p10.Fn11735
-func Fn11735(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42178 github.com/goccy/googlesqlwasm2go/p146.Fn42178
+func Fn42178(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn11738 github.com/goccy/googlesqlwasm2go/p5.Fn11738
-func Fn11738(m *base.Module, l0 int32)
+//go:linkname Fn42179 github.com/goccy/googlesqlwasm2go/p142.Fn42179
+func Fn42179(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn11743 github.com/goccy/googlesqlwasm2go/p10.Fn11743
-func Fn11743(m *base.Module, l0 int32)
+//go:linkname Fn42180 github.com/goccy/googlesqlwasm2go/p175.Fn42180
+func Fn42180(*base.Module, int32)
 
-//go:linkname Fn11752 github.com/goccy/googlesqlwasm2go/p10.Fn11752
-func Fn11752(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42181 github.com/goccy/googlesqlwasm2go/p175.Fn42181
+func Fn42181(*base.Module, int32) int32
 
-//go:linkname Fn11758 github.com/goccy/googlesqlwasm2go/p9.Fn11758
-func Fn11758(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42183 github.com/goccy/googlesqlwasm2go/p175.Fn42183
+func Fn42183(*base.Module, int32) int32
 
-//go:linkname Fn11761 github.com/goccy/googlesqlwasm2go/p10.Fn11761
-func Fn11761(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42186 github.com/goccy/googlesqlwasm2go/p166.Fn42186
+func Fn42186(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn11763 github.com/goccy/googlesqlwasm2go/p9.Fn11763
-func Fn11763(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42187 github.com/goccy/googlesqlwasm2go/p169.Fn42187
+func Fn42187(*base.Module, int32, int32) int32
 
-//go:linkname Fn11926 github.com/goccy/googlesqlwasm2go/p9.Fn11926
-func Fn11926(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42188 github.com/goccy/googlesqlwasm2go/p163.Fn42188
+func Fn42188(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn11928 github.com/goccy/googlesqlwasm2go/p10.Fn11928
-func Fn11928(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42189 github.com/goccy/googlesqlwasm2go/p107.Fn42189
+func Fn42189(*base.Module, int32, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn11950 github.com/goccy/googlesqlwasm2go/p10.Fn11950
-func Fn11950(m *base.Module, l0 int32)
+//go:linkname Fn42191 github.com/goccy/googlesqlwasm2go/p114.Fn42191
+func Fn42191(*base.Module, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn11958 github.com/goccy/googlesqlwasm2go/p10.Fn11958
-func Fn11958(m *base.Module, l0 int32)
+//go:linkname Fn42194 github.com/goccy/googlesqlwasm2go/p172.Fn42194
+func Fn42194(*base.Module, int32, int32) int32
 
-//go:linkname Fn11961 github.com/goccy/googlesqlwasm2go/p9.Fn11961
-func Fn11961(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42196 github.com/goccy/googlesqlwasm2go/p173.Fn42196
+func Fn42196(*base.Module, int32, int32, int32)
 
-//go:linkname Fn12084 github.com/goccy/googlesqlwasm2go/p10.Fn12084
-func Fn12084(m *base.Module, l0 int32)
+//go:linkname Fn42197 github.com/goccy/googlesqlwasm2go/p107.Fn42197
+func Fn42197(*base.Module, int32, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn12117 github.com/goccy/googlesqlwasm2go/p10.Fn12117
-func Fn12117(m *base.Module, l0 int32)
+//go:linkname Fn42200 github.com/goccy/googlesqlwasm2go/p109.Fn42200
+func Fn42200(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn12126 github.com/goccy/googlesqlwasm2go/p9.Fn12126
-func Fn12126(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42201 github.com/goccy/googlesqlwasm2go/p106.Fn42201
+func Fn42201(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn12189 github.com/goccy/googlesqlwasm2go/p9.Fn12189
-func Fn12189(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42205 github.com/goccy/googlesqlwasm2go/p175.Fn42205
+func Fn42205(*base.Module, int32) int32
 
-//go:linkname Fn12212 github.com/goccy/googlesqlwasm2go/p10.Fn12212
-func Fn12212(m *base.Module, l0 int32)
+//go:linkname Fn42206 github.com/goccy/googlesqlwasm2go/p175.Fn42206
+func Fn42206(*base.Module, int32) int32
 
-//go:linkname Fn12223 github.com/goccy/googlesqlwasm2go/p10.Fn12223
-func Fn12223(m *base.Module, l0 int32)
+//go:linkname Fn42207 github.com/goccy/googlesqlwasm2go/p126.Fn42207
+func Fn42207(*base.Module, int32, int32, int32, int32, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn12229 github.com/goccy/googlesqlwasm2go/p9.Fn12229
-func Fn12229(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42211 github.com/goccy/googlesqlwasm2go/p175.Fn42211
+func Fn42211(*base.Module, int32) int32
 
-//go:linkname Fn12282 github.com/goccy/googlesqlwasm2go/p5.Fn12282
-func Fn12282(m *base.Module, l0 int32)
+//go:linkname Fn42212 github.com/goccy/googlesqlwasm2go/p88.Fn42212
+func Fn42212(*base.Module, int32, int32, int32, int32, int32, int32, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn12295 github.com/goccy/googlesqlwasm2go/p9.Fn12295
-func Fn12295(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42213 github.com/goccy/googlesqlwasm2go/p173.Fn42213
+func Fn42213(*base.Module, int32, int32, int32)
 
-//go:linkname Fn12297 github.com/goccy/googlesqlwasm2go/p5.Fn12297
-func Fn12297(m *base.Module, l0 int32)
+//go:linkname Fn42214 github.com/goccy/googlesqlwasm2go/p128.Fn42214
+func Fn42214(*base.Module, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn12301 github.com/goccy/googlesqlwasm2go/p9.Fn12301
-func Fn12301(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42215 github.com/goccy/googlesqlwasm2go/p153.Fn42215
+func Fn42215(*base.Module, int32, int32, int32)
 
-//go:linkname Fn12303 github.com/goccy/googlesqlwasm2go/p9.Fn12303
-func Fn12303(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42216 github.com/goccy/googlesqlwasm2go/p169.Fn42216
+func Fn42216(*base.Module, int32, int32) int32
 
-//go:linkname Fn12567 github.com/goccy/googlesqlwasm2go/p10.Fn12567
-func Fn12567(m *base.Module, l0 int32)
+//go:linkname Fn42217 github.com/goccy/googlesqlwasm2go/p162.Fn42217
+func Fn42217(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn12570 github.com/goccy/googlesqlwasm2go/p9.Fn12570
-func Fn12570(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42221 github.com/goccy/googlesqlwasm2go/p173.Fn42221
+func Fn42221(*base.Module, int32, int32, int32)
 
-//go:linkname Fn12589 github.com/goccy/googlesqlwasm2go/p10.Fn12589
-func Fn12589(m *base.Module, l0 int32)
+//go:linkname Fn42222 github.com/goccy/googlesqlwasm2go/p175.Fn42222
+func Fn42222(*base.Module, int32) int32
 
-//go:linkname Fn12592 github.com/goccy/googlesqlwasm2go/p9.Fn12592
-func Fn12592(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42223 github.com/goccy/googlesqlwasm2go/p157.Fn42223
+func Fn42223(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn12610 github.com/goccy/googlesqlwasm2go/p10.Fn12610
-func Fn12610(m *base.Module, l0 int32)
+//go:linkname Fn42224 github.com/goccy/googlesqlwasm2go/p130.Fn42224
+func Fn42224(*base.Module, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn12614 github.com/goccy/googlesqlwasm2go/p10.Fn12614
-func Fn12614(m *base.Module, l0 int32)
+//go:linkname Fn42226 github.com/goccy/googlesqlwasm2go/p163.Fn42226
+func Fn42226(*base.Module, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn12617 github.com/goccy/googlesqlwasm2go/p9.Fn12617
-func Fn12617(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42227 github.com/goccy/googlesqlwasm2go/p162.Fn42227
+func Fn42227(*base.Module, int32, int32, int32, int32, int32)
 
-//go:linkname Fn12637 github.com/goccy/googlesqlwasm2go/p10.Fn12637
-func Fn12637(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42228 github.com/goccy/googlesqlwasm2go/p175.Fn42228
+func Fn42228(*base.Module, int32)
 
-//go:linkname Fn12659 github.com/goccy/googlesqlwasm2go/p10.Fn12659
-func Fn12659(m *base.Module, l0 int32)
+//go:linkname Fn42229 github.com/goccy/googlesqlwasm2go/p166.Fn42229
+func Fn42229(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn12663 github.com/goccy/googlesqlwasm2go/p10.Fn12663
-func Fn12663(m *base.Module, l0 int32)
+//go:linkname Fn42230 github.com/goccy/googlesqlwasm2go/p164.Fn42230
+func Fn42230(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn12667 github.com/goccy/googlesqlwasm2go/p9.Fn12667
-func Fn12667(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42231 github.com/goccy/googlesqlwasm2go/p171.Fn42231
+func Fn42231(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn12684 github.com/goccy/googlesqlwasm2go/p5.Fn12684
-func Fn12684(m *base.Module, l0 int32)
+//go:linkname Fn42232 github.com/goccy/googlesqlwasm2go/p171.Fn42232
+func Fn42232(*base.Module, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn12685 github.com/goccy/googlesqlwasm2go/p5.Fn12685
-func Fn12685(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42233 github.com/goccy/googlesqlwasm2go/p172.Fn42233
+func Fn42233(*base.Module, int32)
 
-//go:linkname Fn12687 github.com/goccy/googlesqlwasm2go/p9.Fn12687
-func Fn12687(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42234 github.com/goccy/googlesqlwasm2go/p112.Fn42234
+func Fn42234(*base.Module, int32, int32, int32)
 
-//go:linkname Fn12830 github.com/goccy/googlesqlwasm2go/p10.Fn12830
-func Fn12830(m *base.Module, l0 int32)
+//go:linkname Fn42235 github.com/goccy/googlesqlwasm2go/p171.Fn42235
+func Fn42235(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn12834 github.com/goccy/googlesqlwasm2go/p10.Fn12834
-func Fn12834(m *base.Module, l0 int32)
+//go:linkname Fn42236 github.com/goccy/googlesqlwasm2go/p171.Fn42236
+func Fn42236(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn12837 github.com/goccy/googlesqlwasm2go/p9.Fn12837
-func Fn12837(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42237 github.com/goccy/googlesqlwasm2go/p106.Fn42237
+func Fn42237(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn12937 github.com/goccy/googlesqlwasm2go/p10.Fn12937
-func Fn12937(m *base.Module, l0 int32)
+//go:linkname Fn42238 github.com/goccy/googlesqlwasm2go/p104.Fn42238
+func Fn42238(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn12938 github.com/goccy/googlesqlwasm2go/p9.Fn12938
-func Fn12938(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42239 github.com/goccy/googlesqlwasm2go/p105.Fn42239
+func Fn42239(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn12940 github.com/goccy/googlesqlwasm2go/p10.Fn12940
-func Fn12940(m *base.Module, l0 int32)
+//go:linkname Fn42240 github.com/goccy/googlesqlwasm2go/p107.Fn42240
+func Fn42240(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn12944 github.com/goccy/googlesqlwasm2go/p9.Fn12944
-func Fn12944(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42241 github.com/goccy/googlesqlwasm2go/p175.Fn42241
+func Fn42241(*base.Module, int32) int32
 
-//go:linkname Fn12948 github.com/goccy/googlesqlwasm2go/p9.Fn12948
-func Fn12948(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42242 github.com/goccy/googlesqlwasm2go/p112.Fn42242
+func Fn42242(*base.Module, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn13036 github.com/goccy/googlesqlwasm2go/p10.Fn13036
-func Fn13036(m *base.Module, l0 int32)
+//go:linkname Fn42243 github.com/goccy/googlesqlwasm2go/p106.Fn42243
+func Fn42243(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn13040 github.com/goccy/googlesqlwasm2go/p10.Fn13040
-func Fn13040(m *base.Module, l0 int32)
+//go:linkname Fn42244 github.com/goccy/googlesqlwasm2go/p90.Fn42244
+func Fn42244(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn13043 github.com/goccy/googlesqlwasm2go/p9.Fn13043
-func Fn13043(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42245 github.com/goccy/googlesqlwasm2go/p169.Fn42245
+func Fn42245(*base.Module, int32, int32, int32)
 
-//go:linkname Fn13284 github.com/goccy/googlesqlwasm2go/p10.Fn13284
-func Fn13284(m *base.Module, l0 int32)
+//go:linkname Fn42246 github.com/goccy/googlesqlwasm2go/p85.Fn42246
+func Fn42246(*base.Module, int32, int32, int32)
 
-//go:linkname Fn13287 github.com/goccy/googlesqlwasm2go/p9.Fn13287
-func Fn13287(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42247 github.com/goccy/googlesqlwasm2go/p175.Fn42247
+func Fn42247(*base.Module, int32) int32
 
-//go:linkname Fn13335 github.com/goccy/googlesqlwasm2go/p10.Fn13335
-func Fn13335(m *base.Module, l0 int32)
+//go:linkname Fn42248 github.com/goccy/googlesqlwasm2go/p112.Fn42248
+func Fn42248(*base.Module, int32, int32, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn13336 github.com/goccy/googlesqlwasm2go/p9.Fn13336
-func Fn13336(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42249 github.com/goccy/googlesqlwasm2go/p84.Fn42249
+func Fn42249(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn13338 github.com/goccy/googlesqlwasm2go/p9.Fn13338
-func Fn13338(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42250 github.com/goccy/googlesqlwasm2go/p166.Fn42250
+func Fn42250(*base.Module, int32, int32, int32)
 
-//go:linkname Fn13387 github.com/goccy/googlesqlwasm2go/p10.Fn13387
-func Fn13387(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42251 github.com/goccy/googlesqlwasm2go/p95.Fn42251
+func Fn42251(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn13450 github.com/goccy/googlesqlwasm2go/p10.Fn13450
-func Fn13450(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42252 github.com/goccy/googlesqlwasm2go/p175.Fn42252
+func Fn42252(*base.Module, int32)
 
-//go:linkname Fn13616 github.com/goccy/googlesqlwasm2go/p10.Fn13616
-func Fn13616(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42253 github.com/goccy/googlesqlwasm2go/p175.Fn42253
+func Fn42253(*base.Module, int32) int32
 
-//go:linkname Fn13690 github.com/goccy/googlesqlwasm2go/p10.Fn13690
-func Fn13690(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42254 github.com/goccy/googlesqlwasm2go/p114.Fn42254
+func Fn42254(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn13732 github.com/goccy/googlesqlwasm2go/p10.Fn13732
-func Fn13732(m *base.Module, l0 int32)
+//go:linkname Fn42255 github.com/goccy/googlesqlwasm2go/p130.Fn42255
+func Fn42255(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn13739 github.com/goccy/googlesqlwasm2go/p9.Fn13739
-func Fn13739(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42256 github.com/goccy/googlesqlwasm2go/p167.Fn42256
+func Fn42256(*base.Module, int32, int32, int32)
 
-//go:linkname Fn13831 github.com/goccy/googlesqlwasm2go/p10.Fn13831
-func Fn13831(m *base.Module, l0 int32)
+//go:linkname Fn42257 github.com/goccy/googlesqlwasm2go/p172.Fn42257
+func Fn42257(*base.Module, int32)
 
-//go:linkname Fn13838 github.com/goccy/googlesqlwasm2go/p5.Fn13838
-func Fn13838(m *base.Module, l0 int32)
+//go:linkname Fn42258 github.com/goccy/googlesqlwasm2go/p175.Fn42258
+func Fn42258(*base.Module, int32) int32
 
-//go:linkname Fn13842 github.com/goccy/googlesqlwasm2go/p5.Fn13842
-func Fn13842(m *base.Module, l0 int32)
+//go:linkname Fn42259 github.com/goccy/googlesqlwasm2go/p85.Fn42259
+func Fn42259(*base.Module, int32, int32, int32, int32, int32, int32, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn13855 github.com/goccy/googlesqlwasm2go/p10.Fn13855
-func Fn13855(m *base.Module, l0 int32)
+//go:linkname Fn42260 github.com/goccy/googlesqlwasm2go/p163.Fn42260
+func Fn42260(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn13858 github.com/goccy/googlesqlwasm2go/p5.Fn13858
-func Fn13858(m *base.Module, l0 int32)
+//go:linkname Fn42261 github.com/goccy/googlesqlwasm2go/p175.Fn42261
+func Fn42261(*base.Module, int32) int32
 
-//go:linkname Fn13862 github.com/goccy/googlesqlwasm2go/p5.Fn13862
-func Fn13862(m *base.Module, l0 int32)
+//go:linkname Fn42262 github.com/goccy/googlesqlwasm2go/p94.Fn42262
+func Fn42262(*base.Module, int32, int32, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn13865 github.com/goccy/googlesqlwasm2go/p5.Fn13865
-func Fn13865(m *base.Module, l0 int32)
+//go:linkname Fn42263 github.com/goccy/googlesqlwasm2go/p173.Fn42263
+func Fn42263(*base.Module, int32, int32, int32)
 
-//go:linkname Fn13868 github.com/goccy/googlesqlwasm2go/p9.Fn13868
-func Fn13868(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42264 github.com/goccy/googlesqlwasm2go/p158.Fn42264
+func Fn42264(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn13870 github.com/goccy/googlesqlwasm2go/p9.Fn13870
-func Fn13870(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42266 github.com/goccy/googlesqlwasm2go/p165.Fn42266
+func Fn42266(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn13872 github.com/goccy/googlesqlwasm2go/p10.Fn13872
-func Fn13872(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42267 github.com/goccy/googlesqlwasm2go/p131.Fn42267
+func Fn42267(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn13874 github.com/goccy/googlesqlwasm2go/p9.Fn13874
-func Fn13874(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42268 github.com/goccy/googlesqlwasm2go/p163.Fn42268
+func Fn42268(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn13876 github.com/goccy/googlesqlwasm2go/p9.Fn13876
-func Fn13876(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42270 github.com/goccy/googlesqlwasm2go/p175.Fn42270
+func Fn42270(*base.Module, int32) int32
 
-//go:linkname Fn13897 github.com/goccy/googlesqlwasm2go/p5.Fn13897
-func Fn13897(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42271 github.com/goccy/googlesqlwasm2go/p118.Fn42271
+func Fn42271(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn13899 github.com/goccy/googlesqlwasm2go/p9.Fn13899
-func Fn13899(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42272 github.com/goccy/googlesqlwasm2go/p165.Fn42272
+func Fn42272(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn13963 github.com/goccy/googlesqlwasm2go/p10.Fn13963
-func Fn13963(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42273 github.com/goccy/googlesqlwasm2go/p131.Fn42273
+func Fn42273(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn13965 github.com/goccy/googlesqlwasm2go/p10.Fn13965
-func Fn13965(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42274 github.com/goccy/googlesqlwasm2go/p172.Fn42274
+func Fn42274(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn16164 github.com/goccy/googlesqlwasm2go/p9.Fn16164
-func Fn16164(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42275 github.com/goccy/googlesqlwasm2go/p172.Fn42275
+func Fn42275(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn16278 github.com/goccy/googlesqlwasm2go/p9.Fn16278
-func Fn16278(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42276 github.com/goccy/googlesqlwasm2go/p111.Fn42276
+func Fn42276(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn16983 github.com/goccy/googlesqlwasm2go/p9.Fn16983
-func Fn16983(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42277 github.com/goccy/googlesqlwasm2go/p163.Fn42277
+func Fn42277(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn16991 github.com/goccy/googlesqlwasm2go/p9.Fn16991
-func Fn16991(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42279 github.com/goccy/googlesqlwasm2go/p163.Fn42279
+func Fn42279(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn16999 github.com/goccy/googlesqlwasm2go/p9.Fn16999
-func Fn16999(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42280 github.com/goccy/googlesqlwasm2go/p107.Fn42280
+func Fn42280(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn17051 github.com/goccy/googlesqlwasm2go/p9.Fn17051
-func Fn17051(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42281 github.com/goccy/googlesqlwasm2go/p170.Fn42281
+func Fn42281(*base.Module, int32, int32)
 
-//go:linkname Fn17054 github.com/goccy/googlesqlwasm2go/p9.Fn17054
-func Fn17054(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42283 github.com/goccy/googlesqlwasm2go/p175.Fn42283
+func Fn42283(*base.Module, int32) int32
 
-//go:linkname Fn17057 github.com/goccy/googlesqlwasm2go/p9.Fn17057
-func Fn17057(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42284 github.com/goccy/googlesqlwasm2go/p170.Fn42284
+func Fn42284(*base.Module, int32, int32)
 
-//go:linkname Fn17072 github.com/goccy/googlesqlwasm2go/p9.Fn17072
-func Fn17072(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42285 github.com/goccy/googlesqlwasm2go/p175.Fn42285
+func Fn42285(*base.Module, int32)
 
-//go:linkname Fn17075 github.com/goccy/googlesqlwasm2go/p9.Fn17075
-func Fn17075(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42286 github.com/goccy/googlesqlwasm2go/p175.Fn42286
+func Fn42286(*base.Module, int32) int32
 
-//go:linkname Fn17101 github.com/goccy/googlesqlwasm2go/p9.Fn17101
-func Fn17101(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42287 github.com/goccy/googlesqlwasm2go/p167.Fn42287
+func Fn42287(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn17103 github.com/goccy/googlesqlwasm2go/p9.Fn17103
-func Fn17103(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42288 github.com/goccy/googlesqlwasm2go/p172.Fn42288
+func Fn42288(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn17107 github.com/goccy/googlesqlwasm2go/p9.Fn17107
-func Fn17107(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42289 github.com/goccy/googlesqlwasm2go/p171.Fn42289
+func Fn42289(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn17110 github.com/goccy/googlesqlwasm2go/p9.Fn17110
-func Fn17110(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42290 github.com/goccy/googlesqlwasm2go/p171.Fn42290
+func Fn42290(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn17112 github.com/goccy/googlesqlwasm2go/p9.Fn17112
-func Fn17112(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42291 github.com/goccy/googlesqlwasm2go/p171.Fn42291
+func Fn42291(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn17116 github.com/goccy/googlesqlwasm2go/p9.Fn17116
-func Fn17116(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42292 github.com/goccy/googlesqlwasm2go/p171.Fn42292
+func Fn42292(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn17126 github.com/goccy/googlesqlwasm2go/p9.Fn17126
-func Fn17126(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42293 github.com/goccy/googlesqlwasm2go/p170.Fn42293
+func Fn42293(*base.Module, int32, int32)
 
-//go:linkname Fn17135 github.com/goccy/googlesqlwasm2go/p9.Fn17135
-func Fn17135(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42294 github.com/goccy/googlesqlwasm2go/p172.Fn42294
+func Fn42294(*base.Module, int32)
 
-//go:linkname Fn17142 github.com/goccy/googlesqlwasm2go/p9.Fn17142
-func Fn17142(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42295 github.com/goccy/googlesqlwasm2go/p170.Fn42295
+func Fn42295(*base.Module, int32, int32)
 
-//go:linkname Fn17149 github.com/goccy/googlesqlwasm2go/p9.Fn17149
-func Fn17149(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42296 github.com/goccy/googlesqlwasm2go/p105.Fn42296
+func Fn42296(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn17153 github.com/goccy/googlesqlwasm2go/p9.Fn17153
-func Fn17153(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42297 github.com/goccy/googlesqlwasm2go/p130.Fn42297
+func Fn42297(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn17156 github.com/goccy/googlesqlwasm2go/p9.Fn17156
-func Fn17156(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42298 github.com/goccy/googlesqlwasm2go/p165.Fn42298
+func Fn42298(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn17161 github.com/goccy/googlesqlwasm2go/p9.Fn17161
-func Fn17161(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42299 github.com/goccy/googlesqlwasm2go/p172.Fn42299
+func Fn42299(*base.Module, int32)
 
-//go:linkname Fn17164 github.com/goccy/googlesqlwasm2go/p9.Fn17164
-func Fn17164(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42300 github.com/goccy/googlesqlwasm2go/p167.Fn42300
+func Fn42300(*base.Module, int32, int32, int32)
 
-//go:linkname Fn17167 github.com/goccy/googlesqlwasm2go/p9.Fn17167
-func Fn17167(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42301 github.com/goccy/googlesqlwasm2go/p88.Fn42301
+func Fn42301(*base.Module, int32, int32, int32)
 
-//go:linkname Fn17170 github.com/goccy/googlesqlwasm2go/p9.Fn17170
-func Fn17170(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42302 github.com/goccy/googlesqlwasm2go/p105.Fn42302
+func Fn42302(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn17177 github.com/goccy/googlesqlwasm2go/p9.Fn17177
-func Fn17177(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42304 github.com/goccy/googlesqlwasm2go/p172.Fn42304
+func Fn42304(*base.Module, int32, int32, int32)
 
-//go:linkname Fn17180 github.com/goccy/googlesqlwasm2go/p5.Fn17180
-func Fn17180(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42305 github.com/goccy/googlesqlwasm2go/p172.Fn42305
+func Fn42305(*base.Module, int32, int32, int32)
 
-//go:linkname Fn17182 github.com/goccy/googlesqlwasm2go/p5.Fn17182
-func Fn17182(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42306 github.com/goccy/googlesqlwasm2go/p171.Fn42306
+func Fn42306(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn17332 github.com/goccy/googlesqlwasm2go/p10.Fn17332
-func Fn17332(m *base.Module, l0 int32) int32
+//go:linkname Fn42307 github.com/goccy/googlesqlwasm2go/p173.Fn42307
+func Fn42307(*base.Module, int32, int32, int32)
 
-//go:linkname Fn17355 github.com/goccy/googlesqlwasm2go/p6.Fn17355
-func Fn17355(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42308 github.com/goccy/googlesqlwasm2go/p94.Fn42308
+func Fn42308(*base.Module, int32, int32, int32)
 
-//go:linkname Fn17359 github.com/goccy/googlesqlwasm2go/p10.Fn17359
-func Fn17359(m *base.Module, l0 int32) int32
+//go:linkname Fn42309 github.com/goccy/googlesqlwasm2go/p171.Fn42309
+func Fn42309(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn17514 github.com/goccy/googlesqlwasm2go/p9.Fn17514
-func Fn17514(m *base.Module, l0 int32) int32
+//go:linkname Fn42310 github.com/goccy/googlesqlwasm2go/p108.Fn42310
+func Fn42310(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn17671 github.com/goccy/googlesqlwasm2go/p10.Fn17671
-func Fn17671(m *base.Module, l0 int32)
+//go:linkname Fn42311 github.com/goccy/googlesqlwasm2go/p106.Fn42311
+func Fn42311(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn17672 github.com/goccy/googlesqlwasm2go/p10.Fn17672
-func Fn17672(m *base.Module, l0 int32)
+//go:linkname Fn42312 github.com/goccy/googlesqlwasm2go/p100.Fn42312
+func Fn42312(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn17673 github.com/goccy/googlesqlwasm2go/p10.Fn17673
-func Fn17673(m *base.Module, l0 int32)
+//go:linkname Fn42313 github.com/goccy/googlesqlwasm2go/p175.Fn42313
+func Fn42313(*base.Module, int32) int32
 
-//go:linkname Fn17674 github.com/goccy/googlesqlwasm2go/p10.Fn17674
-func Fn17674(m *base.Module, l0 int32)
+//go:linkname Fn42314 github.com/goccy/googlesqlwasm2go/p171.Fn42314
+func Fn42314(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn17675 github.com/goccy/googlesqlwasm2go/p10.Fn17675
-func Fn17675(m *base.Module, l0 int32)
+//go:linkname Fn42315 github.com/goccy/googlesqlwasm2go/p162.Fn42315
+func Fn42315(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn17702 github.com/goccy/googlesqlwasm2go/p10.Fn17702
-func Fn17702(m *base.Module, l0 int32)
+//go:linkname Fn42317 github.com/goccy/googlesqlwasm2go/p105.Fn42317
+func Fn42317(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn17704 github.com/goccy/googlesqlwasm2go/p10.Fn17704
-func Fn17704(m *base.Module, l0 int32)
+//go:linkname Fn42318 github.com/goccy/googlesqlwasm2go/p175.Fn42318
+func Fn42318(*base.Module, int32) int32
 
-//go:linkname Fn17712 github.com/goccy/googlesqlwasm2go/p9.Fn17712
-func Fn17712(m *base.Module, l0 int32)
+//go:linkname Fn42319 github.com/goccy/googlesqlwasm2go/p175.Fn42319
+func Fn42319(*base.Module, int32)
 
-//go:linkname Fn17720 github.com/goccy/googlesqlwasm2go/p10.Fn17720
-func Fn17720(m *base.Module, l0 int32)
+//go:linkname Fn42320 github.com/goccy/googlesqlwasm2go/p170.Fn42320
+func Fn42320(*base.Module, int32, int32)
 
-//go:linkname Fn17732 github.com/goccy/googlesqlwasm2go/p10.Fn17732
-func Fn17732(m *base.Module, l0 int32)
+//go:linkname Fn42321 github.com/goccy/googlesqlwasm2go/p172.Fn42321
+func Fn42321(*base.Module, int32, int32) int32
 
-//go:linkname Fn17753 github.com/goccy/googlesqlwasm2go/p10.Fn17753
-func Fn17753(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42322 github.com/goccy/googlesqlwasm2go/p175.Fn42322
+func Fn42322(*base.Module, int32) int32
 
-//go:linkname Fn17755 github.com/goccy/googlesqlwasm2go/p9.Fn17755
-func Fn17755(m *base.Module, l0 int32)
+//go:linkname Fn42323 github.com/goccy/googlesqlwasm2go/p170.Fn42323
+func Fn42323(*base.Module, int32, int32)
 
-//go:linkname Fn17773 github.com/goccy/googlesqlwasm2go/p10.Fn17773
-func Fn17773(m *base.Module, l0 int32)
+//go:linkname Fn42324 github.com/goccy/googlesqlwasm2go/p175.Fn42324
+func Fn42324(*base.Module, int32)
 
-//go:linkname Fn17785 github.com/goccy/googlesqlwasm2go/p10.Fn17785
-func Fn17785(m *base.Module, l0 int32)
+//go:linkname Fn42325 github.com/goccy/googlesqlwasm2go/p169.Fn42325
+func Fn42325(*base.Module, int32, int32, int32)
 
-//go:linkname Fn17786 github.com/goccy/googlesqlwasm2go/p10.Fn17786
-func Fn17786(m *base.Module, l0 int32)
+//go:linkname Fn42326 github.com/goccy/googlesqlwasm2go/p163.Fn42326
+func Fn42326(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn17803 github.com/goccy/googlesqlwasm2go/p10.Fn17803
-func Fn17803(m *base.Module, l0 int32)
+//go:linkname Fn42328 github.com/goccy/googlesqlwasm2go/p165.Fn42328
+func Fn42328(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn17810 github.com/goccy/googlesqlwasm2go/p10.Fn17810
-func Fn17810(m *base.Module, l0 int32)
+//go:linkname Fn42329 github.com/goccy/googlesqlwasm2go/p171.Fn42329
+func Fn42329(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn17818 github.com/goccy/googlesqlwasm2go/p10.Fn17818
-func Fn17818(m *base.Module, l0 int32)
+//go:linkname Fn42330 github.com/goccy/googlesqlwasm2go/p171.Fn42330
+func Fn42330(*base.Module, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn17825 github.com/goccy/googlesqlwasm2go/p10.Fn17825
-func Fn17825(m *base.Module, l0 int32)
+//go:linkname Fn42331 github.com/goccy/googlesqlwasm2go/p92.Fn42331
+func Fn42331(*base.Module, int32, int32, int32, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn17826 github.com/goccy/googlesqlwasm2go/p10.Fn17826
-func Fn17826(m *base.Module, l0 int32)
+//go:linkname Fn42332 github.com/goccy/googlesqlwasm2go/p171.Fn42332
+func Fn42332(*base.Module, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn17841 github.com/goccy/googlesqlwasm2go/p9.Fn17841
-func Fn17841(m *base.Module, l0 int32)
+//go:linkname Fn42333 github.com/goccy/googlesqlwasm2go/p175.Fn42333
+func Fn42333(*base.Module, int32)
 
-//go:linkname Fn17855 github.com/goccy/googlesqlwasm2go/p10.Fn17855
-func Fn17855(m *base.Module, l0 int32)
+//go:linkname Fn42334 github.com/goccy/googlesqlwasm2go/p175.Fn42334
+func Fn42334(*base.Module, int32) int32
 
-//go:linkname Fn17858 github.com/goccy/googlesqlwasm2go/p10.Fn17858
-func Fn17858(m *base.Module, l0 int32) int32
+//go:linkname Fn42335 github.com/goccy/googlesqlwasm2go/p175.Fn42335
+func Fn42335(*base.Module, int32) int32
 
-//go:linkname Fn17861 github.com/goccy/googlesqlwasm2go/p9.Fn17861
-func Fn17861(m *base.Module, l0 int32)
+//go:linkname Fn42336 github.com/goccy/googlesqlwasm2go/p107.Fn42336
+func Fn42336(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn17868 github.com/goccy/googlesqlwasm2go/p9.Fn17868
-func Fn17868(m *base.Module, l0 int32)
+//go:linkname Fn42337 github.com/goccy/googlesqlwasm2go/p165.Fn42337
+func Fn42337(*base.Module, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn17870 github.com/goccy/googlesqlwasm2go/p9.Fn17870
-func Fn17870(m *base.Module, l0 int32)
+//go:linkname Fn42339 github.com/goccy/googlesqlwasm2go/p166.Fn42339
+func Fn42339(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn17892 github.com/goccy/googlesqlwasm2go/p9.Fn17892
-func Fn17892(m *base.Module, l0 int32)
+//go:linkname Fn42340 github.com/goccy/googlesqlwasm2go/p115.Fn42340
+func Fn42340(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn17908 github.com/goccy/googlesqlwasm2go/p10.Fn17908
-func Fn17908(m *base.Module, l0 int32)
+//go:linkname Fn42341 github.com/goccy/googlesqlwasm2go/p110.Fn42341
+func Fn42341(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn17958 github.com/goccy/googlesqlwasm2go/p10.Fn17958
-func Fn17958(m *base.Module, l0 int32) int32
+//go:linkname Fn42342 github.com/goccy/googlesqlwasm2go/p108.Fn42342
+func Fn42342(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn17963 github.com/goccy/googlesqlwasm2go/p10.Fn17963
-func Fn17963(m *base.Module, l0 int32)
+//go:linkname Fn42343 github.com/goccy/googlesqlwasm2go/p172.Fn42343
+func Fn42343(*base.Module, int32, int32, int32)
 
-//go:linkname Fn17973 github.com/goccy/googlesqlwasm2go/p9.Fn17973
-func Fn17973(m *base.Module, l0 int32)
+//go:linkname Fn42344 github.com/goccy/googlesqlwasm2go/p115.Fn42344
+func Fn42344(*base.Module, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn17988 github.com/goccy/googlesqlwasm2go/p9.Fn17988
-func Fn17988(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42345 github.com/goccy/googlesqlwasm2go/p161.Fn42345
+func Fn42345(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn17991 github.com/goccy/googlesqlwasm2go/p10.Fn17991
-func Fn17991(m *base.Module, l0 int32)
+//go:linkname Fn42347 github.com/goccy/googlesqlwasm2go/p159.Fn42347
+func Fn42347(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn18036 github.com/goccy/googlesqlwasm2go/p9.Fn18036
-func Fn18036(m *base.Module, l0 int32)
+//go:linkname Fn42349 github.com/goccy/googlesqlwasm2go/p162.Fn42349
+func Fn42349(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn18037 github.com/goccy/googlesqlwasm2go/p9.Fn18037
-func Fn18037(m *base.Module, l0 int32)
+//go:linkname Fn42350 github.com/goccy/googlesqlwasm2go/p161.Fn42350
+func Fn42350(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn18044 github.com/goccy/googlesqlwasm2go/p10.Fn18044
-func Fn18044(m *base.Module, l0 int32)
+//go:linkname Fn42352 github.com/goccy/googlesqlwasm2go/p159.Fn42352
+func Fn42352(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn18149 github.com/goccy/googlesqlwasm2go/p10.Fn18149
-func Fn18149(m *base.Module, l0 int32)
+//go:linkname Fn42353 github.com/goccy/googlesqlwasm2go/p162.Fn42353
+func Fn42353(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn19360 github.com/goccy/googlesqlwasm2go/p10.Fn19360
-func Fn19360(m *base.Module, l0 int32)
+//go:linkname Fn42354 github.com/goccy/googlesqlwasm2go/p165.Fn42354
+func Fn42354(*base.Module, int32, int32, int32)
 
-//go:linkname Fn19366 github.com/goccy/googlesqlwasm2go/p9.Fn19366
-func Fn19366(m *base.Module, l0 int32)
+//go:linkname Fn42356 github.com/goccy/googlesqlwasm2go/p160.Fn42356
+func Fn42356(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn19367 github.com/goccy/googlesqlwasm2go/p9.Fn19367
-func Fn19367(m *base.Module, l0 int32)
+//go:linkname Fn42357 github.com/goccy/googlesqlwasm2go/p111.Fn42357
+func Fn42357(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn19369 github.com/goccy/googlesqlwasm2go/p9.Fn19369
-func Fn19369(m *base.Module, l0 int32)
+//go:linkname Fn42358 github.com/goccy/googlesqlwasm2go/p163.Fn42358
+func Fn42358(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn19371 github.com/goccy/googlesqlwasm2go/p9.Fn19371
-func Fn19371(m *base.Module, l0 int32)
+//go:linkname Fn42359 github.com/goccy/googlesqlwasm2go/p108.Fn42359
+func Fn42359(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn19993 github.com/goccy/googlesqlwasm2go/p9.Fn19993
-func Fn19993(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42360 github.com/goccy/googlesqlwasm2go/p104.Fn42360
+func Fn42360(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn19994 github.com/goccy/googlesqlwasm2go/p9.Fn19994
-func Fn19994(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42361 github.com/goccy/googlesqlwasm2go/p175.Fn42361
+func Fn42361(*base.Module, int32) int32
 
-//go:linkname Fn19995 github.com/goccy/googlesqlwasm2go/p9.Fn19995
-func Fn19995(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42362 github.com/goccy/googlesqlwasm2go/p171.Fn42362
+func Fn42362(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn19996 github.com/goccy/googlesqlwasm2go/p10.Fn19996
-func Fn19996(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn42363 github.com/goccy/googlesqlwasm2go/p159.Fn42363
+func Fn42363(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn19997 github.com/goccy/googlesqlwasm2go/p9.Fn19997
-func Fn19997(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42365 github.com/goccy/googlesqlwasm2go/p172.Fn42365
+func Fn42365(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn19998 github.com/goccy/googlesqlwasm2go/p10.Fn19998
-func Fn19998(m *base.Module, l0 int32)
+//go:linkname Fn42366 github.com/goccy/googlesqlwasm2go/p173.Fn42366
+func Fn42366(*base.Module, int32, int32, int32)
 
-//go:linkname Fn19999 github.com/goccy/googlesqlwasm2go/p10.Fn19999
-func Fn19999(m *base.Module, l0 int32)
+//go:linkname Fn42367 github.com/goccy/googlesqlwasm2go/p123.Fn42367
+func Fn42367(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn20000 github.com/goccy/googlesqlwasm2go/p9.Fn20000
-func Fn20000(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42368 github.com/goccy/googlesqlwasm2go/p171.Fn42368
+func Fn42368(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn20001 github.com/goccy/googlesqlwasm2go/p7.Fn20001
-func Fn20001(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42369 github.com/goccy/googlesqlwasm2go/p106.Fn42369
+func Fn42369(*base.Module, int32, int32, int32)
 
-//go:linkname Fn20002 github.com/goccy/googlesqlwasm2go/p10.Fn20002
-func Fn20002(m *base.Module, l0 int32)
+//go:linkname Fn42370 github.com/goccy/googlesqlwasm2go/p171.Fn42370
+func Fn42370(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20003 github.com/goccy/googlesqlwasm2go/p10.Fn20003
-func Fn20003(m *base.Module, l0 int32)
+//go:linkname Fn42371 github.com/goccy/googlesqlwasm2go/p159.Fn42371
+func Fn42371(*base.Module, int32, int32, int32)
 
-//go:linkname Fn20005 github.com/goccy/googlesqlwasm2go/p10.Fn20005
-func Fn20005(m *base.Module, l0 int32)
+//go:linkname Fn42372 github.com/goccy/googlesqlwasm2go/p175.Fn42372
+func Fn42372(*base.Module, int32)
 
-//go:linkname Fn20006 github.com/goccy/googlesqlwasm2go/p9.Fn20006
-func Fn20006(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42373 github.com/goccy/googlesqlwasm2go/p175.Fn42373
+func Fn42373(*base.Module, int32) int32
 
-//go:linkname Fn20008 github.com/goccy/googlesqlwasm2go/p10.Fn20008
-func Fn20008(m *base.Module, l0 int32)
+//go:linkname Fn42374 github.com/goccy/googlesqlwasm2go/p162.Fn42374
+func Fn42374(*base.Module, int32, int32, int32)
 
-//go:linkname Fn20009 github.com/goccy/googlesqlwasm2go/p10.Fn20009
-func Fn20009(m *base.Module, l0 int32)
+//go:linkname Fn42375 github.com/goccy/googlesqlwasm2go/p105.Fn42375
+func Fn42375(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20011 github.com/goccy/googlesqlwasm2go/p9.Fn20011
-func Fn20011(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42376 github.com/goccy/googlesqlwasm2go/p171.Fn42376
+func Fn42376(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20012 github.com/goccy/googlesqlwasm2go/p9.Fn20012
-func Fn20012(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42377 github.com/goccy/googlesqlwasm2go/p175.Fn42377
+func Fn42377(*base.Module, int32) int32
 
-//go:linkname Fn20013 github.com/goccy/googlesqlwasm2go/p10.Fn20013
-func Fn20013(m *base.Module, l0 int32)
+//go:linkname Fn42378 github.com/goccy/googlesqlwasm2go/p175.Fn42378
+func Fn42378(*base.Module, int32)
 
-//go:linkname Fn20014 github.com/goccy/googlesqlwasm2go/p10.Fn20014
-func Fn20014(m *base.Module, l0 int32)
+//go:linkname Fn42379 github.com/goccy/googlesqlwasm2go/p171.Fn42379
+func Fn42379(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20015 github.com/goccy/googlesqlwasm2go/p10.Fn20015
-func Fn20015(m *base.Module, l0 int32)
+//go:linkname Fn42380 github.com/goccy/googlesqlwasm2go/p171.Fn42380
+func Fn42380(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20017 github.com/goccy/googlesqlwasm2go/p9.Fn20017
-func Fn20017(m *base.Module, l0 int32)
+//go:linkname Fn42381 github.com/goccy/googlesqlwasm2go/p160.Fn42381
+func Fn42381(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20019 github.com/goccy/googlesqlwasm2go/p9.Fn20019
-func Fn20019(m *base.Module, l0 int32)
+//go:linkname Fn42383 github.com/goccy/googlesqlwasm2go/p165.Fn42383
+func Fn42383(*base.Module, int32, int32, int32)
 
-//go:linkname Fn20020 github.com/goccy/googlesqlwasm2go/p9.Fn20020
-func Fn20020(m *base.Module, l0 int32)
+//go:linkname Fn42384 github.com/goccy/googlesqlwasm2go/p165.Fn42384
+func Fn42384(*base.Module, int32, int32, int32)
 
-//go:linkname Fn20022 github.com/goccy/googlesqlwasm2go/p9.Fn20022
-func Fn20022(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42385 github.com/goccy/googlesqlwasm2go/p171.Fn42385
+func Fn42385(*base.Module, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn20027 github.com/goccy/googlesqlwasm2go/p10.Fn20027
-func Fn20027(m *base.Module, l0 int32)
+//go:linkname Fn42386 github.com/goccy/googlesqlwasm2go/p169.Fn42386
+func Fn42386(*base.Module, int32, int32, int32)
 
-//go:linkname Fn20030 github.com/goccy/googlesqlwasm2go/p9.Fn20030
-func Fn20030(m *base.Module, l0 int32)
+//go:linkname Fn42387 github.com/goccy/googlesqlwasm2go/p175.Fn42387
+func Fn42387(*base.Module, int32)
 
-//go:linkname Fn20032 github.com/goccy/googlesqlwasm2go/p9.Fn20032
-func Fn20032(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42388 github.com/goccy/googlesqlwasm2go/p172.Fn42388
+func Fn42388(*base.Module, int32, int32) int32
 
-//go:linkname Fn20033 github.com/goccy/googlesqlwasm2go/p10.Fn20033
-func Fn20033(m *base.Module, l0 int32)
+//go:linkname Fn42389 github.com/goccy/googlesqlwasm2go/p175.Fn42389
+func Fn42389(*base.Module, int32) int32
 
-//go:linkname Fn20034 github.com/goccy/googlesqlwasm2go/p9.Fn20034
-func Fn20034(m *base.Module, l0 int32)
+//go:linkname Fn42390 github.com/goccy/googlesqlwasm2go/p175.Fn42390
+func Fn42390(*base.Module, int32)
 
-//go:linkname Fn20036 github.com/goccy/googlesqlwasm2go/p9.Fn20036
-func Fn20036(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42391 github.com/goccy/googlesqlwasm2go/p172.Fn42391
+func Fn42391(*base.Module, int32, int32) int32
 
-//go:linkname Fn20037 github.com/goccy/googlesqlwasm2go/p10.Fn20037
-func Fn20037(m *base.Module, l0 int32)
+//go:linkname Fn42392 github.com/goccy/googlesqlwasm2go/p175.Fn42392
+func Fn42392(*base.Module, int32) int32
 
-//go:linkname Fn20038 github.com/goccy/googlesqlwasm2go/p9.Fn20038
-func Fn20038(m *base.Module, l0 int32)
+//go:linkname Fn42393 github.com/goccy/googlesqlwasm2go/p175.Fn42393
+func Fn42393(*base.Module, int32)
 
-//go:linkname Fn20046 github.com/goccy/googlesqlwasm2go/p9.Fn20046
-func Fn20046(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42394 github.com/goccy/googlesqlwasm2go/p175.Fn42394
+func Fn42394(*base.Module, int32) int32
 
-//go:linkname Fn20049 github.com/goccy/googlesqlwasm2go/p9.Fn20049
-func Fn20049(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42395 github.com/goccy/googlesqlwasm2go/p159.Fn42395
+func Fn42395(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20050 github.com/goccy/googlesqlwasm2go/p9.Fn20050
-func Fn20050(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42396 github.com/goccy/googlesqlwasm2go/p175.Fn42396
+func Fn42396(*base.Module, int32) int32
 
-//go:linkname Fn20051 github.com/goccy/googlesqlwasm2go/p10.Fn20051
-func Fn20051(m *base.Module, l0 int32)
+//go:linkname Fn42397 github.com/goccy/googlesqlwasm2go/p175.Fn42397
+func Fn42397(*base.Module, int32) int32
 
-//go:linkname Fn20052 github.com/goccy/googlesqlwasm2go/p10.Fn20052
-func Fn20052(m *base.Module, l0 int32)
+//go:linkname Fn42399 github.com/goccy/googlesqlwasm2go/p130.Fn42399
+func Fn42399(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20053 github.com/goccy/googlesqlwasm2go/p10.Fn20053
-func Fn20053(m *base.Module, l0 int32)
+//go:linkname Fn42400 github.com/goccy/googlesqlwasm2go/p101.Fn42400
+func Fn42400(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20054 github.com/goccy/googlesqlwasm2go/p9.Fn20054
-func Fn20054(m *base.Module, l0 int32)
+//go:linkname Fn42401 github.com/goccy/googlesqlwasm2go/p159.Fn42401
+func Fn42401(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20060 github.com/goccy/googlesqlwasm2go/p9.Fn20060
-func Fn20060(m *base.Module, l0 int32)
+//go:linkname Fn42402 github.com/goccy/googlesqlwasm2go/p162.Fn42402
+func Fn42402(*base.Module, int32, int32, int32)
 
-//go:linkname Fn20076 github.com/goccy/googlesqlwasm2go/p10.Fn20076
-func Fn20076(m *base.Module, l0 int32)
+//go:linkname Fn42403 github.com/goccy/googlesqlwasm2go/p163.Fn42403
+func Fn42403(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20086 github.com/goccy/googlesqlwasm2go/p10.Fn20086
-func Fn20086(m *base.Module, l0 int32)
+//go:linkname Fn42404 github.com/goccy/googlesqlwasm2go/p175.Fn42404
+func Fn42404(*base.Module, int32)
 
-//go:linkname Fn20110 github.com/goccy/googlesqlwasm2go/p10.Fn20110
-func Fn20110(m *base.Module, l0 int32)
+//go:linkname Fn42405 github.com/goccy/googlesqlwasm2go/p172.Fn42405
+func Fn42405(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20158 github.com/goccy/googlesqlwasm2go/p10.Fn20158
-func Fn20158(m *base.Module, l0 int32)
+//go:linkname Fn42406 github.com/goccy/googlesqlwasm2go/p111.Fn42406
+func Fn42406(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20178 github.com/goccy/googlesqlwasm2go/p10.Fn20178
-func Fn20178(m *base.Module, l0 int32)
+//go:linkname Fn42407 github.com/goccy/googlesqlwasm2go/p175.Fn42407
+func Fn42407(*base.Module, int32) int32
 
-//go:linkname Fn20180 github.com/goccy/googlesqlwasm2go/p10.Fn20180
-func Fn20180(m *base.Module, l0 int32)
+//go:linkname Fn42408 github.com/goccy/googlesqlwasm2go/p172.Fn42408
+func Fn42408(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20242 github.com/goccy/googlesqlwasm2go/p10.Fn20242
-func Fn20242(m *base.Module, l0 int32)
+//go:linkname Fn42409 github.com/goccy/googlesqlwasm2go/p172.Fn42409
+func Fn42409(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20260 github.com/goccy/googlesqlwasm2go/p6.Fn20260
-func Fn20260(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42410 github.com/goccy/googlesqlwasm2go/p111.Fn42410
+func Fn42410(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20261 github.com/goccy/googlesqlwasm2go/p10.Fn20261
-func Fn20261(m *base.Module, l0 int32)
+//go:linkname Fn42413 github.com/goccy/googlesqlwasm2go/p164.Fn42413
+func Fn42413(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20262 github.com/goccy/googlesqlwasm2go/p9.Fn20262
-func Fn20262(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42414 github.com/goccy/googlesqlwasm2go/p167.Fn42414
+func Fn42414(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn20272 github.com/goccy/googlesqlwasm2go/p9.Fn20272
-func Fn20272(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42416 github.com/goccy/googlesqlwasm2go/p165.Fn42416
+func Fn42416(*base.Module, int32, int32, int32)
 
-//go:linkname Fn20277 github.com/goccy/googlesqlwasm2go/p9.Fn20277
-func Fn20277(m *base.Module, l0 int32)
+//go:linkname Fn42417 github.com/goccy/googlesqlwasm2go/p172.Fn42417
+func Fn42417(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn20279 github.com/goccy/googlesqlwasm2go/p9.Fn20279
-func Fn20279(m *base.Module, l0 int32)
+//go:linkname Fn42418 github.com/goccy/googlesqlwasm2go/p107.Fn42418
+func Fn42418(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20280 github.com/goccy/googlesqlwasm2go/p9.Fn20280
-func Fn20280(m *base.Module, l0 int32)
+//go:linkname Fn42419 github.com/goccy/googlesqlwasm2go/p109.Fn42419
+func Fn42419(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20281 github.com/goccy/googlesqlwasm2go/p9.Fn20281
-func Fn20281(m *base.Module, l0 int32)
+//go:linkname Fn42420 github.com/goccy/googlesqlwasm2go/p175.Fn42420
+func Fn42420(*base.Module, int32) int32
 
-//go:linkname Fn20282 github.com/goccy/googlesqlwasm2go/p9.Fn20282
-func Fn20282(m *base.Module, l0 int32)
+//go:linkname Fn42421 github.com/goccy/googlesqlwasm2go/p129.Fn42421
+func Fn42421(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn20284 github.com/goccy/googlesqlwasm2go/p9.Fn20284
-func Fn20284(m *base.Module, l0 int32)
+//go:linkname Fn42422 github.com/goccy/googlesqlwasm2go/p167.Fn42422
+func Fn42422(*base.Module, int32, int32, int32)
 
-//go:linkname Fn20285 github.com/goccy/googlesqlwasm2go/p9.Fn20285
-func Fn20285(m *base.Module, l0 int32)
+//go:linkname Fn42423 github.com/goccy/googlesqlwasm2go/p108.Fn42423
+func Fn42423(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20286 github.com/goccy/googlesqlwasm2go/p9.Fn20286
-func Fn20286(m *base.Module, l0 int32)
+//go:linkname Fn42424 github.com/goccy/googlesqlwasm2go/p141.Fn42424
+func Fn42424(*base.Module, int32, int32)
 
-//go:linkname Fn20287 github.com/goccy/googlesqlwasm2go/p9.Fn20287
-func Fn20287(m *base.Module, l0 int32)
+//go:linkname Fn42425 github.com/goccy/googlesqlwasm2go/p129.Fn42425
+func Fn42425(*base.Module, int32, int32) int32
 
-//go:linkname Fn20288 github.com/goccy/googlesqlwasm2go/p9.Fn20288
-func Fn20288(m *base.Module, l0 int32)
+//go:linkname Fn42426 github.com/goccy/googlesqlwasm2go/p171.Fn42426
+func Fn42426(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn20290 github.com/goccy/googlesqlwasm2go/p9.Fn20290
-func Fn20290(m *base.Module, l0 int32)
+//go:linkname Fn42427 github.com/goccy/googlesqlwasm2go/p104.Fn42427
+func Fn42427(*base.Module, int32, int32, int32, int32, int32)
 
-//go:linkname Fn20291 github.com/goccy/googlesqlwasm2go/p9.Fn20291
-func Fn20291(m *base.Module, l0 int32)
+//go:linkname Fn42428 github.com/goccy/googlesqlwasm2go/p169.Fn42428
+func Fn42428(*base.Module, int32, int32) int32
 
-//go:linkname Fn20292 github.com/goccy/googlesqlwasm2go/p9.Fn20292
-func Fn20292(m *base.Module, l0 int32)
+//go:linkname Fn42429 github.com/goccy/googlesqlwasm2go/p175.Fn42429
+func Fn42429(*base.Module, int32) int32
 
-//go:linkname Fn20293 github.com/goccy/googlesqlwasm2go/p9.Fn20293
-func Fn20293(m *base.Module, l0 int32)
+//go:linkname Fn42430 github.com/goccy/googlesqlwasm2go/p175.Fn42430
+func Fn42430(*base.Module, int32) int32
 
-//go:linkname Fn20294 github.com/goccy/googlesqlwasm2go/p9.Fn20294
-func Fn20294(m *base.Module, l0 int32)
+//go:linkname Fn42431 github.com/goccy/googlesqlwasm2go/p175.Fn42431
+func Fn42431(*base.Module, int32) int32
 
-//go:linkname Fn20295 github.com/goccy/googlesqlwasm2go/p9.Fn20295
-func Fn20295(m *base.Module, l0 int32)
+//go:linkname Fn42432 github.com/goccy/googlesqlwasm2go/p172.Fn42432
+func Fn42432(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn20296 github.com/goccy/googlesqlwasm2go/p9.Fn20296
-func Fn20296(m *base.Module, l0 int32)
+//go:linkname Fn42435 github.com/goccy/googlesqlwasm2go/p175.Fn42435
+func Fn42435(*base.Module, int32) int32
 
-//go:linkname Fn20297 github.com/goccy/googlesqlwasm2go/p9.Fn20297
-func Fn20297(m *base.Module, l0 int32)
+//go:linkname Fn42436 github.com/goccy/googlesqlwasm2go/p129.Fn42436
+func Fn42436(*base.Module, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn20298 github.com/goccy/googlesqlwasm2go/p9.Fn20298
-func Fn20298(m *base.Module, l0 int32)
+//go:linkname Fn42437 github.com/goccy/googlesqlwasm2go/p112.Fn42437
+func Fn42437(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20299 github.com/goccy/googlesqlwasm2go/p9.Fn20299
-func Fn20299(m *base.Module, l0 int32)
+//go:linkname Fn42438 github.com/goccy/googlesqlwasm2go/p171.Fn42438
+func Fn42438(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn20300 github.com/goccy/googlesqlwasm2go/p9.Fn20300
-func Fn20300(m *base.Module, l0 int32)
+//go:linkname Fn42439 github.com/goccy/googlesqlwasm2go/p172.Fn42439
+func Fn42439(*base.Module, int32, int32, int32)
 
-//go:linkname Fn20301 github.com/goccy/googlesqlwasm2go/p9.Fn20301
-func Fn20301(m *base.Module, l0 int32)
+//go:linkname Fn42440 github.com/goccy/googlesqlwasm2go/p85.Fn42440
+func Fn42440(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn20302 github.com/goccy/googlesqlwasm2go/p9.Fn20302
-func Fn20302(m *base.Module, l0 int32)
+//go:linkname Fn42441 github.com/goccy/googlesqlwasm2go/p115.Fn42441
+func Fn42441(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20303 github.com/goccy/googlesqlwasm2go/p9.Fn20303
-func Fn20303(m *base.Module, l0 int32)
+//go:linkname Fn42442 github.com/goccy/googlesqlwasm2go/p175.Fn42442
+func Fn42442(*base.Module, int32) int32
 
-//go:linkname Fn20304 github.com/goccy/googlesqlwasm2go/p9.Fn20304
-func Fn20304(m *base.Module, l0 int32)
+//go:linkname Fn42443 github.com/goccy/googlesqlwasm2go/p112.Fn42443
+func Fn42443(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20305 github.com/goccy/googlesqlwasm2go/p9.Fn20305
-func Fn20305(m *base.Module, l0 int32)
+//go:linkname Fn42444 github.com/goccy/googlesqlwasm2go/p171.Fn42444
+func Fn42444(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn20306 github.com/goccy/googlesqlwasm2go/p9.Fn20306
-func Fn20306(m *base.Module, l0 int32)
+//go:linkname Fn42445 github.com/goccy/googlesqlwasm2go/p172.Fn42445
+func Fn42445(*base.Module, int32, int32, int32)
 
-//go:linkname Fn20307 github.com/goccy/googlesqlwasm2go/p9.Fn20307
-func Fn20307(m *base.Module, l0 int32)
+//go:linkname Fn42446 github.com/goccy/googlesqlwasm2go/p172.Fn42446
+func Fn42446(*base.Module, int32, int32, int32)
 
-//go:linkname Fn20308 github.com/goccy/googlesqlwasm2go/p9.Fn20308
-func Fn20308(m *base.Module, l0 int32)
+//go:linkname Fn42447 github.com/goccy/googlesqlwasm2go/p112.Fn42447
+func Fn42447(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20309 github.com/goccy/googlesqlwasm2go/p9.Fn20309
-func Fn20309(m *base.Module, l0 int32)
+//go:linkname Fn42448 github.com/goccy/googlesqlwasm2go/p166.Fn42448
+func Fn42448(*base.Module, int32, int32, int32)
 
-//go:linkname Fn20310 github.com/goccy/googlesqlwasm2go/p9.Fn20310
-func Fn20310(m *base.Module, l0 int32)
+//go:linkname Fn42449 github.com/goccy/googlesqlwasm2go/p123.Fn42449
+func Fn42449(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn20312 github.com/goccy/googlesqlwasm2go/p9.Fn20312
-func Fn20312(m *base.Module, l0 int32)
+//go:linkname Fn42450 github.com/goccy/googlesqlwasm2go/p104.Fn42450
+func Fn42450(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20315 github.com/goccy/googlesqlwasm2go/p9.Fn20315
-func Fn20315(m *base.Module, l0 int32)
+//go:linkname Fn42452 github.com/goccy/googlesqlwasm2go/p172.Fn42452
+func Fn42452(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20316 github.com/goccy/googlesqlwasm2go/p9.Fn20316
-func Fn20316(m *base.Module, l0 int32)
+//go:linkname Fn42453 github.com/goccy/googlesqlwasm2go/p107.Fn42453
+func Fn42453(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20317 github.com/goccy/googlesqlwasm2go/p9.Fn20317
-func Fn20317(m *base.Module, l0 int32)
+//go:linkname Fn42454 github.com/goccy/googlesqlwasm2go/p175.Fn42454
+func Fn42454(*base.Module, int32) int32
 
-//go:linkname Fn20318 github.com/goccy/googlesqlwasm2go/p9.Fn20318
-func Fn20318(m *base.Module, l0 int32)
+//go:linkname Fn42455 github.com/goccy/googlesqlwasm2go/p172.Fn42455
+func Fn42455(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn20319 github.com/goccy/googlesqlwasm2go/p9.Fn20319
-func Fn20319(m *base.Module, l0 int32)
+//go:linkname Fn42456 github.com/goccy/googlesqlwasm2go/p175.Fn42456
+func Fn42456(*base.Module, int32) int32
 
-//go:linkname Fn20320 github.com/goccy/googlesqlwasm2go/p9.Fn20320
-func Fn20320(m *base.Module, l0 int32)
+//go:linkname Fn42457 github.com/goccy/googlesqlwasm2go/p172.Fn42457
+func Fn42457(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn20322 github.com/goccy/googlesqlwasm2go/p9.Fn20322
-func Fn20322(m *base.Module, l0 int32)
+//go:linkname Fn42458 github.com/goccy/googlesqlwasm2go/p172.Fn42458
+func Fn42458(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn20323 github.com/goccy/googlesqlwasm2go/p9.Fn20323
-func Fn20323(m *base.Module, l0 int32)
+//go:linkname Fn42459 github.com/goccy/googlesqlwasm2go/p117.Fn42459
+func Fn42459(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn20325 github.com/goccy/googlesqlwasm2go/p9.Fn20325
-func Fn20325(m *base.Module, l0 int32)
+//go:linkname Fn42460 github.com/goccy/googlesqlwasm2go/p117.Fn42460
+func Fn42460(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn20327 github.com/goccy/googlesqlwasm2go/p9.Fn20327
-func Fn20327(m *base.Module, l0 int32)
+//go:linkname Fn42461 github.com/goccy/googlesqlwasm2go/p166.Fn42461
+func Fn42461(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn20328 github.com/goccy/googlesqlwasm2go/p9.Fn20328
-func Fn20328(m *base.Module, l0 int32)
+//go:linkname Fn42463 github.com/goccy/googlesqlwasm2go/p166.Fn42463
+func Fn42463(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn20329 github.com/goccy/googlesqlwasm2go/p9.Fn20329
-func Fn20329(m *base.Module, l0 int32)
+//go:linkname Fn42464 github.com/goccy/googlesqlwasm2go/p115.Fn42464
+func Fn42464(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20331 github.com/goccy/googlesqlwasm2go/p9.Fn20331
-func Fn20331(m *base.Module, l0 int32)
+//go:linkname Fn42465 github.com/goccy/googlesqlwasm2go/p172.Fn42465
+func Fn42465(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20332 github.com/goccy/googlesqlwasm2go/p9.Fn20332
-func Fn20332(m *base.Module, l0 int32)
+//go:linkname Fn42466 github.com/goccy/googlesqlwasm2go/p172.Fn42466
+func Fn42466(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20333 github.com/goccy/googlesqlwasm2go/p9.Fn20333
-func Fn20333(m *base.Module, l0 int32)
+//go:linkname Fn42467 github.com/goccy/googlesqlwasm2go/p115.Fn42467
+func Fn42467(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20334 github.com/goccy/googlesqlwasm2go/p9.Fn20334
-func Fn20334(m *base.Module, l0 int32)
+//go:linkname Fn42468 github.com/goccy/googlesqlwasm2go/p175.Fn42468
+func Fn42468(*base.Module, int32) int32
 
-//go:linkname Fn20335 github.com/goccy/googlesqlwasm2go/p9.Fn20335
-func Fn20335(m *base.Module, l0 int32)
+//go:linkname Fn42469 github.com/goccy/googlesqlwasm2go/p172.Fn42469
+func Fn42469(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20336 github.com/goccy/googlesqlwasm2go/p9.Fn20336
-func Fn20336(m *base.Module, l0 int32)
+//go:linkname Fn42470 github.com/goccy/googlesqlwasm2go/p175.Fn42470
+func Fn42470(*base.Module, int32) int32
 
-//go:linkname Fn20337 github.com/goccy/googlesqlwasm2go/p9.Fn20337
-func Fn20337(m *base.Module, l0 int32)
+//go:linkname Fn42471 github.com/goccy/googlesqlwasm2go/p172.Fn42471
+func Fn42471(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20338 github.com/goccy/googlesqlwasm2go/p9.Fn20338
-func Fn20338(m *base.Module, l0 int32)
+//go:linkname Fn42472 github.com/goccy/googlesqlwasm2go/p173.Fn42472
+func Fn42472(*base.Module, int32, int32, int32)
 
-//go:linkname Fn20339 github.com/goccy/googlesqlwasm2go/p9.Fn20339
-func Fn20339(m *base.Module, l0 int32)
+//go:linkname Fn42473 github.com/goccy/googlesqlwasm2go/p175.Fn42473
+func Fn42473(*base.Module, int32)
 
-//go:linkname Fn20341 github.com/goccy/googlesqlwasm2go/p9.Fn20341
-func Fn20341(m *base.Module, l0 int32)
+//go:linkname Fn42474 github.com/goccy/googlesqlwasm2go/p172.Fn42474
+func Fn42474(*base.Module, int32, int32) int32
 
-//go:linkname Fn20342 github.com/goccy/googlesqlwasm2go/p9.Fn20342
-func Fn20342(m *base.Module, l0 int32)
+//go:linkname Fn42475 github.com/goccy/googlesqlwasm2go/p175.Fn42475
+func Fn42475(*base.Module, int32) int32
 
-//go:linkname Fn20343 github.com/goccy/googlesqlwasm2go/p9.Fn20343
-func Fn20343(m *base.Module, l0 int32)
+//go:linkname Fn42476 github.com/goccy/googlesqlwasm2go/p173.Fn42476
+func Fn42476(*base.Module, int32, int32, int32)
 
-//go:linkname Fn20344 github.com/goccy/googlesqlwasm2go/p9.Fn20344
-func Fn20344(m *base.Module, l0 int32)
+//go:linkname Fn42477 github.com/goccy/googlesqlwasm2go/p170.Fn42477
+func Fn42477(*base.Module, int32, int32)
 
-//go:linkname Fn20345 github.com/goccy/googlesqlwasm2go/p9.Fn20345
-func Fn20345(m *base.Module, l0 int32)
+//go:linkname Fn42478 github.com/goccy/googlesqlwasm2go/p173.Fn42478
+func Fn42478(*base.Module, int32, int32, int32)
 
-//go:linkname Fn20346 github.com/goccy/googlesqlwasm2go/p9.Fn20346
-func Fn20346(m *base.Module, l0 int32)
+//go:linkname Fn42479 github.com/goccy/googlesqlwasm2go/p160.Fn42479
+func Fn42479(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20347 github.com/goccy/googlesqlwasm2go/p9.Fn20347
-func Fn20347(m *base.Module, l0 int32)
+//go:linkname Fn42480 github.com/goccy/googlesqlwasm2go/p175.Fn42480
+func Fn42480(*base.Module, int32)
 
-//go:linkname Fn20348 github.com/goccy/googlesqlwasm2go/p9.Fn20348
-func Fn20348(m *base.Module, l0 int32)
+//go:linkname Fn42481 github.com/goccy/googlesqlwasm2go/p175.Fn42481
+func Fn42481(*base.Module, int32) int32
 
-//go:linkname Fn20349 github.com/goccy/googlesqlwasm2go/p9.Fn20349
-func Fn20349(m *base.Module, l0 int32)
+//go:linkname Fn42482 github.com/goccy/googlesqlwasm2go/p172.Fn42482
+func Fn42482(*base.Module, int32)
 
-//go:linkname Fn20350 github.com/goccy/googlesqlwasm2go/p9.Fn20350
-func Fn20350(m *base.Module, l0 int32)
+//go:linkname Fn42483 github.com/goccy/googlesqlwasm2go/p172.Fn42483
+func Fn42483(*base.Module, int32, int32) int32
 
-//go:linkname Fn20351 github.com/goccy/googlesqlwasm2go/p9.Fn20351
-func Fn20351(m *base.Module, l0 int32)
+//go:linkname Fn42484 github.com/goccy/googlesqlwasm2go/p175.Fn42484
+func Fn42484(*base.Module, int32) int32
 
-//go:linkname Fn20352 github.com/goccy/googlesqlwasm2go/p9.Fn20352
-func Fn20352(m *base.Module, l0 int32)
+//go:linkname Fn42485 github.com/goccy/googlesqlwasm2go/p108.Fn42485
+func Fn42485(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20353 github.com/goccy/googlesqlwasm2go/p9.Fn20353
-func Fn20353(m *base.Module, l0 int32)
+//go:linkname Fn42486 github.com/goccy/googlesqlwasm2go/p175.Fn42486
+func Fn42486(*base.Module, int32)
 
-//go:linkname Fn20354 github.com/goccy/googlesqlwasm2go/p9.Fn20354
-func Fn20354(m *base.Module, l0 int32)
+//go:linkname Fn42488 github.com/goccy/googlesqlwasm2go/p175.Fn42488
+func Fn42488(*base.Module, int32) int32
 
-//go:linkname Fn20355 github.com/goccy/googlesqlwasm2go/p9.Fn20355
-func Fn20355(m *base.Module, l0 int32)
+//go:linkname Fn42489 github.com/goccy/googlesqlwasm2go/p147.Fn42489
+func Fn42489(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20356 github.com/goccy/googlesqlwasm2go/p9.Fn20356
-func Fn20356(m *base.Module, l0 int32)
+//go:linkname Fn42490 github.com/goccy/googlesqlwasm2go/p132.Fn42490
+func Fn42490(*base.Module, int32, int32, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn20357 github.com/goccy/googlesqlwasm2go/p9.Fn20357
-func Fn20357(m *base.Module, l0 int32)
+//go:linkname Fn42492 github.com/goccy/googlesqlwasm2go/p171.Fn42492
+func Fn42492(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn20358 github.com/goccy/googlesqlwasm2go/p9.Fn20358
-func Fn20358(m *base.Module, l0 int32)
+//go:linkname Fn42493 github.com/goccy/googlesqlwasm2go/p98.Fn42493
+func Fn42493(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20359 github.com/goccy/googlesqlwasm2go/p9.Fn20359
-func Fn20359(m *base.Module, l0 int32)
+//go:linkname Fn42494 github.com/goccy/googlesqlwasm2go/p175.Fn42494
+func Fn42494(*base.Module, int32)
 
-//go:linkname Fn20360 github.com/goccy/googlesqlwasm2go/p9.Fn20360
-func Fn20360(m *base.Module, l0 int32)
+//go:linkname Fn42495 github.com/goccy/googlesqlwasm2go/p165.Fn42495
+func Fn42495(*base.Module, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn20361 github.com/goccy/googlesqlwasm2go/p9.Fn20361
-func Fn20361(m *base.Module, l0 int32)
+//go:linkname Fn42496 github.com/goccy/googlesqlwasm2go/p175.Fn42496
+func Fn42496(*base.Module, int32) int32
 
-//go:linkname Fn20362 github.com/goccy/googlesqlwasm2go/p9.Fn20362
-func Fn20362(m *base.Module, l0 int32)
+//go:linkname Fn42497 github.com/goccy/googlesqlwasm2go/p88.Fn42497
+func Fn42497(*base.Module, int32, int32, int32)
 
-//go:linkname Fn20363 github.com/goccy/googlesqlwasm2go/p9.Fn20363
-func Fn20363(m *base.Module, l0 int32)
+//go:linkname Fn42498 github.com/goccy/googlesqlwasm2go/p175.Fn42498
+func Fn42498(*base.Module, int32) int32
 
-//go:linkname Fn20365 github.com/goccy/googlesqlwasm2go/p9.Fn20365
-func Fn20365(m *base.Module, l0 int32)
+//go:linkname Fn42499 github.com/goccy/googlesqlwasm2go/p165.Fn42499
+func Fn42499(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20366 github.com/goccy/googlesqlwasm2go/p9.Fn20366
-func Fn20366(m *base.Module, l0 int32)
+//go:linkname Fn42500 github.com/goccy/googlesqlwasm2go/p175.Fn42500
+func Fn42500(*base.Module, int32)
 
-//go:linkname Fn20367 github.com/goccy/googlesqlwasm2go/p9.Fn20367
-func Fn20367(m *base.Module, l0 int32)
+//go:linkname Fn42502 github.com/goccy/googlesqlwasm2go/p163.Fn42502
+func Fn42502(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20368 github.com/goccy/googlesqlwasm2go/p9.Fn20368
-func Fn20368(m *base.Module, l0 int32)
+//go:linkname Fn42503 github.com/goccy/googlesqlwasm2go/p169.Fn42503
+func Fn42503(*base.Module, int32, int32) int32
 
-//go:linkname Fn20369 github.com/goccy/googlesqlwasm2go/p9.Fn20369
-func Fn20369(m *base.Module, l0 int32)
+//go:linkname Fn42505 github.com/goccy/googlesqlwasm2go/p106.Fn42505
+func Fn42505(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20370 github.com/goccy/googlesqlwasm2go/p9.Fn20370
-func Fn20370(m *base.Module, l0 int32)
+//go:linkname Fn42506 github.com/goccy/googlesqlwasm2go/p163.Fn42506
+func Fn42506(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20371 github.com/goccy/googlesqlwasm2go/p9.Fn20371
-func Fn20371(m *base.Module, l0 int32)
+//go:linkname Fn42508 github.com/goccy/googlesqlwasm2go/p162.Fn42508
+func Fn42508(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20372 github.com/goccy/googlesqlwasm2go/p9.Fn20372
-func Fn20372(m *base.Module, l0 int32)
+//go:linkname Fn42509 github.com/goccy/googlesqlwasm2go/p163.Fn42509
+func Fn42509(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20373 github.com/goccy/googlesqlwasm2go/p9.Fn20373
-func Fn20373(m *base.Module, l0 int32)
+//go:linkname Fn42511 github.com/goccy/googlesqlwasm2go/p171.Fn42511
+func Fn42511(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn20374 github.com/goccy/googlesqlwasm2go/p9.Fn20374
-func Fn20374(m *base.Module, l0 int32)
+//go:linkname Fn42512 github.com/goccy/googlesqlwasm2go/p175.Fn42512
+func Fn42512(*base.Module, int32)
 
-//go:linkname Fn20391 github.com/goccy/googlesqlwasm2go/p9.Fn20391
-func Fn20391(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42513 github.com/goccy/googlesqlwasm2go/p108.Fn42513
+func Fn42513(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20393 github.com/goccy/googlesqlwasm2go/p10.Fn20393
-func Fn20393(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42514 github.com/goccy/googlesqlwasm2go/p111.Fn42514
+func Fn42514(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20394 github.com/goccy/googlesqlwasm2go/p7.Fn20394
-func Fn20394(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42515 github.com/goccy/googlesqlwasm2go/p172.Fn42515
+func Fn42515(*base.Module, int32, int32) int32
 
-//go:linkname Fn20395 github.com/goccy/googlesqlwasm2go/p10.Fn20395
-func Fn20395(m *base.Module, l0 int32)
+//go:linkname Fn42516 github.com/goccy/googlesqlwasm2go/p163.Fn42516
+func Fn42516(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn20396 github.com/goccy/googlesqlwasm2go/p10.Fn20396
-func Fn20396(m *base.Module, l0 int32)
+//go:linkname Fn42519 github.com/goccy/googlesqlwasm2go/p160.Fn42519
+func Fn42519(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20398 github.com/goccy/googlesqlwasm2go/p9.Fn20398
-func Fn20398(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42520 github.com/goccy/googlesqlwasm2go/p168.Fn42520
+func Fn42520(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20399 github.com/goccy/googlesqlwasm2go/p7.Fn20399
-func Fn20399(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42523 github.com/goccy/googlesqlwasm2go/p170.Fn42523
+func Fn42523(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn20400 github.com/goccy/googlesqlwasm2go/p10.Fn20400
-func Fn20400(m *base.Module, l0 int32)
+//go:linkname Fn42524 github.com/goccy/googlesqlwasm2go/p112.Fn42524
+func Fn42524(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20401 github.com/goccy/googlesqlwasm2go/p10.Fn20401
-func Fn20401(m *base.Module, l0 int32)
+//go:linkname Fn42525 github.com/goccy/googlesqlwasm2go/p110.Fn42525
+func Fn42525(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20420 github.com/goccy/googlesqlwasm2go/p10.Fn20420
-func Fn20420(m *base.Module, l0 int32)
+//go:linkname Fn42526 github.com/goccy/googlesqlwasm2go/p163.Fn42526
+func Fn42526(*base.Module, int32, int32, int32)
 
-//go:linkname Fn20421 github.com/goccy/googlesqlwasm2go/p9.Fn20421
-func Fn20421(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42527 github.com/goccy/googlesqlwasm2go/p173.Fn42527
+func Fn42527(*base.Module, int32, int32) int32
 
-//go:linkname Fn20422 github.com/goccy/googlesqlwasm2go/p10.Fn20422
-func Fn20422(m *base.Module, l0 int32)
+//go:linkname Fn42528 github.com/goccy/googlesqlwasm2go/p112.Fn42528
+func Fn42528(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20462 github.com/goccy/googlesqlwasm2go/p10.Fn20462
-func Fn20462(m *base.Module, l0 int32)
+//go:linkname Fn42529 github.com/goccy/googlesqlwasm2go/p168.Fn42529
+func Fn42529(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20463 github.com/goccy/googlesqlwasm2go/p10.Fn20463
-func Fn20463(m *base.Module, l0 int32)
+//go:linkname Fn42530 github.com/goccy/googlesqlwasm2go/p175.Fn42530
+func Fn42530(*base.Module, int32)
 
-//go:linkname Fn20464 github.com/goccy/googlesqlwasm2go/p9.Fn20464
-func Fn20464(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42531 github.com/goccy/googlesqlwasm2go/p171.Fn42531
+func Fn42531(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20465 github.com/goccy/googlesqlwasm2go/p9.Fn20465
-func Fn20465(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42532 github.com/goccy/googlesqlwasm2go/p162.Fn42532
+func Fn42532(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20466 github.com/goccy/googlesqlwasm2go/p10.Fn20466
-func Fn20466(m *base.Module, l0 int32)
+//go:linkname Fn42534 github.com/goccy/googlesqlwasm2go/p171.Fn42534
+func Fn42534(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20467 github.com/goccy/googlesqlwasm2go/p9.Fn20467
-func Fn20467(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42535 github.com/goccy/googlesqlwasm2go/p175.Fn42535
+func Fn42535(*base.Module, int32)
 
-//go:linkname Fn20469 github.com/goccy/googlesqlwasm2go/p10.Fn20469
-func Fn20469(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42536 github.com/goccy/googlesqlwasm2go/p175.Fn42536
+func Fn42536(*base.Module, int32) int32
 
-//go:linkname Fn20470 github.com/goccy/googlesqlwasm2go/p6.Fn20470
-func Fn20470(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42537 github.com/goccy/googlesqlwasm2go/p108.Fn42537
+func Fn42537(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20471 github.com/goccy/googlesqlwasm2go/p10.Fn20471
-func Fn20471(m *base.Module, l0 int32)
+//go:linkname Fn42538 github.com/goccy/googlesqlwasm2go/p165.Fn42538
+func Fn42538(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20473 github.com/goccy/googlesqlwasm2go/p10.Fn20473
-func Fn20473(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42540 github.com/goccy/googlesqlwasm2go/p163.Fn42540
+func Fn42540(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20475 github.com/goccy/googlesqlwasm2go/p7.Fn20475
-func Fn20475(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42541 github.com/goccy/googlesqlwasm2go/p170.Fn42541
+func Fn42541(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn20476 github.com/goccy/googlesqlwasm2go/p10.Fn20476
-func Fn20476(m *base.Module, l0 int32)
+//go:linkname Fn42543 github.com/goccy/googlesqlwasm2go/p171.Fn42543
+func Fn42543(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn20477 github.com/goccy/googlesqlwasm2go/p10.Fn20477
-func Fn20477(m *base.Module, l0 int32)
+//go:linkname Fn42544 github.com/goccy/googlesqlwasm2go/p158.Fn42544
+func Fn42544(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20478 github.com/goccy/googlesqlwasm2go/p7.Fn20478
-func Fn20478(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42545 github.com/goccy/googlesqlwasm2go/p107.Fn42545
+func Fn42545(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20480 github.com/goccy/googlesqlwasm2go/p7.Fn20480
-func Fn20480(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42546 github.com/goccy/googlesqlwasm2go/p172.Fn42546
+func Fn42546(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn20481 github.com/goccy/googlesqlwasm2go/p10.Fn20481
-func Fn20481(m *base.Module, l0 int32)
+//go:linkname Fn42547 github.com/goccy/googlesqlwasm2go/p172.Fn42547
+func Fn42547(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn20483 github.com/goccy/googlesqlwasm2go/p9.Fn20483
-func Fn20483(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42548 github.com/goccy/googlesqlwasm2go/p81.Fn42548
+func Fn42548(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20484 github.com/goccy/googlesqlwasm2go/p9.Fn20484
-func Fn20484(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42549 github.com/goccy/googlesqlwasm2go/p172.Fn42549
+func Fn42549(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn20485 github.com/goccy/googlesqlwasm2go/p10.Fn20485
-func Fn20485(m *base.Module, l0 int32)
+//go:linkname Fn42550 github.com/goccy/googlesqlwasm2go/p171.Fn42550
+func Fn42550(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn20488 github.com/goccy/googlesqlwasm2go/p7.Fn20488
-func Fn20488(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42551 github.com/goccy/googlesqlwasm2go/p175.Fn42551
+func Fn42551(*base.Module, int32)
 
-//go:linkname Fn20653 github.com/goccy/googlesqlwasm2go/p9.Fn20653
-func Fn20653(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42552 github.com/goccy/googlesqlwasm2go/p175.Fn42552
+func Fn42552(*base.Module, int32) int32
 
-//go:linkname Fn20654 github.com/goccy/googlesqlwasm2go/p9.Fn20654
-func Fn20654(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42553 github.com/goccy/googlesqlwasm2go/p107.Fn42553
+func Fn42553(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20655 github.com/goccy/googlesqlwasm2go/p9.Fn20655
-func Fn20655(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42554 github.com/goccy/googlesqlwasm2go/p163.Fn42554
+func Fn42554(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20656 github.com/goccy/googlesqlwasm2go/p9.Fn20656
-func Fn20656(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42556 github.com/goccy/googlesqlwasm2go/p164.Fn42556
+func Fn42556(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20657 github.com/goccy/googlesqlwasm2go/p10.Fn20657
-func Fn20657(m *base.Module, l0 int32)
+//go:linkname Fn42557 github.com/goccy/googlesqlwasm2go/p171.Fn42557
+func Fn42557(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20661 github.com/goccy/googlesqlwasm2go/p6.Fn20661
-func Fn20661(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42558 github.com/goccy/googlesqlwasm2go/p175.Fn42558
+func Fn42558(*base.Module, int32)
 
-//go:linkname Fn20664 github.com/goccy/googlesqlwasm2go/p10.Fn20664
-func Fn20664(m *base.Module, l0 int32)
+//go:linkname Fn42559 github.com/goccy/googlesqlwasm2go/p175.Fn42559
+func Fn42559(*base.Module, int32) int32
 
-//go:linkname Fn20665 github.com/goccy/googlesqlwasm2go/p10.Fn20665
-func Fn20665(m *base.Module, l0 int32)
+//go:linkname Fn42560 github.com/goccy/googlesqlwasm2go/p105.Fn42560
+func Fn42560(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn20666 github.com/goccy/googlesqlwasm2go/p10.Fn20666
-func Fn20666(m *base.Module, l0 int32, l1 int32, l2 int32) int32
+//go:linkname Fn42561 github.com/goccy/googlesqlwasm2go/p175.Fn42561
+func Fn42561(*base.Module, int32)
 
-//go:linkname Fn20667 github.com/goccy/googlesqlwasm2go/p10.Fn20667
-func Fn20667(m *base.Module, l0 int32)
+//go:linkname Fn42562 github.com/goccy/googlesqlwasm2go/p175.Fn42562
+func Fn42562(*base.Module, int32) int32
 
-//go:linkname Fn20669 github.com/goccy/googlesqlwasm2go/p10.Fn20669
-func Fn20669(m *base.Module, l0 int32)
+//go:linkname Fn42563 github.com/goccy/googlesqlwasm2go/p70.Fn42563
+func Fn42563(*base.Module, int32, int32, int32, int32, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn20670 github.com/goccy/googlesqlwasm2go/p7.Fn20670
-func Fn20670(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42564 github.com/goccy/googlesqlwasm2go/p175.Fn42564
+func Fn42564(*base.Module, int32)
 
-//go:linkname Fn20671 github.com/goccy/googlesqlwasm2go/p10.Fn20671
-func Fn20671(m *base.Module, l0 int32)
+//go:linkname Fn42565 github.com/goccy/googlesqlwasm2go/p171.Fn42565
+func Fn42565(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn21039 github.com/goccy/googlesqlwasm2go/p9.Fn21039
-func Fn21039(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42566 github.com/goccy/googlesqlwasm2go/p175.Fn42566
+func Fn42566(*base.Module, int32) int32
 
-//go:linkname Fn21040 github.com/goccy/googlesqlwasm2go/p9.Fn21040
-func Fn21040(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42568 github.com/goccy/googlesqlwasm2go/p175.Fn42568
+func Fn42568(*base.Module, int32) int32
 
-//go:linkname Fn21041 github.com/goccy/googlesqlwasm2go/p10.Fn21041
-func Fn21041(m *base.Module, l0 int32)
+//go:linkname Fn42569 github.com/goccy/googlesqlwasm2go/p169.Fn42569
+func Fn42569(*base.Module, int32, int32) int32
 
-//go:linkname Fn21042 github.com/goccy/googlesqlwasm2go/p10.Fn21042
-func Fn21042(m *base.Module, l0 int32)
+//go:linkname Fn42570 github.com/goccy/googlesqlwasm2go/p175.Fn42570
+func Fn42570(*base.Module, int32)
 
-//go:linkname Fn21052 github.com/goccy/googlesqlwasm2go/p9.Fn21052
-func Fn21052(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42571 github.com/goccy/googlesqlwasm2go/p172.Fn42571
+func Fn42571(*base.Module, int32, int32) int32
 
-//go:linkname Fn21053 github.com/goccy/googlesqlwasm2go/p9.Fn21053
-func Fn21053(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42572 github.com/goccy/googlesqlwasm2go/p175.Fn42572
+func Fn42572(*base.Module, int32) int32
 
-//go:linkname Fn21054 github.com/goccy/googlesqlwasm2go/p10.Fn21054
-func Fn21054(m *base.Module, l0 int32)
+//go:linkname Fn42573 github.com/goccy/googlesqlwasm2go/p175.Fn42573
+func Fn42573(*base.Module, int32)
 
-//go:linkname Fn21057 github.com/goccy/googlesqlwasm2go/p9.Fn21057
-func Fn21057(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42574 github.com/goccy/googlesqlwasm2go/p175.Fn42574
+func Fn42574(*base.Module, int32) int32
 
-//go:linkname Fn21058 github.com/goccy/googlesqlwasm2go/p9.Fn21058
-func Fn21058(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42575 github.com/goccy/googlesqlwasm2go/p175.Fn42575
+func Fn42575(*base.Module, int32) int32
 
-//go:linkname Fn21059 github.com/goccy/googlesqlwasm2go/p10.Fn21059
-func Fn21059(m *base.Module, l0 int32)
+//go:linkname Fn42576 github.com/goccy/googlesqlwasm2go/p105.Fn42576
+func Fn42576(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn21063 github.com/goccy/googlesqlwasm2go/p10.Fn21063
-func Fn21063(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42577 github.com/goccy/googlesqlwasm2go/p175.Fn42577
+func Fn42577(*base.Module, int32) int32
 
-//go:linkname Fn21064 github.com/goccy/googlesqlwasm2go/p9.Fn21064
-func Fn21064(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42578 github.com/goccy/googlesqlwasm2go/p106.Fn42578
+func Fn42578(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn21068 github.com/goccy/googlesqlwasm2go/p10.Fn21068
-func Fn21068(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42579 github.com/goccy/googlesqlwasm2go/p175.Fn42579
+func Fn42579(*base.Module, int32) int32
 
-//go:linkname Fn21093 github.com/goccy/googlesqlwasm2go/p10.Fn21093
-func Fn21093(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42582 github.com/goccy/googlesqlwasm2go/p90.Fn42582
+func Fn42582(*base.Module, int32, int32, int32, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn21094 github.com/goccy/googlesqlwasm2go/p10.Fn21094
-func Fn21094(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42583 github.com/goccy/googlesqlwasm2go/p172.Fn42583
+func Fn42583(*base.Module, int32, int32) int32
 
-//go:linkname Fn21095 github.com/goccy/googlesqlwasm2go/p10.Fn21095
-func Fn21095(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42584 github.com/goccy/googlesqlwasm2go/p175.Fn42584
+func Fn42584(*base.Module, int32)
 
-//go:linkname Fn21096 github.com/goccy/googlesqlwasm2go/p9.Fn21096
-func Fn21096(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42585 github.com/goccy/googlesqlwasm2go/p98.Fn42585
+func Fn42585(*base.Module, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn21136 github.com/goccy/googlesqlwasm2go/p10.Fn21136
-func Fn21136(m *base.Module, l0 int32)
+//go:linkname Fn42586 github.com/goccy/googlesqlwasm2go/p128.Fn42586
+func Fn42586(*base.Module, int32, int32) int32
 
-//go:linkname Fn21158 github.com/goccy/googlesqlwasm2go/p9.Fn21158
-func Fn21158(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42587 github.com/goccy/googlesqlwasm2go/p126.Fn42587
+func Fn42587(*base.Module, int32, int32) int32
 
-//go:linkname Fn21159 github.com/goccy/googlesqlwasm2go/p7.Fn21159
-func Fn21159(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42588 github.com/goccy/googlesqlwasm2go/p111.Fn42588
+func Fn42588(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn21160 github.com/goccy/googlesqlwasm2go/p10.Fn21160
-func Fn21160(m *base.Module, l0 int32)
+//go:linkname Fn42589 github.com/goccy/googlesqlwasm2go/p175.Fn42589
+func Fn42589(*base.Module, int32) int32
 
-//go:linkname Fn21161 github.com/goccy/googlesqlwasm2go/p10.Fn21161
-func Fn21161(m *base.Module, l0 int32)
+//go:linkname Fn42590 github.com/goccy/googlesqlwasm2go/p115.Fn42590
+func Fn42590(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn21175 github.com/goccy/googlesqlwasm2go/p9.Fn21175
-func Fn21175(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42591 github.com/goccy/googlesqlwasm2go/p175.Fn42591
+func Fn42591(*base.Module, int32)
 
-//go:linkname Fn21176 github.com/goccy/googlesqlwasm2go/p5.Fn21176
-func Fn21176(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42592 github.com/goccy/googlesqlwasm2go/p131.Fn42592
+func Fn42592(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn21177 github.com/goccy/googlesqlwasm2go/p10.Fn21177
-func Fn21177(m *base.Module, l0 int32)
+//go:linkname Fn42593 github.com/goccy/googlesqlwasm2go/p175.Fn42593
+func Fn42593(*base.Module, int32)
 
-//go:linkname Fn21191 github.com/goccy/googlesqlwasm2go/p10.Fn21191
-func Fn21191(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42594 github.com/goccy/googlesqlwasm2go/p126.Fn42594
+func Fn42594(*base.Module, int32, int32) int32
 
-//go:linkname Fn21250 github.com/goccy/googlesqlwasm2go/p10.Fn21250
-func Fn21250(m *base.Module, l0 int32)
+//go:linkname Fn42595 github.com/goccy/googlesqlwasm2go/p175.Fn42595
+func Fn42595(*base.Module, int32) int32
 
-//go:linkname Fn21255 github.com/goccy/googlesqlwasm2go/p6.Fn21255
-func Fn21255(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42596 github.com/goccy/googlesqlwasm2go/p172.Fn42596
+func Fn42596(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn21256 github.com/goccy/googlesqlwasm2go/p10.Fn21256
-func Fn21256(m *base.Module, l0 int32)
+//go:linkname Fn42597 github.com/goccy/googlesqlwasm2go/p131.Fn42597
+func Fn42597(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn21261 github.com/goccy/googlesqlwasm2go/p9.Fn21261
-func Fn21261(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42598 github.com/goccy/googlesqlwasm2go/p175.Fn42598
+func Fn42598(*base.Module, int32)
 
-//go:linkname Fn21262 github.com/goccy/googlesqlwasm2go/p10.Fn21262
-func Fn21262(m *base.Module, l0 int32)
+//go:linkname Fn42599 github.com/goccy/googlesqlwasm2go/p110.Fn42599
+func Fn42599(*base.Module, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn21264 github.com/goccy/googlesqlwasm2go/p10.Fn21264
-func Fn21264(m *base.Module, l0 int32)
+//go:linkname Fn42600 github.com/goccy/googlesqlwasm2go/p175.Fn42600
+func Fn42600(*base.Module, int32) int32
 
-//go:linkname Fn21270 github.com/goccy/googlesqlwasm2go/p9.Fn21270
-func Fn21270(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42601 github.com/goccy/googlesqlwasm2go/p110.Fn42601
+func Fn42601(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn21271 github.com/goccy/googlesqlwasm2go/p10.Fn21271
-func Fn21271(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42602 github.com/goccy/googlesqlwasm2go/p175.Fn42602
+func Fn42602(*base.Module, int32) int32
 
-//go:linkname Fn21272 github.com/goccy/googlesqlwasm2go/p9.Fn21272
-func Fn21272(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42603 github.com/goccy/googlesqlwasm2go/p124.Fn42603
+func Fn42603(*base.Module, int32, int32, int32)
 
-//go:linkname Fn21275 github.com/goccy/googlesqlwasm2go/p6.Fn21275
-func Fn21275(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42604 github.com/goccy/googlesqlwasm2go/p165.Fn42604
+func Fn42604(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn21276 github.com/goccy/googlesqlwasm2go/p10.Fn21276
-func Fn21276(m *base.Module, l0 int32)
+//go:linkname Fn42608 github.com/goccy/googlesqlwasm2go/p162.Fn42608
+func Fn42608(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn21277 github.com/goccy/googlesqlwasm2go/p10.Fn21277
-func Fn21277(m *base.Module, l0 int32)
+//go:linkname Fn42609 github.com/goccy/googlesqlwasm2go/p165.Fn42609
+func Fn42609(*base.Module, int32, int32, int32)
 
-//go:linkname Fn21281 github.com/goccy/googlesqlwasm2go/p9.Fn21281
-func Fn21281(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42610 github.com/goccy/googlesqlwasm2go/p172.Fn42610
+func Fn42610(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn21282 github.com/goccy/googlesqlwasm2go/p9.Fn21282
-func Fn21282(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42611 github.com/goccy/googlesqlwasm2go/p165.Fn42611
+func Fn42611(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn21284 github.com/goccy/googlesqlwasm2go/p9.Fn21284
-func Fn21284(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42613 github.com/goccy/googlesqlwasm2go/p160.Fn42613
+func Fn42613(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn21285 github.com/goccy/googlesqlwasm2go/p6.Fn21285
-func Fn21285(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42614 github.com/goccy/googlesqlwasm2go/p175.Fn42614
+func Fn42614(*base.Module, int32) int32
 
-//go:linkname Fn21286 github.com/goccy/googlesqlwasm2go/p10.Fn21286
-func Fn21286(m *base.Module, l0 int32)
+//go:linkname Fn42615 github.com/goccy/googlesqlwasm2go/p175.Fn42615
+func Fn42615(*base.Module, int32)
 
-//go:linkname Fn21287 github.com/goccy/googlesqlwasm2go/p9.Fn21287
-func Fn21287(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42616 github.com/goccy/googlesqlwasm2go/p175.Fn42616
+func Fn42616(*base.Module, int32) int32
 
-//go:linkname Fn21288 github.com/goccy/googlesqlwasm2go/p7.Fn21288
-func Fn21288(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42617 github.com/goccy/googlesqlwasm2go/p109.Fn42617
+func Fn42617(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn21290 github.com/goccy/googlesqlwasm2go/p7.Fn21290
-func Fn21290(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42618 github.com/goccy/googlesqlwasm2go/p172.Fn42618
+func Fn42618(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn21291 github.com/goccy/googlesqlwasm2go/p10.Fn21291
-func Fn21291(m *base.Module, l0 int32)
+//go:linkname Fn42619 github.com/goccy/googlesqlwasm2go/p171.Fn42619
+func Fn42619(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn21292 github.com/goccy/googlesqlwasm2go/p10.Fn21292
-func Fn21292(m *base.Module, l0 int32)
+//go:linkname Fn42620 github.com/goccy/googlesqlwasm2go/p93.Fn42620
+func Fn42620(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn21294 github.com/goccy/googlesqlwasm2go/p10.Fn21294
-func Fn21294(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42621 github.com/goccy/googlesqlwasm2go/p117.Fn42621
+func Fn42621(*base.Module, int32, int32, int32)
 
-//go:linkname Fn21296 github.com/goccy/googlesqlwasm2go/p10.Fn21296
-func Fn21296(m *base.Module, l0 int32)
+//go:linkname Fn42622 github.com/goccy/googlesqlwasm2go/p171.Fn42622
+func Fn42622(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn21299 github.com/goccy/googlesqlwasm2go/p9.Fn21299
-func Fn21299(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42623 github.com/goccy/googlesqlwasm2go/p115.Fn42623
+func Fn42623(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn21300 github.com/goccy/googlesqlwasm2go/p10.Fn21300
-func Fn21300(m *base.Module, l0 int32)
+//go:linkname Fn42624 github.com/goccy/googlesqlwasm2go/p168.Fn42624
+func Fn42624(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn21301 github.com/goccy/googlesqlwasm2go/p10.Fn21301
-func Fn21301(m *base.Module, l0 int32)
+//go:linkname Fn42625 github.com/goccy/googlesqlwasm2go/p128.Fn42625
+func Fn42625(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn21305 github.com/goccy/googlesqlwasm2go/p9.Fn21305
-func Fn21305(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42626 github.com/goccy/googlesqlwasm2go/p168.Fn42626
+func Fn42626(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn21306 github.com/goccy/googlesqlwasm2go/p9.Fn21306
-func Fn21306(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42627 github.com/goccy/googlesqlwasm2go/p175.Fn42627
+func Fn42627(*base.Module, int32) int32
 
-//go:linkname Fn21307 github.com/goccy/googlesqlwasm2go/p9.Fn21307
-func Fn21307(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42628 github.com/goccy/googlesqlwasm2go/p175.Fn42628
+func Fn42628(*base.Module, int32) int32
 
-//go:linkname Fn21308 github.com/goccy/googlesqlwasm2go/p9.Fn21308
-func Fn21308(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42629 github.com/goccy/googlesqlwasm2go/p175.Fn42629
+func Fn42629(*base.Module, int32)
 
-//go:linkname Fn21310 github.com/goccy/googlesqlwasm2go/p9.Fn21310
-func Fn21310(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42630 github.com/goccy/googlesqlwasm2go/p100.Fn42630
+func Fn42630(*base.Module, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn21553 github.com/goccy/googlesqlwasm2go/p9.Fn21553
-func Fn21553(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42631 github.com/goccy/googlesqlwasm2go/p171.Fn42631
+func Fn42631(*base.Module, int32, int32, int32)
 
-//go:linkname Fn21554 github.com/goccy/googlesqlwasm2go/p10.Fn21554
-func Fn21554(m *base.Module, l0 int32)
+//go:linkname Fn42632 github.com/goccy/googlesqlwasm2go/p171.Fn42632
+func Fn42632(*base.Module, int32, int32, int32)
 
-//go:linkname Fn21914 github.com/goccy/googlesqlwasm2go/p9.Fn21914
-func Fn21914(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42633 github.com/goccy/googlesqlwasm2go/p175.Fn42633
+func Fn42633(*base.Module, int32)
 
-//go:linkname Fn21915 github.com/goccy/googlesqlwasm2go/p9.Fn21915
-func Fn21915(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42634 github.com/goccy/googlesqlwasm2go/p175.Fn42634
+func Fn42634(*base.Module, int32) int32
 
-//go:linkname Fn21916 github.com/goccy/googlesqlwasm2go/p10.Fn21916
-func Fn21916(m *base.Module, l0 int32)
+//go:linkname Fn42635 github.com/goccy/googlesqlwasm2go/p90.Fn42635
+func Fn42635(*base.Module, int32, int32, int32, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn21920 github.com/goccy/googlesqlwasm2go/p9.Fn21920
-func Fn21920(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42636 github.com/goccy/googlesqlwasm2go/p99.Fn42636
+func Fn42636(*base.Module, int32, int32, int32)
 
-//go:linkname Fn21921 github.com/goccy/googlesqlwasm2go/p10.Fn21921
-func Fn21921(m *base.Module, l0 int32, l1 int32, l2 int32) int32
+//go:linkname Fn42637 github.com/goccy/googlesqlwasm2go/p101.Fn42637
+func Fn42637(*base.Module, int32, int32, int32)
 
-//go:linkname Fn21922 github.com/goccy/googlesqlwasm2go/p6.Fn21922
-func Fn21922(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42638 github.com/goccy/googlesqlwasm2go/p103.Fn42638
+func Fn42638(*base.Module, int32, int32, int32)
 
-//go:linkname Fn21923 github.com/goccy/googlesqlwasm2go/p10.Fn21923
-func Fn21923(m *base.Module, l0 int32)
+//go:linkname Fn42639 github.com/goccy/googlesqlwasm2go/p99.Fn42639
+func Fn42639(*base.Module, int32, int32, int32)
 
-//go:linkname Fn21924 github.com/goccy/googlesqlwasm2go/p10.Fn21924
-func Fn21924(m *base.Module, l0 int32)
+//go:linkname Fn42640 github.com/goccy/googlesqlwasm2go/p101.Fn42640
+func Fn42640(*base.Module, int32, int32, int32)
 
-//go:linkname Fn21926 github.com/goccy/googlesqlwasm2go/p6.Fn21926
-func Fn21926(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42641 github.com/goccy/googlesqlwasm2go/p103.Fn42641
+func Fn42641(*base.Module, int32, int32, int32)
 
-//go:linkname Fn21927 github.com/goccy/googlesqlwasm2go/p10.Fn21927
-func Fn21927(m *base.Module, l0 int32)
+//go:linkname Fn42642 github.com/goccy/googlesqlwasm2go/p100.Fn42642
+func Fn42642(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn21929 github.com/goccy/googlesqlwasm2go/p10.Fn21929
-func Fn21929(m *base.Module, l0 int32)
+//go:linkname Fn42643 github.com/goccy/googlesqlwasm2go/p131.Fn42643
+func Fn42643(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn21930 github.com/goccy/googlesqlwasm2go/p9.Fn21930
-func Fn21930(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42644 github.com/goccy/googlesqlwasm2go/p167.Fn42644
+func Fn42644(*base.Module, int32, int32, int32)
 
-//go:linkname Fn21933 github.com/goccy/googlesqlwasm2go/p9.Fn21933
-func Fn21933(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42645 github.com/goccy/googlesqlwasm2go/p157.Fn42645
+func Fn42645(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn24672 github.com/goccy/googlesqlwasm2go/p9.Fn24672
-func Fn24672(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42647 github.com/goccy/googlesqlwasm2go/p165.Fn42647
+func Fn42647(*base.Module, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn24674 github.com/goccy/googlesqlwasm2go/p7.Fn24674
-func Fn24674(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42648 github.com/goccy/googlesqlwasm2go/p165.Fn42648
+func Fn42648(*base.Module, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn24675 github.com/goccy/googlesqlwasm2go/p10.Fn24675
-func Fn24675(m *base.Module, l0 int32)
+//go:linkname Fn42649 github.com/goccy/googlesqlwasm2go/p118.Fn42649
+func Fn42649(*base.Module, int32, int32)
 
-//go:linkname Fn24676 github.com/goccy/googlesqlwasm2go/p10.Fn24676
-func Fn24676(m *base.Module, l0 int32)
+//go:linkname Fn42650 github.com/goccy/googlesqlwasm2go/p175.Fn42650
+func Fn42650(*base.Module, int32) int32
 
-//go:linkname Fn24677 github.com/goccy/googlesqlwasm2go/p9.Fn24677
-func Fn24677(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42651 github.com/goccy/googlesqlwasm2go/p175.Fn42651
+func Fn42651(*base.Module, int32) int32
 
-//go:linkname Fn24681 github.com/goccy/googlesqlwasm2go/p9.Fn24681
-func Fn24681(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42652 github.com/goccy/googlesqlwasm2go/p163.Fn42652
+func Fn42652(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn24685 github.com/goccy/googlesqlwasm2go/p10.Fn24685
-func Fn24685(m *base.Module, l0 int32)
+//go:linkname Fn42653 github.com/goccy/googlesqlwasm2go/p170.Fn42653
+func Fn42653(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn24689 github.com/goccy/googlesqlwasm2go/p9.Fn24689
-func Fn24689(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42654 github.com/goccy/googlesqlwasm2go/p131.Fn42654
+func Fn42654(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn24691 github.com/goccy/googlesqlwasm2go/p10.Fn24691
-func Fn24691(m *base.Module, l0 int32)
+//go:linkname Fn42657 github.com/goccy/googlesqlwasm2go/p170.Fn42657
+func Fn42657(*base.Module, int32, int32)
 
-//go:linkname Fn26973 github.com/goccy/googlesqlwasm2go/p10.Fn26973
-func Fn26973(m *base.Module, l0 int32)
+//go:linkname Fn42658 github.com/goccy/googlesqlwasm2go/p175.Fn42658
+func Fn42658(*base.Module, int32)
 
-//go:linkname Fn26974 github.com/goccy/googlesqlwasm2go/p10.Fn26974
-func Fn26974(m *base.Module, l0 int32)
+//go:linkname Fn42659 github.com/goccy/googlesqlwasm2go/p170.Fn42659
+func Fn42659(*base.Module, int32, int32)
 
-//go:linkname Fn26975 github.com/goccy/googlesqlwasm2go/p10.Fn26975
-func Fn26975(m *base.Module, l0 int32)
+//go:linkname Fn42660 github.com/goccy/googlesqlwasm2go/p161.Fn42660
+func Fn42660(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn26976 github.com/goccy/googlesqlwasm2go/p10.Fn26976
-func Fn26976(m *base.Module, l0 int32)
+//go:linkname Fn42661 github.com/goccy/googlesqlwasm2go/p159.Fn42661
+func Fn42661(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn26977 github.com/goccy/googlesqlwasm2go/p10.Fn26977
-func Fn26977(m *base.Module, l0 int32)
+//go:linkname Fn42663 github.com/goccy/googlesqlwasm2go/p171.Fn42663
+func Fn42663(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn26978 github.com/goccy/googlesqlwasm2go/p10.Fn26978
-func Fn26978(m *base.Module, l0 int32)
+//go:linkname Fn42664 github.com/goccy/googlesqlwasm2go/p111.Fn42664
+func Fn42664(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn26979 github.com/goccy/googlesqlwasm2go/p10.Fn26979
-func Fn26979(m *base.Module, l0 int32)
+//go:linkname Fn42665 github.com/goccy/googlesqlwasm2go/p111.Fn42665
+func Fn42665(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn26980 github.com/goccy/googlesqlwasm2go/p10.Fn26980
-func Fn26980(m *base.Module, l0 int32)
+//go:linkname Fn42666 github.com/goccy/googlesqlwasm2go/p112.Fn42666
+func Fn42666(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn26981 github.com/goccy/googlesqlwasm2go/p10.Fn26981
-func Fn26981(m *base.Module, l0 int32)
+//go:linkname Fn42667 github.com/goccy/googlesqlwasm2go/p93.Fn42667
+func Fn42667(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn26982 github.com/goccy/googlesqlwasm2go/p10.Fn26982
-func Fn26982(m *base.Module, l0 int32)
+//go:linkname Fn42668 github.com/goccy/googlesqlwasm2go/p172.Fn42668
+func Fn42668(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn26983 github.com/goccy/googlesqlwasm2go/p10.Fn26983
-func Fn26983(m *base.Module, l0 int32)
+//go:linkname Fn42669 github.com/goccy/googlesqlwasm2go/p172.Fn42669
+func Fn42669(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn26984 github.com/goccy/googlesqlwasm2go/p10.Fn26984
-func Fn26984(m *base.Module, l0 int32)
+//go:linkname Fn42670 github.com/goccy/googlesqlwasm2go/p172.Fn42670
+func Fn42670(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn26985 github.com/goccy/googlesqlwasm2go/p10.Fn26985
-func Fn26985(m *base.Module, l0 int32)
+//go:linkname Fn42671 github.com/goccy/googlesqlwasm2go/p172.Fn42671
+func Fn42671(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn26986 github.com/goccy/googlesqlwasm2go/p10.Fn26986
-func Fn26986(m *base.Module, l0 int32)
+//go:linkname Fn42672 github.com/goccy/googlesqlwasm2go/p115.Fn42672
+func Fn42672(*base.Module, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn26987 github.com/goccy/googlesqlwasm2go/p10.Fn26987
-func Fn26987(m *base.Module, l0 int32)
+//go:linkname Fn42673 github.com/goccy/googlesqlwasm2go/p115.Fn42673
+func Fn42673(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn26988 github.com/goccy/googlesqlwasm2go/p10.Fn26988
-func Fn26988(m *base.Module, l0 int32)
+//go:linkname Fn42674 github.com/goccy/googlesqlwasm2go/p175.Fn42674
+func Fn42674(*base.Module, int32)
 
-//go:linkname Fn26989 github.com/goccy/googlesqlwasm2go/p10.Fn26989
-func Fn26989(m *base.Module, l0 int32)
+//go:linkname Fn42675 github.com/goccy/googlesqlwasm2go/p175.Fn42675
+func Fn42675(*base.Module, int32) int32
 
-//go:linkname Fn26990 github.com/goccy/googlesqlwasm2go/p10.Fn26990
-func Fn26990(m *base.Module, l0 int32)
+//go:linkname Fn42676 github.com/goccy/googlesqlwasm2go/p107.Fn42676
+func Fn42676(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn26991 github.com/goccy/googlesqlwasm2go/p10.Fn26991
-func Fn26991(m *base.Module, l0 int32)
+//go:linkname Fn42677 github.com/goccy/googlesqlwasm2go/p131.Fn42677
+func Fn42677(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn26992 github.com/goccy/googlesqlwasm2go/p10.Fn26992
-func Fn26992(m *base.Module, l0 int32)
+//go:linkname Fn42678 github.com/goccy/googlesqlwasm2go/p165.Fn42678
+func Fn42678(*base.Module, int32, int32, int32)
 
-//go:linkname Fn26993 github.com/goccy/googlesqlwasm2go/p10.Fn26993
-func Fn26993(m *base.Module, l0 int32)
+//go:linkname Fn42680 github.com/goccy/googlesqlwasm2go/p171.Fn42680
+func Fn42680(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn26994 github.com/goccy/googlesqlwasm2go/p10.Fn26994
-func Fn26994(m *base.Module, l0 int32)
+//go:linkname Fn42681 github.com/goccy/googlesqlwasm2go/p172.Fn42681
+func Fn42681(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn26995 github.com/goccy/googlesqlwasm2go/p10.Fn26995
-func Fn26995(m *base.Module, l0 int32)
+//go:linkname Fn42682 github.com/goccy/googlesqlwasm2go/p99.Fn42682
+func Fn42682(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn26996 github.com/goccy/googlesqlwasm2go/p10.Fn26996
-func Fn26996(m *base.Module, l0 int32)
+//go:linkname Fn42683 github.com/goccy/googlesqlwasm2go/p175.Fn42683
+func Fn42683(*base.Module, int32)
 
-//go:linkname Fn26997 github.com/goccy/googlesqlwasm2go/p10.Fn26997
-func Fn26997(m *base.Module, l0 int32)
+//go:linkname Fn42685 github.com/goccy/googlesqlwasm2go/p171.Fn42685
+func Fn42685(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn26998 github.com/goccy/googlesqlwasm2go/p10.Fn26998
-func Fn26998(m *base.Module, l0 int32)
+//go:linkname Fn42686 github.com/goccy/googlesqlwasm2go/p162.Fn42686
+func Fn42686(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn26999 github.com/goccy/googlesqlwasm2go/p10.Fn26999
-func Fn26999(m *base.Module, l0 int32)
+//go:linkname Fn42687 github.com/goccy/googlesqlwasm2go/p108.Fn42687
+func Fn42687(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn27000 github.com/goccy/googlesqlwasm2go/p10.Fn27000
-func Fn27000(m *base.Module, l0 int32)
+//go:linkname Fn42688 github.com/goccy/googlesqlwasm2go/p175.Fn42688
+func Fn42688(*base.Module, int32)
 
-//go:linkname Fn27001 github.com/goccy/googlesqlwasm2go/p10.Fn27001
-func Fn27001(m *base.Module, l0 int32)
+//go:linkname Fn42689 github.com/goccy/googlesqlwasm2go/p171.Fn42689
+func Fn42689(*base.Module, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn27002 github.com/goccy/googlesqlwasm2go/p10.Fn27002
-func Fn27002(m *base.Module, l0 int32)
+//go:linkname Fn42690 github.com/goccy/googlesqlwasm2go/p175.Fn42690
+func Fn42690(*base.Module, int32) int32
 
-//go:linkname Fn27003 github.com/goccy/googlesqlwasm2go/p10.Fn27003
-func Fn27003(m *base.Module, l0 int32)
+//go:linkname Fn42691 github.com/goccy/googlesqlwasm2go/p175.Fn42691
+func Fn42691(*base.Module, int32)
 
-//go:linkname Fn27004 github.com/goccy/googlesqlwasm2go/p10.Fn27004
-func Fn27004(m *base.Module, l0 int32)
+//go:linkname Fn42692 github.com/goccy/googlesqlwasm2go/p131.Fn42692
+func Fn42692(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn27005 github.com/goccy/googlesqlwasm2go/p10.Fn27005
-func Fn27005(m *base.Module, l0 int32)
+//go:linkname Fn42693 github.com/goccy/googlesqlwasm2go/p175.Fn42693
+func Fn42693(*base.Module, int32) int32
 
-//go:linkname Fn27006 github.com/goccy/googlesqlwasm2go/p10.Fn27006
-func Fn27006(m *base.Module, l0 int32)
+//go:linkname Fn42694 github.com/goccy/googlesqlwasm2go/p112.Fn42694
+func Fn42694(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn27007 github.com/goccy/googlesqlwasm2go/p10.Fn27007
-func Fn27007(m *base.Module, l0 int32)
+//go:linkname Fn42695 github.com/goccy/googlesqlwasm2go/p175.Fn42695
+func Fn42695(*base.Module, int32) int32
 
-//go:linkname Fn27008 github.com/goccy/googlesqlwasm2go/p10.Fn27008
-func Fn27008(m *base.Module, l0 int32)
+//go:linkname Fn42696 github.com/goccy/googlesqlwasm2go/p115.Fn42696
+func Fn42696(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn27009 github.com/goccy/googlesqlwasm2go/p10.Fn27009
-func Fn27009(m *base.Module, l0 int32)
+//go:linkname Fn42697 github.com/goccy/googlesqlwasm2go/p175.Fn42697
+func Fn42697(*base.Module, int32)
 
-//go:linkname Fn27010 github.com/goccy/googlesqlwasm2go/p10.Fn27010
-func Fn27010(m *base.Module, l0 int32)
+//go:linkname Fn42698 github.com/goccy/googlesqlwasm2go/p175.Fn42698
+func Fn42698(*base.Module, int32) int32
 
-//go:linkname Fn27011 github.com/goccy/googlesqlwasm2go/p10.Fn27011
-func Fn27011(m *base.Module, l0 int32)
+//go:linkname Fn42699 github.com/goccy/googlesqlwasm2go/p105.Fn42699
+func Fn42699(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn27012 github.com/goccy/googlesqlwasm2go/p10.Fn27012
-func Fn27012(m *base.Module, l0 int32)
+//go:linkname Fn42700 github.com/goccy/googlesqlwasm2go/p175.Fn42700
+func Fn42700(*base.Module, int32) int32
 
-//go:linkname Fn27013 github.com/goccy/googlesqlwasm2go/p10.Fn27013
-func Fn27013(m *base.Module, l0 int32)
+//go:linkname Fn42701 github.com/goccy/googlesqlwasm2go/p175.Fn42701
+func Fn42701(*base.Module, int32) int32
 
-//go:linkname Fn27014 github.com/goccy/googlesqlwasm2go/p10.Fn27014
-func Fn27014(m *base.Module, l0 int32)
+//go:linkname Fn42702 github.com/goccy/googlesqlwasm2go/p175.Fn42702
+func Fn42702(*base.Module, int32)
 
-//go:linkname Fn27015 github.com/goccy/googlesqlwasm2go/p10.Fn27015
-func Fn27015(m *base.Module, l0 int32)
+//go:linkname Fn42703 github.com/goccy/googlesqlwasm2go/p175.Fn42703
+func Fn42703(*base.Module, int32)
 
-//go:linkname Fn27017 github.com/goccy/googlesqlwasm2go/p10.Fn27017
-func Fn27017(m *base.Module, l0 int32)
+//go:linkname Fn42704 github.com/goccy/googlesqlwasm2go/p175.Fn42704
+func Fn42704(*base.Module, int32) int32
 
-//go:linkname Fn27018 github.com/goccy/googlesqlwasm2go/p10.Fn27018
-func Fn27018(m *base.Module, l0 int32)
+//go:linkname Fn42705 github.com/goccy/googlesqlwasm2go/p175.Fn42705
+func Fn42705(*base.Module, int32) int32
 
-//go:linkname Fn27020 github.com/goccy/googlesqlwasm2go/p10.Fn27020
-func Fn27020(m *base.Module, l0 int32)
+//go:linkname Fn42706 github.com/goccy/googlesqlwasm2go/p105.Fn42706
+func Fn42706(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn27022 github.com/goccy/googlesqlwasm2go/p10.Fn27022
-func Fn27022(m *base.Module, l0 int32)
+//go:linkname Fn42707 github.com/goccy/googlesqlwasm2go/p175.Fn42707
+func Fn42707(*base.Module, int32) int32
 
-//go:linkname Fn27023 github.com/goccy/googlesqlwasm2go/p10.Fn27023
-func Fn27023(m *base.Module, l0 int32)
+//go:linkname Fn42708 github.com/goccy/googlesqlwasm2go/p109.Fn42708
+func Fn42708(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn27024 github.com/goccy/googlesqlwasm2go/p10.Fn27024
-func Fn27024(m *base.Module, l0 int32)
+//go:linkname Fn42709 github.com/goccy/googlesqlwasm2go/p175.Fn42709
+func Fn42709(*base.Module, int32) int32
 
-//go:linkname Fn27025 github.com/goccy/googlesqlwasm2go/p10.Fn27025
-func Fn27025(m *base.Module, l0 int32)
+//go:linkname Fn42710 github.com/goccy/googlesqlwasm2go/p153.Fn42710
+func Fn42710(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn27026 github.com/goccy/googlesqlwasm2go/p10.Fn27026
-func Fn27026(m *base.Module, l0 int32)
+//go:linkname Fn42712 github.com/goccy/googlesqlwasm2go/p175.Fn42712
+func Fn42712(*base.Module, int32) int32
 
-//go:linkname Fn27027 github.com/goccy/googlesqlwasm2go/p10.Fn27027
-func Fn27027(m *base.Module, l0 int32)
+//go:linkname Fn42714 github.com/goccy/googlesqlwasm2go/p165.Fn42714
+func Fn42714(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn27028 github.com/goccy/googlesqlwasm2go/p10.Fn27028
-func Fn27028(m *base.Module, l0 int32)
+//go:linkname Fn42715 github.com/goccy/googlesqlwasm2go/p109.Fn42715
+func Fn42715(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn27029 github.com/goccy/googlesqlwasm2go/p10.Fn27029
-func Fn27029(m *base.Module, l0 int32)
+//go:linkname Fn42716 github.com/goccy/googlesqlwasm2go/p175.Fn42716
+func Fn42716(*base.Module, int32) int32
 
-//go:linkname Fn27030 github.com/goccy/googlesqlwasm2go/p10.Fn27030
-func Fn27030(m *base.Module, l0 int32)
+//go:linkname Fn42717 github.com/goccy/googlesqlwasm2go/p175.Fn42717
+func Fn42717(*base.Module, int32)
 
-//go:linkname Fn27031 github.com/goccy/googlesqlwasm2go/p10.Fn27031
-func Fn27031(m *base.Module, l0 int32)
+//go:linkname Fn42718 github.com/goccy/googlesqlwasm2go/p175.Fn42718
+func Fn42718(*base.Module, int32) int32
 
-//go:linkname Fn27032 github.com/goccy/googlesqlwasm2go/p10.Fn27032
-func Fn27032(m *base.Module, l0 int32)
+//go:linkname Fn42719 github.com/goccy/googlesqlwasm2go/p175.Fn42719
+func Fn42719(*base.Module, int32) int32
 
-//go:linkname Fn27033 github.com/goccy/googlesqlwasm2go/p10.Fn27033
-func Fn27033(m *base.Module, l0 int32)
+//go:linkname Fn42720 github.com/goccy/googlesqlwasm2go/p105.Fn42720
+func Fn42720(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn27034 github.com/goccy/googlesqlwasm2go/p10.Fn27034
-func Fn27034(m *base.Module, l0 int32)
+//go:linkname Fn42721 github.com/goccy/googlesqlwasm2go/p175.Fn42721
+func Fn42721(*base.Module, int32) int32
 
-//go:linkname Fn27035 github.com/goccy/googlesqlwasm2go/p10.Fn27035
-func Fn27035(m *base.Module, l0 int32)
+//go:linkname Fn42722 github.com/goccy/googlesqlwasm2go/p111.Fn42722
+func Fn42722(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn27036 github.com/goccy/googlesqlwasm2go/p10.Fn27036
-func Fn27036(m *base.Module, l0 int32)
+//go:linkname Fn42723 github.com/goccy/googlesqlwasm2go/p175.Fn42723
+func Fn42723(*base.Module, int32) int32
 
-//go:linkname Fn27037 github.com/goccy/googlesqlwasm2go/p10.Fn27037
-func Fn27037(m *base.Module, l0 int32)
+//go:linkname Fn42724 github.com/goccy/googlesqlwasm2go/p109.Fn42724
+func Fn42724(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn27038 github.com/goccy/googlesqlwasm2go/p10.Fn27038
-func Fn27038(m *base.Module, l0 int32)
+//go:linkname Fn42725 github.com/goccy/googlesqlwasm2go/p175.Fn42725
+func Fn42725(*base.Module, int32) int32
 
-//go:linkname Fn27039 github.com/goccy/googlesqlwasm2go/p10.Fn27039
-func Fn27039(m *base.Module, l0 int32)
+//go:linkname Fn42726 github.com/goccy/googlesqlwasm2go/p175.Fn42726
+func Fn42726(*base.Module, int32)
 
-//go:linkname Fn27040 github.com/goccy/googlesqlwasm2go/p10.Fn27040
-func Fn27040(m *base.Module, l0 int32)
+//go:linkname Fn42727 github.com/goccy/googlesqlwasm2go/p175.Fn42727
+func Fn42727(*base.Module, int32) int32
 
-//go:linkname Fn27041 github.com/goccy/googlesqlwasm2go/p10.Fn27041
-func Fn27041(m *base.Module, l0 int32)
+//go:linkname Fn42728 github.com/goccy/googlesqlwasm2go/p175.Fn42728
+func Fn42728(*base.Module, int32) int32
 
-//go:linkname Fn27042 github.com/goccy/googlesqlwasm2go/p10.Fn27042
-func Fn27042(m *base.Module, l0 int32)
+//go:linkname Fn42729 github.com/goccy/googlesqlwasm2go/p175.Fn42729
+func Fn42729(*base.Module, int32)
 
-//go:linkname Fn27043 github.com/goccy/googlesqlwasm2go/p10.Fn27043
-func Fn27043(m *base.Module, l0 int32)
+//go:linkname Fn42730 github.com/goccy/googlesqlwasm2go/p122.Fn42730
+func Fn42730(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn27044 github.com/goccy/googlesqlwasm2go/p10.Fn27044
-func Fn27044(m *base.Module, l0 int32)
+//go:linkname Fn42731 github.com/goccy/googlesqlwasm2go/p175.Fn42731
+func Fn42731(*base.Module, int32) int32
 
-//go:linkname Fn27045 github.com/goccy/googlesqlwasm2go/p10.Fn27045
-func Fn27045(m *base.Module, l0 int32)
+//go:linkname Fn42732 github.com/goccy/googlesqlwasm2go/p111.Fn42732
+func Fn42732(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn27046 github.com/goccy/googlesqlwasm2go/p10.Fn27046
-func Fn27046(m *base.Module, l0 int32)
+//go:linkname Fn42733 github.com/goccy/googlesqlwasm2go/p166.Fn42733
+func Fn42733(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn27047 github.com/goccy/googlesqlwasm2go/p10.Fn27047
-func Fn27047(m *base.Module, l0 int32)
+//go:linkname Fn42734 github.com/goccy/googlesqlwasm2go/p175.Fn42734
+func Fn42734(*base.Module, int32)
 
-//go:linkname Fn27048 github.com/goccy/googlesqlwasm2go/p10.Fn27048
-func Fn27048(m *base.Module, l0 int32)
+//go:linkname Fn42735 github.com/goccy/googlesqlwasm2go/p112.Fn42735
+func Fn42735(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn27049 github.com/goccy/googlesqlwasm2go/p10.Fn27049
-func Fn27049(m *base.Module, l0 int32)
+//go:linkname Fn42736 github.com/goccy/googlesqlwasm2go/p175.Fn42736
+func Fn42736(*base.Module, int32) int32
 
-//go:linkname Fn27050 github.com/goccy/googlesqlwasm2go/p10.Fn27050
-func Fn27050(m *base.Module, l0 int32)
+//go:linkname Fn42737 github.com/goccy/googlesqlwasm2go/p175.Fn42737
+func Fn42737(*base.Module, int32)
 
-//go:linkname Fn27051 github.com/goccy/googlesqlwasm2go/p10.Fn27051
-func Fn27051(m *base.Module, l0 int32)
+//go:linkname Fn42738 github.com/goccy/googlesqlwasm2go/p169.Fn42738
+func Fn42738(*base.Module, int32, int32) int32
 
-//go:linkname Fn27052 github.com/goccy/googlesqlwasm2go/p10.Fn27052
-func Fn27052(m *base.Module, l0 int32)
+//go:linkname Fn42739 github.com/goccy/googlesqlwasm2go/p175.Fn42739
+func Fn42739(*base.Module, int32) int32
 
-//go:linkname Fn27053 github.com/goccy/googlesqlwasm2go/p10.Fn27053
-func Fn27053(m *base.Module, l0 int32)
+//go:linkname Fn42741 github.com/goccy/googlesqlwasm2go/p172.Fn42741
+func Fn42741(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn27054 github.com/goccy/googlesqlwasm2go/p10.Fn27054
-func Fn27054(m *base.Module, l0 int32)
+//go:linkname Fn42742 github.com/goccy/googlesqlwasm2go/p171.Fn42742
+func Fn42742(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn27055 github.com/goccy/googlesqlwasm2go/p10.Fn27055
-func Fn27055(m *base.Module, l0 int32)
+//go:linkname Fn42743 github.com/goccy/googlesqlwasm2go/p175.Fn42743
+func Fn42743(*base.Module, int32)
 
-//go:linkname Fn27056 github.com/goccy/googlesqlwasm2go/p10.Fn27056
-func Fn27056(m *base.Module, l0 int32)
+//go:linkname Fn42744 github.com/goccy/googlesqlwasm2go/p172.Fn42744
+func Fn42744(*base.Module, int32, int32) int32
 
-//go:linkname Fn27057 github.com/goccy/googlesqlwasm2go/p10.Fn27057
-func Fn27057(m *base.Module, l0 int32)
+//go:linkname Fn42745 github.com/goccy/googlesqlwasm2go/p175.Fn42745
+func Fn42745(*base.Module, int32) int32
 
-//go:linkname Fn27058 github.com/goccy/googlesqlwasm2go/p10.Fn27058
-func Fn27058(m *base.Module, l0 int32)
+//go:linkname Fn42746 github.com/goccy/googlesqlwasm2go/p126.Fn42746
+func Fn42746(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn27059 github.com/goccy/googlesqlwasm2go/p10.Fn27059
-func Fn27059(m *base.Module, l0 int32)
+//go:linkname Fn42747 github.com/goccy/googlesqlwasm2go/p175.Fn42747
+func Fn42747(*base.Module, int32)
 
-//go:linkname Fn27060 github.com/goccy/googlesqlwasm2go/p10.Fn27060
-func Fn27060(m *base.Module, l0 int32)
+//go:linkname Fn42748 github.com/goccy/googlesqlwasm2go/p125.Fn42748
+func Fn42748(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn27061 github.com/goccy/googlesqlwasm2go/p10.Fn27061
-func Fn27061(m *base.Module, l0 int32)
+//go:linkname Fn42749 github.com/goccy/googlesqlwasm2go/p109.Fn42749
+func Fn42749(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn27062 github.com/goccy/googlesqlwasm2go/p10.Fn27062
-func Fn27062(m *base.Module, l0 int32)
+//go:linkname Fn42750 github.com/goccy/googlesqlwasm2go/p134.Fn42750
+func Fn42750(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn27063 github.com/goccy/googlesqlwasm2go/p10.Fn27063
-func Fn27063(m *base.Module, l0 int32)
+//go:linkname Fn42751 github.com/goccy/googlesqlwasm2go/p134.Fn42751
+func Fn42751(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn27064 github.com/goccy/googlesqlwasm2go/p10.Fn27064
-func Fn27064(m *base.Module, l0 int32)
+//go:linkname Fn42752 github.com/goccy/googlesqlwasm2go/p142.Fn42752
+func Fn42752(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn27065 github.com/goccy/googlesqlwasm2go/p10.Fn27065
-func Fn27065(m *base.Module, l0 int32)
+//go:linkname Fn42753 github.com/goccy/googlesqlwasm2go/p134.Fn42753
+func Fn42753(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn27066 github.com/goccy/googlesqlwasm2go/p10.Fn27066
-func Fn27066(m *base.Module, l0 int32)
+//go:linkname Fn42754 github.com/goccy/googlesqlwasm2go/p142.Fn42754
+func Fn42754(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn27067 github.com/goccy/googlesqlwasm2go/p10.Fn27067
-func Fn27067(m *base.Module, l0 int32)
+//go:linkname Fn42755 github.com/goccy/googlesqlwasm2go/p142.Fn42755
+func Fn42755(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn27068 github.com/goccy/googlesqlwasm2go/p10.Fn27068
-func Fn27068(m *base.Module, l0 int32)
+//go:linkname Fn42756 github.com/goccy/googlesqlwasm2go/p169.Fn42756
+func Fn42756(*base.Module, int32, int32, int32)
 
-//go:linkname Fn27069 github.com/goccy/googlesqlwasm2go/p10.Fn27069
-func Fn27069(m *base.Module, l0 int32)
+//go:linkname Fn42757 github.com/goccy/googlesqlwasm2go/p175.Fn42757
+func Fn42757(*base.Module, int32) int32
 
-//go:linkname Fn27070 github.com/goccy/googlesqlwasm2go/p10.Fn27070
-func Fn27070(m *base.Module, l0 int32)
+//go:linkname Fn42758 github.com/goccy/googlesqlwasm2go/p173.Fn42758
+func Fn42758(*base.Module, int32) int32
 
-//go:linkname Fn27071 github.com/goccy/googlesqlwasm2go/p10.Fn27071
-func Fn27071(m *base.Module, l0 int32)
+//go:linkname Fn42759 github.com/goccy/googlesqlwasm2go/p68.Fn42759
+func Fn42759(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn27072 github.com/goccy/googlesqlwasm2go/p10.Fn27072
-func Fn27072(m *base.Module, l0 int32)
+//go:linkname Fn42760 github.com/goccy/googlesqlwasm2go/p157.Fn42760
+func Fn42760(*base.Module, int32, int32, int32)
 
-//go:linkname Fn27073 github.com/goccy/googlesqlwasm2go/p10.Fn27073
-func Fn27073(m *base.Module, l0 int32)
+//go:linkname Fn42761 github.com/goccy/googlesqlwasm2go/p158.Fn42761
+func Fn42761(*base.Module, int32, int32, int32)
 
-//go:linkname Fn27074 github.com/goccy/googlesqlwasm2go/p10.Fn27074
-func Fn27074(m *base.Module, l0 int32)
+//go:linkname Fn42762 github.com/goccy/googlesqlwasm2go/p175.Fn42762
+func Fn42762(*base.Module, int32)
 
-//go:linkname Fn27075 github.com/goccy/googlesqlwasm2go/p10.Fn27075
-func Fn27075(m *base.Module, l0 int32)
+//go:linkname Fn42763 github.com/goccy/googlesqlwasm2go/p175.Fn42763
+func Fn42763(*base.Module, int32) int32
 
-//go:linkname Fn27076 github.com/goccy/googlesqlwasm2go/p10.Fn27076
-func Fn27076(m *base.Module, l0 int32)
+//go:linkname Fn42764 github.com/goccy/googlesqlwasm2go/p60.Fn42764
+func Fn42764(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn27077 github.com/goccy/googlesqlwasm2go/p10.Fn27077
-func Fn27077(m *base.Module, l0 int32)
+//go:linkname Fn42765 github.com/goccy/googlesqlwasm2go/p170.Fn42765
+func Fn42765(*base.Module, int32, int32)
 
-//go:linkname Fn27105 github.com/goccy/googlesqlwasm2go/p10.Fn27105
-func Fn27105(m *base.Module, l0 int32)
+//go:linkname Fn42766 github.com/goccy/googlesqlwasm2go/p175.Fn42766
+func Fn42766(*base.Module, int32)
 
-//go:linkname Fn27106 github.com/goccy/googlesqlwasm2go/p10.Fn27106
-func Fn27106(m *base.Module, l0 int32)
+//go:linkname Fn42767 github.com/goccy/googlesqlwasm2go/p100.Fn42767
+func Fn42767(*base.Module, int32, int32, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn27107 github.com/goccy/googlesqlwasm2go/p10.Fn27107
-func Fn27107(m *base.Module, l0 int32)
+//go:linkname Fn42768 github.com/goccy/googlesqlwasm2go/p175.Fn42768
+func Fn42768(*base.Module, int32) int32
 
-//go:linkname Fn27108 github.com/goccy/googlesqlwasm2go/p10.Fn27108
-func Fn27108(m *base.Module, l0 int32)
+//go:linkname Fn42769 github.com/goccy/googlesqlwasm2go/p171.Fn42769
+func Fn42769(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn27109 github.com/goccy/googlesqlwasm2go/p10.Fn27109
-func Fn27109(m *base.Module, l0 int32)
+//go:linkname Fn42770 github.com/goccy/googlesqlwasm2go/p172.Fn42770
+func Fn42770(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn27110 github.com/goccy/googlesqlwasm2go/p10.Fn27110
-func Fn27110(m *base.Module, l0 int32)
+//go:linkname Fn42771 github.com/goccy/googlesqlwasm2go/p124.Fn42771
+func Fn42771(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn27120 github.com/goccy/googlesqlwasm2go/p10.Fn27120
-func Fn27120(m *base.Module, l0 int32)
+//go:linkname Fn42772 github.com/goccy/googlesqlwasm2go/p175.Fn42772
+func Fn42772(*base.Module, int32)
 
-//go:linkname Fn27121 github.com/goccy/googlesqlwasm2go/p10.Fn27121
-func Fn27121(m *base.Module, l0 int32)
+//go:linkname Fn42773 github.com/goccy/googlesqlwasm2go/p126.Fn42773
+func Fn42773(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn27122 github.com/goccy/googlesqlwasm2go/p10.Fn27122
-func Fn27122(m *base.Module, l0 int32)
+//go:linkname Fn42774 github.com/goccy/googlesqlwasm2go/p115.Fn42774
+func Fn42774(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn27134 github.com/goccy/googlesqlwasm2go/p10.Fn27134
-func Fn27134(m *base.Module, l0 int32)
+//go:linkname Fn42775 github.com/goccy/googlesqlwasm2go/p175.Fn42775
+func Fn42775(*base.Module, int32) int32
 
-//go:linkname Fn27139 github.com/goccy/googlesqlwasm2go/p10.Fn27139
-func Fn27139(m *base.Module, l0 int32)
+//go:linkname Fn42776 github.com/goccy/googlesqlwasm2go/p175.Fn42776
+func Fn42776(*base.Module, int32)
 
-//go:linkname Fn27561 github.com/goccy/googlesqlwasm2go/p10.Fn27561
-func Fn27561(m *base.Module, l0 int32)
+//go:linkname Fn42777 github.com/goccy/googlesqlwasm2go/p140.Fn42777
+func Fn42777(*base.Module, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn27562 github.com/goccy/googlesqlwasm2go/p10.Fn27562
-func Fn27562(m *base.Module, l0 int32)
+//go:linkname Fn42779 github.com/goccy/googlesqlwasm2go/p162.Fn42779
+func Fn42779(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn27563 github.com/goccy/googlesqlwasm2go/p10.Fn27563
-func Fn27563(m *base.Module, l0 int32)
+//go:linkname Fn42780 github.com/goccy/googlesqlwasm2go/p115.Fn42780
+func Fn42780(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn27860 github.com/goccy/googlesqlwasm2go/p10.Fn27860
-func Fn27860(m *base.Module, l0 int32)
+//go:linkname Fn42781 github.com/goccy/googlesqlwasm2go/p117.Fn42781
+func Fn42781(*base.Module, int32, int32, int32)
 
-//go:linkname Fn28042 github.com/goccy/googlesqlwasm2go/p10.Fn28042
-func Fn28042(m *base.Module, l0 int32)
+//go:linkname Fn42782 github.com/goccy/googlesqlwasm2go/p168.Fn42782
+func Fn42782(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn28043 github.com/goccy/googlesqlwasm2go/p10.Fn28043
-func Fn28043(m *base.Module, l0 int32)
+//go:linkname Fn42783 github.com/goccy/googlesqlwasm2go/p131.Fn42783
+func Fn42783(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn28044 github.com/goccy/googlesqlwasm2go/p10.Fn28044
-func Fn28044(m *base.Module, l0 int32)
+//go:linkname Fn42784 github.com/goccy/googlesqlwasm2go/p128.Fn42784
+func Fn42784(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn28045 github.com/goccy/googlesqlwasm2go/p10.Fn28045
-func Fn28045(m *base.Module, l0 int32)
+//go:linkname Fn42785 github.com/goccy/googlesqlwasm2go/p175.Fn42785
+func Fn42785(*base.Module, int32) int32
 
-//go:linkname Fn28046 github.com/goccy/googlesqlwasm2go/p10.Fn28046
-func Fn28046(m *base.Module, l0 int32)
+//go:linkname Fn42786 github.com/goccy/googlesqlwasm2go/p108.Fn42786
+func Fn42786(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn28047 github.com/goccy/googlesqlwasm2go/p10.Fn28047
-func Fn28047(m *base.Module, l0 int32)
+//go:linkname Fn42787 github.com/goccy/googlesqlwasm2go/p170.Fn42787
+func Fn42787(*base.Module, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn28048 github.com/goccy/googlesqlwasm2go/p10.Fn28048
-func Fn28048(m *base.Module, l0 int32)
+//go:linkname Fn42789 github.com/goccy/googlesqlwasm2go/p170.Fn42789
+func Fn42789(*base.Module, int32, int32)
 
-//go:linkname Fn28049 github.com/goccy/googlesqlwasm2go/p10.Fn28049
-func Fn28049(m *base.Module, l0 int32)
+//go:linkname Fn42790 github.com/goccy/googlesqlwasm2go/p175.Fn42790
+func Fn42790(*base.Module, int32)
 
-//go:linkname Fn28050 github.com/goccy/googlesqlwasm2go/p10.Fn28050
-func Fn28050(m *base.Module, l0 int32)
+//go:linkname Fn42791 github.com/goccy/googlesqlwasm2go/p167.Fn42791
+func Fn42791(*base.Module, int32, int32, int32)
 
-//go:linkname Fn28051 github.com/goccy/googlesqlwasm2go/p10.Fn28051
-func Fn28051(m *base.Module, l0 int32)
+//go:linkname Fn42792 github.com/goccy/googlesqlwasm2go/p105.Fn42792
+func Fn42792(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn28052 github.com/goccy/googlesqlwasm2go/p10.Fn28052
-func Fn28052(m *base.Module, l0 int32)
+//go:linkname Fn42793 github.com/goccy/googlesqlwasm2go/p170.Fn42793
+func Fn42793(*base.Module, int32, int32)
 
-//go:linkname Fn28062 github.com/goccy/googlesqlwasm2go/p10.Fn28062
-func Fn28062(m *base.Module, l0 int32)
+//go:linkname Fn42794 github.com/goccy/googlesqlwasm2go/p175.Fn42794
+func Fn42794(*base.Module, int32)
 
-//go:linkname Fn28074 github.com/goccy/googlesqlwasm2go/p10.Fn28074
-func Fn28074(m *base.Module, l0 int32)
+//go:linkname Fn42795 github.com/goccy/googlesqlwasm2go/p175.Fn42795
+func Fn42795(*base.Module, int32) int32
 
-//go:linkname Fn28075 github.com/goccy/googlesqlwasm2go/p10.Fn28075
-func Fn28075(m *base.Module, l0 int32)
+//go:linkname Fn42796 github.com/goccy/googlesqlwasm2go/p108.Fn42796
+func Fn42796(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn28076 github.com/goccy/googlesqlwasm2go/p10.Fn28076
-func Fn28076(m *base.Module, l0 int32)
+//go:linkname Fn42797 github.com/goccy/googlesqlwasm2go/p171.Fn42797
+func Fn42797(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn28077 github.com/goccy/googlesqlwasm2go/p10.Fn28077
-func Fn28077(m *base.Module, l0 int32)
+//go:linkname Fn42798 github.com/goccy/googlesqlwasm2go/p171.Fn42798
+func Fn42798(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn28078 github.com/goccy/googlesqlwasm2go/p10.Fn28078
-func Fn28078(m *base.Module, l0 int32)
+//go:linkname Fn42799 github.com/goccy/googlesqlwasm2go/p106.Fn42799
+func Fn42799(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn28079 github.com/goccy/googlesqlwasm2go/p10.Fn28079
-func Fn28079(m *base.Module, l0 int32)
+//go:linkname Fn42800 github.com/goccy/googlesqlwasm2go/p175.Fn42800
+func Fn42800(*base.Module, int32)
 
-//go:linkname Fn28195 github.com/goccy/googlesqlwasm2go/p10.Fn28195
-func Fn28195(m *base.Module, l0 int32)
+//go:linkname Fn42801 github.com/goccy/googlesqlwasm2go/p174.Fn42801
+func Fn42801(*base.Module, int32, int32)
 
-//go:linkname Fn28196 github.com/goccy/googlesqlwasm2go/p10.Fn28196
-func Fn28196(m *base.Module, l0 int32)
+//go:linkname Fn42802 github.com/goccy/googlesqlwasm2go/p174.Fn42802
+func Fn42802(*base.Module, int32, int32)
 
-//go:linkname Fn28198 github.com/goccy/googlesqlwasm2go/p10.Fn28198
-func Fn28198(m *base.Module, l0 int32)
+//go:linkname Fn42803 github.com/goccy/googlesqlwasm2go/p174.Fn42803
+func Fn42803(*base.Module, int32, int32)
 
-//go:linkname Fn28199 github.com/goccy/googlesqlwasm2go/p10.Fn28199
-func Fn28199(m *base.Module, l0 int32)
+//go:linkname Fn42804 github.com/goccy/googlesqlwasm2go/p175.Fn42804
+func Fn42804(*base.Module, int32)
 
-//go:linkname Fn28204 github.com/goccy/googlesqlwasm2go/p10.Fn28204
-func Fn28204(m *base.Module, l0 int32)
+//go:linkname Fn42805 github.com/goccy/googlesqlwasm2go/p173.Fn42805
+func Fn42805(*base.Module, int32) int32
 
-//go:linkname Fn28205 github.com/goccy/googlesqlwasm2go/p10.Fn28205
-func Fn28205(m *base.Module, l0 int32)
+//go:linkname Fn42806 github.com/goccy/googlesqlwasm2go/p101.Fn42806
+func Fn42806(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn28849 github.com/goccy/googlesqlwasm2go/p10.Fn28849
-func Fn28849(m *base.Module, l0 int32)
+//go:linkname Fn42807 github.com/goccy/googlesqlwasm2go/p172.Fn42807
+func Fn42807(*base.Module, int32, int32, int32)
 
-//go:linkname Fn28850 github.com/goccy/googlesqlwasm2go/p10.Fn28850
-func Fn28850(m *base.Module, l0 int32)
+//go:linkname Fn42808 github.com/goccy/googlesqlwasm2go/p172.Fn42808
+func Fn42808(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn28851 github.com/goccy/googlesqlwasm2go/p10.Fn28851
-func Fn28851(m *base.Module, l0 int32)
+//go:linkname Fn42809 github.com/goccy/googlesqlwasm2go/p170.Fn42809
+func Fn42809(*base.Module, int32)
 
-//go:linkname Fn28852 github.com/goccy/googlesqlwasm2go/p10.Fn28852
-func Fn28852(m *base.Module, l0 int32)
+//go:linkname Fn42810 github.com/goccy/googlesqlwasm2go/p172.Fn42810
+func Fn42810(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn29624 github.com/goccy/googlesqlwasm2go/p10.Fn29624
-func Fn29624(m *base.Module, l0 int32)
+//go:linkname Fn42811 github.com/goccy/googlesqlwasm2go/p172.Fn42811
+func Fn42811(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn29625 github.com/goccy/googlesqlwasm2go/p10.Fn29625
-func Fn29625(m *base.Module, l0 int32)
+//go:linkname Fn42812 github.com/goccy/googlesqlwasm2go/p165.Fn42812
+func Fn42812(*base.Module, int32, int32, int32)
 
-//go:linkname Fn30539 github.com/goccy/googlesqlwasm2go/p10.Fn30539
-func Fn30539(m *base.Module, l0 int32)
+//go:linkname Fn42814 github.com/goccy/googlesqlwasm2go/p171.Fn42814
+func Fn42814(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn30547 github.com/goccy/googlesqlwasm2go/p10.Fn30547
-func Fn30547(m *base.Module, l0 int32)
+//go:linkname Fn42815 github.com/goccy/googlesqlwasm2go/p168.Fn42815
+func Fn42815(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn30552 github.com/goccy/googlesqlwasm2go/p10.Fn30552
-func Fn30552(m *base.Module, l0 int32)
+//go:linkname Fn42816 github.com/goccy/googlesqlwasm2go/p172.Fn42816
+func Fn42816(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn30556 github.com/goccy/googlesqlwasm2go/p10.Fn30556
-func Fn30556(m *base.Module, l0 int32)
+//go:linkname Fn42817 github.com/goccy/googlesqlwasm2go/p163.Fn42817
+func Fn42817(*base.Module, int32, int32, int32)
 
-//go:linkname Fn30564 github.com/goccy/googlesqlwasm2go/p10.Fn30564
-func Fn30564(m *base.Module, l0 int32)
+//go:linkname Fn42819 github.com/goccy/googlesqlwasm2go/p164.Fn42819
+func Fn42819(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn30574 github.com/goccy/googlesqlwasm2go/p10.Fn30574
-func Fn30574(m *base.Module, l0 int32)
+//go:linkname Fn42820 github.com/goccy/googlesqlwasm2go/p171.Fn42820
+func Fn42820(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn30608 github.com/goccy/googlesqlwasm2go/p10.Fn30608
-func Fn30608(m *base.Module, l0 int32)
+//go:linkname Fn42821 github.com/goccy/googlesqlwasm2go/p104.Fn42821
+func Fn42821(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn30614 github.com/goccy/googlesqlwasm2go/p10.Fn30614
-func Fn30614(m *base.Module, l0 int32)
+//go:linkname Fn42822 github.com/goccy/googlesqlwasm2go/p165.Fn42822
+func Fn42822(*base.Module, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn30623 github.com/goccy/googlesqlwasm2go/p10.Fn30623
-func Fn30623(m *base.Module, l0 int32)
+//go:linkname Fn42823 github.com/goccy/googlesqlwasm2go/p167.Fn42823
+func Fn42823(*base.Module, int32, int32, int32)
 
-//go:linkname Fn30632 github.com/goccy/googlesqlwasm2go/p10.Fn30632
-func Fn30632(m *base.Module, l0 int32)
+//go:linkname Fn42824 github.com/goccy/googlesqlwasm2go/p171.Fn42824
+func Fn42824(*base.Module, int32)
 
-//go:linkname Fn30645 github.com/goccy/googlesqlwasm2go/p10.Fn30645
-func Fn30645(m *base.Module, l0 int32)
+//go:linkname Fn42825 github.com/goccy/googlesqlwasm2go/p175.Fn42825
+func Fn42825(*base.Module, int32) int32
 
-//go:linkname Fn30667 github.com/goccy/googlesqlwasm2go/p10.Fn30667
-func Fn30667(m *base.Module, l0 int32)
+//go:linkname Fn42826 github.com/goccy/googlesqlwasm2go/p169.Fn42826
+func Fn42826(*base.Module, int32, int32)
 
-//go:linkname Fn30668 github.com/goccy/googlesqlwasm2go/p10.Fn30668
-func Fn30668(m *base.Module, l0 int32)
+//go:linkname Fn42827 github.com/goccy/googlesqlwasm2go/p158.Fn42827
+func Fn42827(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn30676 github.com/goccy/googlesqlwasm2go/p10.Fn30676
-func Fn30676(m *base.Module, l0 int32)
+//go:linkname Fn42830 github.com/goccy/googlesqlwasm2go/p170.Fn42830
+func Fn42830(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn30677 github.com/goccy/googlesqlwasm2go/p10.Fn30677
-func Fn30677(m *base.Module, l0 int32)
+//go:linkname Fn42831 github.com/goccy/googlesqlwasm2go/p109.Fn42831
+func Fn42831(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn30678 github.com/goccy/googlesqlwasm2go/p10.Fn30678
-func Fn30678(m *base.Module, l0 int32)
+//go:linkname Fn42832 github.com/goccy/googlesqlwasm2go/p171.Fn42832
+func Fn42832(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn30682 github.com/goccy/googlesqlwasm2go/p10.Fn30682
-func Fn30682(m *base.Module, l0 int32)
+//go:linkname Fn42833 github.com/goccy/googlesqlwasm2go/p171.Fn42833
+func Fn42833(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn30726 github.com/goccy/googlesqlwasm2go/p10.Fn30726
-func Fn30726(m *base.Module, l0 int32)
+//go:linkname Fn42834 github.com/goccy/googlesqlwasm2go/p171.Fn42834
+func Fn42834(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn30728 github.com/goccy/googlesqlwasm2go/p10.Fn30728
-func Fn30728(m *base.Module, l0 int32)
+//go:linkname Fn42835 github.com/goccy/googlesqlwasm2go/p170.Fn42835
+func Fn42835(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn30732 github.com/goccy/googlesqlwasm2go/p10.Fn30732
-func Fn30732(m *base.Module, l0 int32)
+//go:linkname Fn42836 github.com/goccy/googlesqlwasm2go/p163.Fn42836
+func Fn42836(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn30736 github.com/goccy/googlesqlwasm2go/p10.Fn30736
-func Fn30736(m *base.Module, l0 int32)
+//go:linkname Fn42838 github.com/goccy/googlesqlwasm2go/p165.Fn42838
+func Fn42838(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn30737 github.com/goccy/googlesqlwasm2go/p10.Fn30737
-func Fn30737(m *base.Module, l0 int32)
+//go:linkname Fn42839 github.com/goccy/googlesqlwasm2go/p172.Fn42839
+func Fn42839(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn30738 github.com/goccy/googlesqlwasm2go/p10.Fn30738
-func Fn30738(m *base.Module, l0 int32)
+//go:linkname Fn42840 github.com/goccy/googlesqlwasm2go/p111.Fn42840
+func Fn42840(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn30739 github.com/goccy/googlesqlwasm2go/p10.Fn30739
-func Fn30739(m *base.Module, l0 int32)
+//go:linkname Fn42841 github.com/goccy/googlesqlwasm2go/p105.Fn42841
+func Fn42841(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn30746 github.com/goccy/googlesqlwasm2go/p10.Fn30746
-func Fn30746(m *base.Module, l0 int32)
+//go:linkname Fn42842 github.com/goccy/googlesqlwasm2go/p175.Fn42842
+func Fn42842(*base.Module, int32)
 
-//go:linkname Fn30751 github.com/goccy/googlesqlwasm2go/p10.Fn30751
-func Fn30751(m *base.Module, l0 int32)
+//go:linkname Fn42843 github.com/goccy/googlesqlwasm2go/p171.Fn42843
+func Fn42843(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn30754 github.com/goccy/googlesqlwasm2go/p10.Fn30754
-func Fn30754(m *base.Module, l0 int32)
+//go:linkname Fn42844 github.com/goccy/googlesqlwasm2go/p171.Fn42844
+func Fn42844(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn30833 github.com/goccy/googlesqlwasm2go/p10.Fn30833
-func Fn30833(m *base.Module, l0 int32)
+//go:linkname Fn42845 github.com/goccy/googlesqlwasm2go/p123.Fn42845
+func Fn42845(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn30836 github.com/goccy/googlesqlwasm2go/p10.Fn30836
-func Fn30836(m *base.Module, l0 int32)
+//go:linkname Fn42846 github.com/goccy/googlesqlwasm2go/p175.Fn42846
+func Fn42846(*base.Module, int32)
 
-//go:linkname Fn30851 github.com/goccy/googlesqlwasm2go/p10.Fn30851
-func Fn30851(m *base.Module, l0 int32)
+//go:linkname Fn42847 github.com/goccy/googlesqlwasm2go/p175.Fn42847
+func Fn42847(*base.Module, int32) int32
 
-//go:linkname Fn30852 github.com/goccy/googlesqlwasm2go/p10.Fn30852
-func Fn30852(m *base.Module, l0 int32)
+//go:linkname Fn42848 github.com/goccy/googlesqlwasm2go/p165.Fn42848
+func Fn42848(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn30855 github.com/goccy/googlesqlwasm2go/p10.Fn30855
-func Fn30855(m *base.Module, l0 int32)
+//go:linkname Fn42850 github.com/goccy/googlesqlwasm2go/p169.Fn42850
+func Fn42850(*base.Module, int32, int32) int32
 
-//go:linkname Fn30867 github.com/goccy/googlesqlwasm2go/p10.Fn30867
-func Fn30867(m *base.Module, l0 int32)
+//go:linkname Fn42851 github.com/goccy/googlesqlwasm2go/p103.Fn42851
+func Fn42851(*base.Module, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn30881 github.com/goccy/googlesqlwasm2go/p10.Fn30881
-func Fn30881(m *base.Module, l0 int32)
+//go:linkname Fn42852 github.com/goccy/googlesqlwasm2go/p100.Fn42852
+func Fn42852(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn30896 github.com/goccy/googlesqlwasm2go/p10.Fn30896
-func Fn30896(m *base.Module, l0 int32)
+//go:linkname Fn42853 github.com/goccy/googlesqlwasm2go/p175.Fn42853
+func Fn42853(*base.Module, int32)
 
-//go:linkname Fn30900 github.com/goccy/googlesqlwasm2go/p10.Fn30900
-func Fn30900(m *base.Module, l0 int32)
+//go:linkname Fn42854 github.com/goccy/googlesqlwasm2go/p128.Fn42854
+func Fn42854(*base.Module, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn30946 github.com/goccy/googlesqlwasm2go/p10.Fn30946
-func Fn30946(m *base.Module, l0 int32) int32
+//go:linkname Fn42855 github.com/goccy/googlesqlwasm2go/p175.Fn42855
+func Fn42855(*base.Module, int32)
 
-//go:linkname Fn30947 github.com/goccy/googlesqlwasm2go/p10.Fn30947
-func Fn30947(m *base.Module, l0 int32) int32
+//go:linkname Fn42856 github.com/goccy/googlesqlwasm2go/p172.Fn42856
+func Fn42856(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn30948 github.com/goccy/googlesqlwasm2go/p10.Fn30948
-func Fn30948(m *base.Module, l0 int32) int32
+//go:linkname Fn42857 github.com/goccy/googlesqlwasm2go/p175.Fn42857
+func Fn42857(*base.Module, int32) int32
 
-//go:linkname Fn30950 github.com/goccy/googlesqlwasm2go/p10.Fn30950
-func Fn30950(m *base.Module, l0 int32) int32
+//go:linkname Fn42858 github.com/goccy/googlesqlwasm2go/p107.Fn42858
+func Fn42858(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn30953 github.com/goccy/googlesqlwasm2go/p10.Fn30953
-func Fn30953(m *base.Module, l0 int32) int32
+//go:linkname Fn42859 github.com/goccy/googlesqlwasm2go/p175.Fn42859
+func Fn42859(*base.Module, int32)
 
-//go:linkname Fn30954 github.com/goccy/googlesqlwasm2go/p10.Fn30954
-func Fn30954(m *base.Module, l0 int32) int32
+//go:linkname Fn42860 github.com/goccy/googlesqlwasm2go/p130.Fn42860
+func Fn42860(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn30955 github.com/goccy/googlesqlwasm2go/p10.Fn30955
-func Fn30955(m *base.Module, l0 int32) int32
+//go:linkname Fn42861 github.com/goccy/googlesqlwasm2go/p126.Fn42861
+func Fn42861(*base.Module, int32, int32) int32
 
-//go:linkname Fn32633 github.com/goccy/googlesqlwasm2go/p9.Fn32633
-func Fn32633(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn42862 github.com/goccy/googlesqlwasm2go/p171.Fn42862
+func Fn42862(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32635 github.com/goccy/googlesqlwasm2go/p9.Fn32635
-func Fn32635(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42863 github.com/goccy/googlesqlwasm2go/p163.Fn42863
+func Fn42863(*base.Module, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn32637 github.com/goccy/googlesqlwasm2go/p10.Fn32637
-func Fn32637(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42864 github.com/goccy/googlesqlwasm2go/p166.Fn42864
+func Fn42864(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn32638 github.com/goccy/googlesqlwasm2go/p9.Fn32638
-func Fn32638(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn42865 github.com/goccy/googlesqlwasm2go/p167.Fn42865
+func Fn42865(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32639 github.com/goccy/googlesqlwasm2go/p9.Fn32639
-func Fn32639(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42868 github.com/goccy/googlesqlwasm2go/p166.Fn42868
+func Fn42868(*base.Module, int32, int32, int32)
 
-//go:linkname Fn32640 github.com/goccy/googlesqlwasm2go/p10.Fn32640
-func Fn32640(m *base.Module, l0 int32)
+//go:linkname Fn42869 github.com/goccy/googlesqlwasm2go/p142.Fn42869
+func Fn42869(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32641 github.com/goccy/googlesqlwasm2go/p6.Fn32641
-func Fn32641(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn42870 github.com/goccy/googlesqlwasm2go/p158.Fn42870
+func Fn42870(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32645 github.com/goccy/googlesqlwasm2go/p9.Fn32645
-func Fn32645(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn42871 github.com/goccy/googlesqlwasm2go/p167.Fn42871
+func Fn42871(*base.Module, int32, int32, int32)
 
-//go:linkname Fn32646 github.com/goccy/googlesqlwasm2go/p6.Fn32646
-func Fn32646(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn42872 github.com/goccy/googlesqlwasm2go/p163.Fn42872
+func Fn42872(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32667 github.com/goccy/googlesqlwasm2go/p9.Fn32667
-func Fn32667(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn42873 github.com/goccy/googlesqlwasm2go/p175.Fn42873
+func Fn42873(*base.Module, int32)
 
-//go:linkname Fn32670 github.com/goccy/googlesqlwasm2go/p9.Fn32670
-func Fn32670(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn42875 github.com/goccy/googlesqlwasm2go/p92.Fn42875
+func Fn42875(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn32672 github.com/goccy/googlesqlwasm2go/p9.Fn32672
-func Fn32672(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn42876 github.com/goccy/googlesqlwasm2go/p110.Fn42876
+func Fn42876(*base.Module, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn32673 github.com/goccy/googlesqlwasm2go/p9.Fn32673
-func Fn32673(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn42877 github.com/goccy/googlesqlwasm2go/p175.Fn42877
+func Fn42877(*base.Module, int32)
 
-//go:linkname Fn32676 github.com/goccy/googlesqlwasm2go/p5.Fn32676
-func Fn32676(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn42878 github.com/goccy/googlesqlwasm2go/p175.Fn42878
+func Fn42878(*base.Module, int32) int32
 
-//go:linkname Fn32683 github.com/goccy/googlesqlwasm2go/p9.Fn32683
-func Fn32683(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn42879 github.com/goccy/googlesqlwasm2go/p175.Fn42879
+func Fn42879(*base.Module, int32)
 
-//go:linkname Fn32684 github.com/goccy/googlesqlwasm2go/p9.Fn32684
-func Fn32684(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn42880 github.com/goccy/googlesqlwasm2go/p175.Fn42880
+func Fn42880(*base.Module, int32) int32
 
-//go:linkname Fn32686 github.com/goccy/googlesqlwasm2go/p9.Fn32686
-func Fn32686(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn42881 github.com/goccy/googlesqlwasm2go/p175.Fn42881
+func Fn42881(*base.Module, int32)
 
-//go:linkname Fn32691 github.com/goccy/googlesqlwasm2go/p6.Fn32691
-func Fn32691(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn42882 github.com/goccy/googlesqlwasm2go/p172.Fn42882
+func Fn42882(*base.Module, int32, int32) int32
 
-//go:linkname Fn32695 github.com/goccy/googlesqlwasm2go/p9.Fn32695
-func Fn32695(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn42883 github.com/goccy/googlesqlwasm2go/p167.Fn42883
+func Fn42883(*base.Module, int32, int32, int32)
 
-//go:linkname Fn32697 github.com/goccy/googlesqlwasm2go/p9.Fn32697
-func Fn32697(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn42884 github.com/goccy/googlesqlwasm2go/p175.Fn42884
+func Fn42884(*base.Module, int32)
 
-//go:linkname Fn32702 github.com/goccy/googlesqlwasm2go/p8.Fn32702
-func Fn32702(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42885 github.com/goccy/googlesqlwasm2go/p175.Fn42885
+func Fn42885(*base.Module, int32) int32
 
-//go:linkname Fn32703 github.com/goccy/googlesqlwasm2go/p9.Fn32703
-func Fn32703(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42886 github.com/goccy/googlesqlwasm2go/p165.Fn42886
+func Fn42886(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32704 github.com/goccy/googlesqlwasm2go/p9.Fn32704
-func Fn32704(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42887 github.com/goccy/googlesqlwasm2go/p111.Fn42887
+func Fn42887(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32707 github.com/goccy/googlesqlwasm2go/p9.Fn32707
-func Fn32707(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn42888 github.com/goccy/googlesqlwasm2go/p19.Fn42888
+func Fn42888(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32708 github.com/goccy/googlesqlwasm2go/p9.Fn32708
-func Fn32708(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42889 github.com/goccy/googlesqlwasm2go/p166.Fn42889
+func Fn42889(*base.Module, int32, int32, int32)
 
-//go:linkname Fn32712 github.com/goccy/googlesqlwasm2go/p10.Fn32712
-func Fn32712(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42890 github.com/goccy/googlesqlwasm2go/p171.Fn42890
+func Fn42890(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32714 github.com/goccy/googlesqlwasm2go/p10.Fn32714
-func Fn32714(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42891 github.com/goccy/googlesqlwasm2go/p171.Fn42891
+func Fn42891(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn32715 github.com/goccy/googlesqlwasm2go/p9.Fn32715
-func Fn32715(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42893 github.com/goccy/googlesqlwasm2go/p109.Fn42893
+func Fn42893(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32716 github.com/goccy/googlesqlwasm2go/p9.Fn32716
-func Fn32716(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42894 github.com/goccy/googlesqlwasm2go/p166.Fn42894
+func Fn42894(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32717 github.com/goccy/googlesqlwasm2go/p9.Fn32717
-func Fn32717(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42895 github.com/goccy/googlesqlwasm2go/p172.Fn42895
+func Fn42895(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn32718 github.com/goccy/googlesqlwasm2go/p9.Fn32718
-func Fn32718(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42896 github.com/goccy/googlesqlwasm2go/p172.Fn42896
+func Fn42896(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn32719 github.com/goccy/googlesqlwasm2go/p10.Fn32719
-func Fn32719(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42897 github.com/goccy/googlesqlwasm2go/p85.Fn42897
+func Fn42897(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32720 github.com/goccy/googlesqlwasm2go/p10.Fn32720
-func Fn32720(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42898 github.com/goccy/googlesqlwasm2go/p175.Fn42898
+func Fn42898(*base.Module, int32) int32
 
-//go:linkname Fn32723 github.com/goccy/googlesqlwasm2go/p10.Fn32723
-func Fn32723(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42899 github.com/goccy/googlesqlwasm2go/p170.Fn42899
+func Fn42899(*base.Module, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn32725 github.com/goccy/googlesqlwasm2go/p9.Fn32725
-func Fn32725(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42901 github.com/goccy/googlesqlwasm2go/p170.Fn42901
+func Fn42901(*base.Module, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn32726 github.com/goccy/googlesqlwasm2go/p10.Fn32726
-func Fn32726(m *base.Module, l0 int32)
+//go:linkname Fn42903 github.com/goccy/googlesqlwasm2go/p165.Fn42903
+func Fn42903(*base.Module, int32, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn32730 github.com/goccy/googlesqlwasm2go/p10.Fn32730
-func Fn32730(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42905 github.com/goccy/googlesqlwasm2go/p165.Fn42905
+func Fn42905(*base.Module, int32, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn32731 github.com/goccy/googlesqlwasm2go/p6.Fn32731
-func Fn32731(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42906 github.com/goccy/googlesqlwasm2go/p165.Fn42906
+func Fn42906(*base.Module, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn32732 github.com/goccy/googlesqlwasm2go/p10.Fn32732
-func Fn32732(m *base.Module, l0 int32)
+//go:linkname Fn42907 github.com/goccy/googlesqlwasm2go/p91.Fn42907
+func Fn42907(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32733 github.com/goccy/googlesqlwasm2go/p9.Fn32733
-func Fn32733(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42908 github.com/goccy/googlesqlwasm2go/p155.Fn42908
+func Fn42908(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32734 github.com/goccy/googlesqlwasm2go/p10.Fn32734
-func Fn32734(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42909 github.com/goccy/googlesqlwasm2go/p98.Fn42909
+func Fn42909(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32737 github.com/goccy/googlesqlwasm2go/p9.Fn32737
-func Fn32737(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42910 github.com/goccy/googlesqlwasm2go/p99.Fn42910
+func Fn42910(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32738 github.com/goccy/googlesqlwasm2go/p10.Fn32738
-func Fn32738(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42911 github.com/goccy/googlesqlwasm2go/p175.Fn42911
+func Fn42911(*base.Module, int32)
 
-//go:linkname Fn32739 github.com/goccy/googlesqlwasm2go/p9.Fn32739
-func Fn32739(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42912 github.com/goccy/googlesqlwasm2go/p175.Fn42912
+func Fn42912(*base.Module, int32)
 
-//go:linkname Fn32741 github.com/goccy/googlesqlwasm2go/p10.Fn32741
-func Fn32741(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42913 github.com/goccy/googlesqlwasm2go/p126.Fn42913
+func Fn42913(*base.Module, int32, int32) int32
 
-//go:linkname Fn32743 github.com/goccy/googlesqlwasm2go/p9.Fn32743
-func Fn32743(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42914 github.com/goccy/googlesqlwasm2go/p136.Fn42914
+func Fn42914(*base.Module, int32, int32) int32
 
-//go:linkname Fn32745 github.com/goccy/googlesqlwasm2go/p9.Fn32745
-func Fn32745(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42915 github.com/goccy/googlesqlwasm2go/p175.Fn42915
+func Fn42915(*base.Module, int32) int32
 
-//go:linkname Fn32747 github.com/goccy/googlesqlwasm2go/p9.Fn32747
-func Fn32747(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42916 github.com/goccy/googlesqlwasm2go/p94.Fn42916
+func Fn42916(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32749 github.com/goccy/googlesqlwasm2go/p9.Fn32749
-func Fn32749(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42917 github.com/goccy/googlesqlwasm2go/p167.Fn42917
+func Fn42917(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn32751 github.com/goccy/googlesqlwasm2go/p9.Fn32751
-func Fn32751(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42918 github.com/goccy/googlesqlwasm2go/p167.Fn42918
+func Fn42918(*base.Module, int32, int32, int32)
 
-//go:linkname Fn32753 github.com/goccy/googlesqlwasm2go/p9.Fn32753
-func Fn32753(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42919 github.com/goccy/googlesqlwasm2go/p103.Fn42919
+func Fn42919(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32754 github.com/goccy/googlesqlwasm2go/p9.Fn32754
-func Fn32754(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42920 github.com/goccy/googlesqlwasm2go/p127.Fn42920
+func Fn42920(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32755 github.com/goccy/googlesqlwasm2go/p10.Fn32755
-func Fn32755(m *base.Module, l0 int32)
+//go:linkname Fn42921 github.com/goccy/googlesqlwasm2go/p111.Fn42921
+func Fn42921(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn32756 github.com/goccy/googlesqlwasm2go/p9.Fn32756
-func Fn32756(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42923 github.com/goccy/googlesqlwasm2go/p111.Fn42923
+func Fn42923(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32757 github.com/goccy/googlesqlwasm2go/p10.Fn32757
-func Fn32757(m *base.Module, l0 int32)
+//go:linkname Fn42924 github.com/goccy/googlesqlwasm2go/p175.Fn42924
+func Fn42924(*base.Module, int32)
 
-//go:linkname Fn32758 github.com/goccy/googlesqlwasm2go/p9.Fn32758
-func Fn32758(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42925 github.com/goccy/googlesqlwasm2go/p175.Fn42925
+func Fn42925(*base.Module, int32) int32
 
-//go:linkname Fn32759 github.com/goccy/googlesqlwasm2go/p9.Fn32759
-func Fn32759(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42926 github.com/goccy/googlesqlwasm2go/p111.Fn42926
+func Fn42926(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32760 github.com/goccy/googlesqlwasm2go/p10.Fn32760
-func Fn32760(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42927 github.com/goccy/googlesqlwasm2go/p163.Fn42927
+func Fn42927(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32761 github.com/goccy/googlesqlwasm2go/p10.Fn32761
-func Fn32761(m *base.Module, l0 int32)
+//go:linkname Fn42929 github.com/goccy/googlesqlwasm2go/p162.Fn42929
+func Fn42929(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32763 github.com/goccy/googlesqlwasm2go/p10.Fn32763
-func Fn32763(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42930 github.com/goccy/googlesqlwasm2go/p163.Fn42930
+func Fn42930(*base.Module, int32, int32, int32)
 
-//go:linkname Fn32765 github.com/goccy/googlesqlwasm2go/p9.Fn32765
-func Fn32765(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42932 github.com/goccy/googlesqlwasm2go/p163.Fn42932
+func Fn42932(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32767 github.com/goccy/googlesqlwasm2go/p9.Fn32767
-func Fn32767(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42933 github.com/goccy/googlesqlwasm2go/p130.Fn42933
+func Fn42933(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn32768 github.com/goccy/googlesqlwasm2go/p7.Fn32768
-func Fn32768(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42934 github.com/goccy/googlesqlwasm2go/p172.Fn42934
+func Fn42934(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32769 github.com/goccy/googlesqlwasm2go/p10.Fn32769
-func Fn32769(m *base.Module, l0 int32)
+//go:linkname Fn42935 github.com/goccy/googlesqlwasm2go/p163.Fn42935
+func Fn42935(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32770 github.com/goccy/googlesqlwasm2go/p9.Fn32770
-func Fn32770(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42937 github.com/goccy/googlesqlwasm2go/p165.Fn42937
+func Fn42937(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32772 github.com/goccy/googlesqlwasm2go/p9.Fn32772
-func Fn32772(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42938 github.com/goccy/googlesqlwasm2go/p106.Fn42938
+func Fn42938(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32776 github.com/goccy/googlesqlwasm2go/p9.Fn32776
-func Fn32776(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42939 github.com/goccy/googlesqlwasm2go/p172.Fn42939
+func Fn42939(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32777 github.com/goccy/googlesqlwasm2go/p9.Fn32777
-func Fn32777(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42940 github.com/goccy/googlesqlwasm2go/p157.Fn42940
+func Fn42940(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32778 github.com/goccy/googlesqlwasm2go/p9.Fn32778
-func Fn32778(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42943 github.com/goccy/googlesqlwasm2go/p163.Fn42943
+func Fn42943(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32779 github.com/goccy/googlesqlwasm2go/p9.Fn32779
-func Fn32779(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42944 github.com/goccy/googlesqlwasm2go/p145.Fn42944
+func Fn42944(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32781 github.com/goccy/googlesqlwasm2go/p10.Fn32781
-func Fn32781(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42945 github.com/goccy/googlesqlwasm2go/p110.Fn42945
+func Fn42945(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32782 github.com/goccy/googlesqlwasm2go/p9.Fn32782
-func Fn32782(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42946 github.com/goccy/googlesqlwasm2go/p117.Fn42946
+func Fn42946(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32783 github.com/goccy/googlesqlwasm2go/p10.Fn32783
-func Fn32783(m *base.Module, l0 int32)
+//go:linkname Fn42947 github.com/goccy/googlesqlwasm2go/p115.Fn42947
+func Fn42947(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32787 github.com/goccy/googlesqlwasm2go/p9.Fn32787
-func Fn32787(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42948 github.com/goccy/googlesqlwasm2go/p175.Fn42948
+func Fn42948(*base.Module, int32)
 
-//go:linkname Fn32790 github.com/goccy/googlesqlwasm2go/p9.Fn32790
-func Fn32790(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42949 github.com/goccy/googlesqlwasm2go/p175.Fn42949
+func Fn42949(*base.Module, int32) int32
 
-//go:linkname Fn32791 github.com/goccy/googlesqlwasm2go/p10.Fn32791
-func Fn32791(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42950 github.com/goccy/googlesqlwasm2go/p110.Fn42950
+func Fn42950(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32792 github.com/goccy/googlesqlwasm2go/p9.Fn32792
-func Fn32792(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42951 github.com/goccy/googlesqlwasm2go/p165.Fn42951
+func Fn42951(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32793 github.com/goccy/googlesqlwasm2go/p10.Fn32793
-func Fn32793(m *base.Module, l0 int32)
+//go:linkname Fn42953 github.com/goccy/googlesqlwasm2go/p165.Fn42953
+func Fn42953(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32794 github.com/goccy/googlesqlwasm2go/p9.Fn32794
-func Fn32794(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42955 github.com/goccy/googlesqlwasm2go/p170.Fn42955
+func Fn42955(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn32796 github.com/goccy/googlesqlwasm2go/p9.Fn32796
-func Fn32796(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42956 github.com/goccy/googlesqlwasm2go/p158.Fn42956
+func Fn42956(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32797 github.com/goccy/googlesqlwasm2go/p9.Fn32797
-func Fn32797(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42957 github.com/goccy/googlesqlwasm2go/p175.Fn42957
+func Fn42957(*base.Module, int32)
 
-//go:linkname Fn32798 github.com/goccy/googlesqlwasm2go/p9.Fn32798
-func Fn32798(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42958 github.com/goccy/googlesqlwasm2go/p172.Fn42958
+func Fn42958(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn32799 github.com/goccy/googlesqlwasm2go/p9.Fn32799
-func Fn32799(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42959 github.com/goccy/googlesqlwasm2go/p166.Fn42959
+func Fn42959(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn32801 github.com/goccy/googlesqlwasm2go/p9.Fn32801
-func Fn32801(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42960 github.com/goccy/googlesqlwasm2go/p129.Fn42960
+func Fn42960(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn32802 github.com/goccy/googlesqlwasm2go/p5.Fn32802
-func Fn32802(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42961 github.com/goccy/googlesqlwasm2go/p175.Fn42961
+func Fn42961(*base.Module, int32) int32
 
-//go:linkname Fn32803 github.com/goccy/googlesqlwasm2go/p10.Fn32803
-func Fn32803(m *base.Module, l0 int32)
+//go:linkname Fn42963 github.com/goccy/googlesqlwasm2go/p89.Fn42963
+func Fn42963(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32804 github.com/goccy/googlesqlwasm2go/p9.Fn32804
-func Fn32804(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42964 github.com/goccy/googlesqlwasm2go/p161.Fn42964
+func Fn42964(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32806 github.com/goccy/googlesqlwasm2go/p9.Fn32806
-func Fn32806(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42965 github.com/goccy/googlesqlwasm2go/p175.Fn42965
+func Fn42965(*base.Module, int32)
 
-//go:linkname Fn32807 github.com/goccy/googlesqlwasm2go/p9.Fn32807
-func Fn32807(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42966 github.com/goccy/googlesqlwasm2go/p175.Fn42966
+func Fn42966(*base.Module, int32) int32
 
-//go:linkname Fn32808 github.com/goccy/googlesqlwasm2go/p9.Fn32808
-func Fn32808(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42967 github.com/goccy/googlesqlwasm2go/p101.Fn42967
+func Fn42967(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn32809 github.com/goccy/googlesqlwasm2go/p9.Fn32809
-func Fn32809(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42968 github.com/goccy/googlesqlwasm2go/p175.Fn42968
+func Fn42968(*base.Module, int32)
 
-//go:linkname Fn32810 github.com/goccy/googlesqlwasm2go/p10.Fn32810
-func Fn32810(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42969 github.com/goccy/googlesqlwasm2go/p111.Fn42969
+func Fn42969(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32811 github.com/goccy/googlesqlwasm2go/p9.Fn32811
-func Fn32811(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42970 github.com/goccy/googlesqlwasm2go/p163.Fn42970
+func Fn42970(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32812 github.com/goccy/googlesqlwasm2go/p10.Fn32812
-func Fn32812(m *base.Module, l0 int32)
+//go:linkname Fn42972 github.com/goccy/googlesqlwasm2go/p165.Fn42972
+func Fn42972(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32813 github.com/goccy/googlesqlwasm2go/p9.Fn32813
-func Fn32813(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42973 github.com/goccy/googlesqlwasm2go/p109.Fn42973
+func Fn42973(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32814 github.com/goccy/googlesqlwasm2go/p10.Fn32814
-func Fn32814(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42974 github.com/goccy/googlesqlwasm2go/p175.Fn42974
+func Fn42974(*base.Module, int32) int32
 
-//go:linkname Fn32816 github.com/goccy/googlesqlwasm2go/p9.Fn32816
-func Fn32816(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42975 github.com/goccy/googlesqlwasm2go/p171.Fn42975
+func Fn42975(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32817 github.com/goccy/googlesqlwasm2go/p9.Fn32817
-func Fn32817(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42976 github.com/goccy/googlesqlwasm2go/p165.Fn42976
+func Fn42976(*base.Module, int32, int32, int32)
 
-//go:linkname Fn32818 github.com/goccy/googlesqlwasm2go/p9.Fn32818
-func Fn32818(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42977 github.com/goccy/googlesqlwasm2go/p109.Fn42977
+func Fn42977(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32819 github.com/goccy/googlesqlwasm2go/p9.Fn32819
-func Fn32819(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42978 github.com/goccy/googlesqlwasm2go/p166.Fn42978
+func Fn42978(*base.Module, int32, int32, int32)
 
-//go:linkname Fn32820 github.com/goccy/googlesqlwasm2go/p9.Fn32820
-func Fn32820(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42979 github.com/goccy/googlesqlwasm2go/p172.Fn42979
+func Fn42979(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn32821 github.com/goccy/googlesqlwasm2go/p6.Fn32821
-func Fn32821(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42980 github.com/goccy/googlesqlwasm2go/p165.Fn42980
+func Fn42980(*base.Module, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn32822 github.com/goccy/googlesqlwasm2go/p10.Fn32822
-func Fn32822(m *base.Module, l0 int32)
+//go:linkname Fn42981 github.com/goccy/googlesqlwasm2go/p170.Fn42981
+func Fn42981(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn32823 github.com/goccy/googlesqlwasm2go/p9.Fn32823
-func Fn32823(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42982 github.com/goccy/googlesqlwasm2go/p110.Fn42982
+func Fn42982(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32824 github.com/goccy/googlesqlwasm2go/p10.Fn32824
-func Fn32824(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42983 github.com/goccy/googlesqlwasm2go/p171.Fn42983
+func Fn42983(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32825 github.com/goccy/googlesqlwasm2go/p7.Fn32825
-func Fn32825(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42984 github.com/goccy/googlesqlwasm2go/p105.Fn42984
+func Fn42984(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32826 github.com/goccy/googlesqlwasm2go/p10.Fn32826
-func Fn32826(m *base.Module, l0 int32)
+//go:linkname Fn42985 github.com/goccy/googlesqlwasm2go/p75.Fn42985
+func Fn42985(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32827 github.com/goccy/googlesqlwasm2go/p9.Fn32827
-func Fn32827(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42986 github.com/goccy/googlesqlwasm2go/p175.Fn42986
+func Fn42986(*base.Module, int32)
 
-//go:linkname Fn32829 github.com/goccy/googlesqlwasm2go/p10.Fn32829
-func Fn32829(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42987 github.com/goccy/googlesqlwasm2go/p175.Fn42987
+func Fn42987(*base.Module, int32) int32
 
-//go:linkname Fn32830 github.com/goccy/googlesqlwasm2go/p10.Fn32830
-func Fn32830(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42988 github.com/goccy/googlesqlwasm2go/p156.Fn42988
+func Fn42988(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32832 github.com/goccy/googlesqlwasm2go/p10.Fn32832
-func Fn32832(m *base.Module, l0 int32)
+//go:linkname Fn42989 github.com/goccy/googlesqlwasm2go/p172.Fn42989
+func Fn42989(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32833 github.com/goccy/googlesqlwasm2go/p9.Fn32833
-func Fn32833(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42990 github.com/goccy/googlesqlwasm2go/p172.Fn42990
+func Fn42990(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32834 github.com/goccy/googlesqlwasm2go/p6.Fn32834
-func Fn32834(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42991 github.com/goccy/googlesqlwasm2go/p111.Fn42991
+func Fn42991(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32835 github.com/goccy/googlesqlwasm2go/p10.Fn32835
-func Fn32835(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42992 github.com/goccy/googlesqlwasm2go/p166.Fn42992
+func Fn42992(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32836 github.com/goccy/googlesqlwasm2go/p9.Fn32836
-func Fn32836(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42993 github.com/goccy/googlesqlwasm2go/p109.Fn42993
+func Fn42993(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32837 github.com/goccy/googlesqlwasm2go/p9.Fn32837
-func Fn32837(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn42994 github.com/goccy/googlesqlwasm2go/p165.Fn42994
+func Fn42994(*base.Module, int32, int32, int32)
 
-//go:linkname Fn32838 github.com/goccy/googlesqlwasm2go/p10.Fn32838
-func Fn32838(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42996 github.com/goccy/googlesqlwasm2go/p124.Fn42996
+func Fn42996(*base.Module, int32, int32, int32, int32, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn32839 github.com/goccy/googlesqlwasm2go/p9.Fn32839
-func Fn32839(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42997 github.com/goccy/googlesqlwasm2go/p175.Fn42997
+func Fn42997(*base.Module, int32)
 
-//go:linkname Fn32840 github.com/goccy/googlesqlwasm2go/p9.Fn32840
-func Fn32840(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn42998 github.com/goccy/googlesqlwasm2go/p164.Fn42998
+func Fn42998(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn32841 github.com/goccy/googlesqlwasm2go/p9.Fn32841
-func Fn32841(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43000 github.com/goccy/googlesqlwasm2go/p160.Fn43000
+func Fn43000(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32842 github.com/goccy/googlesqlwasm2go/p9.Fn32842
-func Fn32842(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43001 github.com/goccy/googlesqlwasm2go/p171.Fn43001
+func Fn43001(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32843 github.com/goccy/googlesqlwasm2go/p9.Fn32843
-func Fn32843(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43002 github.com/goccy/googlesqlwasm2go/p172.Fn43002
+func Fn43002(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32844 github.com/goccy/googlesqlwasm2go/p5.Fn32844
-func Fn32844(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43003 github.com/goccy/googlesqlwasm2go/p170.Fn43003
+func Fn43003(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32845 github.com/goccy/googlesqlwasm2go/p10.Fn32845
-func Fn32845(m *base.Module, l0 int32)
+//go:linkname Fn43004 github.com/goccy/googlesqlwasm2go/p175.Fn43004
+func Fn43004(*base.Module, int32)
 
-//go:linkname Fn32846 github.com/goccy/googlesqlwasm2go/p9.Fn32846
-func Fn32846(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43005 github.com/goccy/googlesqlwasm2go/p169.Fn43005
+func Fn43005(*base.Module, int32, int32) int32
 
-//go:linkname Fn32850 github.com/goccy/googlesqlwasm2go/p9.Fn32850
-func Fn32850(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43007 github.com/goccy/googlesqlwasm2go/p163.Fn43007
+func Fn43007(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32851 github.com/goccy/googlesqlwasm2go/p9.Fn32851
-func Fn32851(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43008 github.com/goccy/googlesqlwasm2go/p175.Fn43008
+func Fn43008(*base.Module, int32)
 
-//go:linkname Fn32852 github.com/goccy/googlesqlwasm2go/p10.Fn32852
-func Fn32852(m *base.Module, l0 int32)
+//go:linkname Fn43009 github.com/goccy/googlesqlwasm2go/p175.Fn43009
+func Fn43009(*base.Module, int32) int32
 
-//go:linkname Fn32853 github.com/goccy/googlesqlwasm2go/p5.Fn32853
-func Fn32853(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn43010 github.com/goccy/googlesqlwasm2go/p161.Fn43010
+func Fn43010(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32854 github.com/goccy/googlesqlwasm2go/p5.Fn32854
-func Fn32854(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn43012 github.com/goccy/googlesqlwasm2go/p175.Fn43012
+func Fn43012(*base.Module, int32) int32
 
-//go:linkname Fn32855 github.com/goccy/googlesqlwasm2go/p5.Fn32855
-func Fn32855(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn43014 github.com/goccy/googlesqlwasm2go/p163.Fn43014
+func Fn43014(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32856 github.com/goccy/googlesqlwasm2go/p5.Fn32856
-func Fn32856(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn43015 github.com/goccy/googlesqlwasm2go/p165.Fn43015
+func Fn43015(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32858 github.com/goccy/googlesqlwasm2go/p9.Fn32858
-func Fn32858(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43017 github.com/goccy/googlesqlwasm2go/p124.Fn43017
+func Fn43017(*base.Module, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn32860 github.com/goccy/googlesqlwasm2go/p9.Fn32860
-func Fn32860(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43018 github.com/goccy/googlesqlwasm2go/p175.Fn43018
+func Fn43018(*base.Module, int32) int32
 
-//go:linkname Fn32861 github.com/goccy/googlesqlwasm2go/p10.Fn32861
-func Fn32861(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43019 github.com/goccy/googlesqlwasm2go/p123.Fn43019
+func Fn43019(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn32878 github.com/goccy/googlesqlwasm2go/p5.Fn32878
-func Fn32878(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn43020 github.com/goccy/googlesqlwasm2go/p111.Fn43020
+func Fn43020(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32881 github.com/goccy/googlesqlwasm2go/p9.Fn32881
-func Fn32881(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn43021 github.com/goccy/googlesqlwasm2go/p104.Fn43021
+func Fn43021(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32895 github.com/goccy/googlesqlwasm2go/p5.Fn32895
-func Fn32895(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn43022 github.com/goccy/googlesqlwasm2go/p165.Fn43022
+func Fn43022(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32902 github.com/goccy/googlesqlwasm2go/p9.Fn32902
-func Fn32902(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn43024 github.com/goccy/googlesqlwasm2go/p165.Fn43024
+func Fn43024(*base.Module, int32, int32, int32)
 
-//go:linkname Fn32905 github.com/goccy/googlesqlwasm2go/p9.Fn32905
-func Fn32905(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn43025 github.com/goccy/googlesqlwasm2go/p172.Fn43025
+func Fn43025(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn32907 github.com/goccy/googlesqlwasm2go/p9.Fn32907
-func Fn32907(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn43026 github.com/goccy/googlesqlwasm2go/p163.Fn43026
+func Fn43026(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32908 github.com/goccy/googlesqlwasm2go/p9.Fn32908
-func Fn32908(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn43028 github.com/goccy/googlesqlwasm2go/p167.Fn43028
+func Fn43028(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32914 github.com/goccy/googlesqlwasm2go/p5.Fn32914
-func Fn32914(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn43029 github.com/goccy/googlesqlwasm2go/p108.Fn43029
+func Fn43029(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32929 github.com/goccy/googlesqlwasm2go/p9.Fn32929
-func Fn32929(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn43030 github.com/goccy/googlesqlwasm2go/p126.Fn43030
+func Fn43030(*base.Module, int32, int32) int32
 
-//go:linkname Fn32942 github.com/goccy/googlesqlwasm2go/p6.Fn32942
-func Fn32942(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43031 github.com/goccy/googlesqlwasm2go/p81.Fn43031
+func Fn43031(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32943 github.com/goccy/googlesqlwasm2go/p9.Fn32943
-func Fn32943(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43032 github.com/goccy/googlesqlwasm2go/p175.Fn43032
+func Fn43032(*base.Module, int32) int32
 
-//go:linkname Fn32945 github.com/goccy/googlesqlwasm2go/p9.Fn32945
-func Fn32945(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43033 github.com/goccy/googlesqlwasm2go/p103.Fn43033
+func Fn43033(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32946 github.com/goccy/googlesqlwasm2go/p9.Fn32946
-func Fn32946(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43034 github.com/goccy/googlesqlwasm2go/p175.Fn43034
+func Fn43034(*base.Module, int32)
 
-//go:linkname Fn32947 github.com/goccy/googlesqlwasm2go/p10.Fn32947
-func Fn32947(m *base.Module, l0 int32)
+//go:linkname Fn43035 github.com/goccy/googlesqlwasm2go/p81.Fn43035
+func Fn43035(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32949 github.com/goccy/googlesqlwasm2go/p7.Fn32949
-func Fn32949(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43036 github.com/goccy/googlesqlwasm2go/p175.Fn43036
+func Fn43036(*base.Module, int32) int32
 
-//go:linkname Fn32950 github.com/goccy/googlesqlwasm2go/p10.Fn32950
-func Fn32950(m *base.Module, l0 int32)
+//go:linkname Fn43037 github.com/goccy/googlesqlwasm2go/p106.Fn43037
+func Fn43037(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32951 github.com/goccy/googlesqlwasm2go/p9.Fn32951
-func Fn32951(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43038 github.com/goccy/googlesqlwasm2go/p175.Fn43038
+func Fn43038(*base.Module, int32)
 
-//go:linkname Fn32953 github.com/goccy/googlesqlwasm2go/p10.Fn32953
-func Fn32953(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43039 github.com/goccy/googlesqlwasm2go/p175.Fn43039
+func Fn43039(*base.Module, int32) int32
 
-//go:linkname Fn32954 github.com/goccy/googlesqlwasm2go/p9.Fn32954
-func Fn32954(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43040 github.com/goccy/googlesqlwasm2go/p109.Fn43040
+func Fn43040(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32955 github.com/goccy/googlesqlwasm2go/p9.Fn32955
-func Fn32955(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43041 github.com/goccy/googlesqlwasm2go/p172.Fn43041
+func Fn43041(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32956 github.com/goccy/googlesqlwasm2go/p9.Fn32956
-func Fn32956(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43042 github.com/goccy/googlesqlwasm2go/p172.Fn43042
+func Fn43042(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32958 github.com/goccy/googlesqlwasm2go/p10.Fn32958
-func Fn32958(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43043 github.com/goccy/googlesqlwasm2go/p172.Fn43043
+func Fn43043(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32959 github.com/goccy/googlesqlwasm2go/p9.Fn32959
-func Fn32959(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43044 github.com/goccy/googlesqlwasm2go/p109.Fn43044
+func Fn43044(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32960 github.com/goccy/googlesqlwasm2go/p9.Fn32960
-func Fn32960(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43045 github.com/goccy/googlesqlwasm2go/p111.Fn43045
+func Fn43045(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32961 github.com/goccy/googlesqlwasm2go/p9.Fn32961
-func Fn32961(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43046 github.com/goccy/googlesqlwasm2go/p170.Fn43046
+func Fn43046(*base.Module, int32, int32)
 
-//go:linkname Fn32962 github.com/goccy/googlesqlwasm2go/p7.Fn32962
-func Fn32962(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43047 github.com/goccy/googlesqlwasm2go/p175.Fn43047
+func Fn43047(*base.Module, int32)
 
-//go:linkname Fn32963 github.com/goccy/googlesqlwasm2go/p10.Fn32963
-func Fn32963(m *base.Module, l0 int32)
+//go:linkname Fn43048 github.com/goccy/googlesqlwasm2go/p175.Fn43048
+func Fn43048(*base.Module, int32)
 
-//go:linkname Fn32964 github.com/goccy/googlesqlwasm2go/p9.Fn32964
-func Fn32964(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43049 github.com/goccy/googlesqlwasm2go/p175.Fn43049
+func Fn43049(*base.Module, int32) int32
 
-//go:linkname Fn32965 github.com/goccy/googlesqlwasm2go/p9.Fn32965
-func Fn32965(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43050 github.com/goccy/googlesqlwasm2go/p162.Fn43050
+func Fn43050(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32968 github.com/goccy/googlesqlwasm2go/p10.Fn32968
-func Fn32968(m *base.Module, l0 int32)
+//go:linkname Fn43052 github.com/goccy/googlesqlwasm2go/p175.Fn43052
+func Fn43052(*base.Module, int32) int32
 
-//go:linkname Fn32969 github.com/goccy/googlesqlwasm2go/p9.Fn32969
-func Fn32969(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43054 github.com/goccy/googlesqlwasm2go/p132.Fn43054
+func Fn43054(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32970 github.com/goccy/googlesqlwasm2go/p9.Fn32970
-func Fn32970(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43055 github.com/goccy/googlesqlwasm2go/p175.Fn43055
+func Fn43055(*base.Module, int32)
 
-//go:linkname Fn32971 github.com/goccy/googlesqlwasm2go/p10.Fn32971
-func Fn32971(m *base.Module, l0 int32)
+//go:linkname Fn43056 github.com/goccy/googlesqlwasm2go/p175.Fn43056
+func Fn43056(*base.Module, int32) int32
 
-//go:linkname Fn32973 github.com/goccy/googlesqlwasm2go/p10.Fn32973
-func Fn32973(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43057 github.com/goccy/googlesqlwasm2go/p97.Fn43057
+func Fn43057(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32974 github.com/goccy/googlesqlwasm2go/p9.Fn32974
-func Fn32974(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43058 github.com/goccy/googlesqlwasm2go/p175.Fn43058
+func Fn43058(*base.Module, int32)
 
-//go:linkname Fn32975 github.com/goccy/googlesqlwasm2go/p6.Fn32975
-func Fn32975(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43059 github.com/goccy/googlesqlwasm2go/p111.Fn43059
+func Fn43059(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32976 github.com/goccy/googlesqlwasm2go/p10.Fn32976
-func Fn32976(m *base.Module, l0 int32)
+//go:linkname Fn43060 github.com/goccy/googlesqlwasm2go/p171.Fn43060
+func Fn43060(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32977 github.com/goccy/googlesqlwasm2go/p9.Fn32977
-func Fn32977(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43061 github.com/goccy/googlesqlwasm2go/p165.Fn43061
+func Fn43061(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn32978 github.com/goccy/googlesqlwasm2go/p10.Fn32978
-func Fn32978(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43063 github.com/goccy/googlesqlwasm2go/p171.Fn43063
+func Fn43063(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn32979 github.com/goccy/googlesqlwasm2go/p9.Fn32979
-func Fn32979(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43064 github.com/goccy/googlesqlwasm2go/p175.Fn43064
+func Fn43064(*base.Module, int32)
 
-//go:linkname Fn32981 github.com/goccy/googlesqlwasm2go/p9.Fn32981
-func Fn32981(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43065 github.com/goccy/googlesqlwasm2go/p110.Fn43065
+func Fn43065(*base.Module, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn32982 github.com/goccy/googlesqlwasm2go/p10.Fn32982
-func Fn32982(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43066 github.com/goccy/googlesqlwasm2go/p175.Fn43066
+func Fn43066(*base.Module, int32) int32
 
-//go:linkname Fn32983 github.com/goccy/googlesqlwasm2go/p9.Fn32983
-func Fn32983(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43068 github.com/goccy/googlesqlwasm2go/p172.Fn43068
+func Fn43068(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn32984 github.com/goccy/googlesqlwasm2go/p10.Fn32984
-func Fn32984(m *base.Module, l0 int32)
+//go:linkname Fn43069 github.com/goccy/googlesqlwasm2go/p174.Fn43069
+func Fn43069(*base.Module, int32, int32)
 
-//go:linkname Fn32985 github.com/goccy/googlesqlwasm2go/p9.Fn32985
-func Fn32985(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43070 github.com/goccy/googlesqlwasm2go/p175.Fn43070
+func Fn43070(*base.Module, int32) int32
 
-//go:linkname Fn32986 github.com/goccy/googlesqlwasm2go/p9.Fn32986
-func Fn32986(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43071 github.com/goccy/googlesqlwasm2go/p174.Fn43071
+func Fn43071(*base.Module, int32, int32)
 
-//go:linkname Fn32987 github.com/goccy/googlesqlwasm2go/p10.Fn32987
-func Fn32987(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43072 github.com/goccy/googlesqlwasm2go/p174.Fn43072
+func Fn43072(*base.Module, int32, int32)
 
-//go:linkname Fn32988 github.com/goccy/googlesqlwasm2go/p7.Fn32988
-func Fn32988(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43073 github.com/goccy/googlesqlwasm2go/p170.Fn43073
+func Fn43073(*base.Module, int32)
 
-//go:linkname Fn32989 github.com/goccy/googlesqlwasm2go/p10.Fn32989
-func Fn32989(m *base.Module, l0 int32)
+//go:linkname Fn43074 github.com/goccy/googlesqlwasm2go/p175.Fn43074
+func Fn43074(*base.Module, int32) int32
 
-//go:linkname Fn32990 github.com/goccy/googlesqlwasm2go/p9.Fn32990
-func Fn32990(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43075 github.com/goccy/googlesqlwasm2go/p175.Fn43075
+func Fn43075(*base.Module, int32) int32
 
-//go:linkname Fn32991 github.com/goccy/googlesqlwasm2go/p10.Fn32991
-func Fn32991(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43076 github.com/goccy/googlesqlwasm2go/p172.Fn43076
+func Fn43076(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn32992 github.com/goccy/googlesqlwasm2go/p9.Fn32992
-func Fn32992(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43077 github.com/goccy/googlesqlwasm2go/p175.Fn43077
+func Fn43077(*base.Module, int32)
 
-//go:linkname Fn32993 github.com/goccy/googlesqlwasm2go/p9.Fn32993
-func Fn32993(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43078 github.com/goccy/googlesqlwasm2go/p175.Fn43078
+func Fn43078(*base.Module, int32) int32
 
-//go:linkname Fn32994 github.com/goccy/googlesqlwasm2go/p10.Fn32994
-func Fn32994(m *base.Module, l0 int32)
+//go:linkname Fn43079 github.com/goccy/googlesqlwasm2go/p171.Fn43079
+func Fn43079(*base.Module, int32)
 
-//go:linkname Fn32997 github.com/goccy/googlesqlwasm2go/p10.Fn32997
-func Fn32997(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43080 github.com/goccy/googlesqlwasm2go/p175.Fn43080
+func Fn43080(*base.Module, int32) int32
 
-//go:linkname Fn32998 github.com/goccy/googlesqlwasm2go/p6.Fn32998
-func Fn32998(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43081 github.com/goccy/googlesqlwasm2go/p175.Fn43081
+func Fn43081(*base.Module, int32) int32
 
-//go:linkname Fn32999 github.com/goccy/googlesqlwasm2go/p10.Fn32999
-func Fn32999(m *base.Module, l0 int32)
+//go:linkname Fn43082 github.com/goccy/googlesqlwasm2go/p165.Fn43082
+func Fn43082(*base.Module, int32, int32, int32)
 
-//go:linkname Fn33000 github.com/goccy/googlesqlwasm2go/p9.Fn33000
-func Fn33000(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43085 github.com/goccy/googlesqlwasm2go/p165.Fn43085
+func Fn43085(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn33001 github.com/goccy/googlesqlwasm2go/p9.Fn33001
-func Fn33001(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43086 github.com/goccy/googlesqlwasm2go/p175.Fn43086
+func Fn43086(*base.Module, int32)
 
-//go:linkname Fn33002 github.com/goccy/googlesqlwasm2go/p9.Fn33002
-func Fn33002(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43087 github.com/goccy/googlesqlwasm2go/p117.Fn43087
+func Fn43087(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn33003 github.com/goccy/googlesqlwasm2go/p9.Fn33003
-func Fn33003(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43088 github.com/goccy/googlesqlwasm2go/p175.Fn43088
+func Fn43088(*base.Module, int32) int32
 
-//go:linkname Fn33004 github.com/goccy/googlesqlwasm2go/p10.Fn33004
-func Fn33004(m *base.Module, l0 int32)
+//go:linkname Fn43089 github.com/goccy/googlesqlwasm2go/p175.Fn43089
+func Fn43089(*base.Module, int32)
 
-//go:linkname Fn33006 github.com/goccy/googlesqlwasm2go/p10.Fn33006
-func Fn33006(m *base.Module, l0 int32)
+//go:linkname Fn43090 github.com/goccy/googlesqlwasm2go/p172.Fn43090
+func Fn43090(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn33007 github.com/goccy/googlesqlwasm2go/p9.Fn33007
-func Fn33007(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43091 github.com/goccy/googlesqlwasm2go/p175.Fn43091
+func Fn43091(*base.Module, int32) int32
 
-//go:linkname Fn33008 github.com/goccy/googlesqlwasm2go/p7.Fn33008
-func Fn33008(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43092 github.com/goccy/googlesqlwasm2go/p175.Fn43092
+func Fn43092(*base.Module, int32)
 
-//go:linkname Fn33009 github.com/goccy/googlesqlwasm2go/p6.Fn33009
-func Fn33009(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43093 github.com/goccy/googlesqlwasm2go/p175.Fn43093
+func Fn43093(*base.Module, int32) int32
 
-//go:linkname Fn33010 github.com/goccy/googlesqlwasm2go/p10.Fn33010
-func Fn33010(m *base.Module, l0 int32)
+//go:linkname Fn43094 github.com/goccy/googlesqlwasm2go/p105.Fn43094
+func Fn43094(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn33011 github.com/goccy/googlesqlwasm2go/p9.Fn33011
-func Fn33011(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43095 github.com/goccy/googlesqlwasm2go/p175.Fn43095
+func Fn43095(*base.Module, int32) int32
 
-//go:linkname Fn33012 github.com/goccy/googlesqlwasm2go/p9.Fn33012
-func Fn33012(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43096 github.com/goccy/googlesqlwasm2go/p175.Fn43096
+func Fn43096(*base.Module, int32)
 
-//go:linkname Fn33013 github.com/goccy/googlesqlwasm2go/p9.Fn33013
-func Fn33013(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43097 github.com/goccy/googlesqlwasm2go/p100.Fn43097
+func Fn43097(*base.Module, int32, int32, int32, int32, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn33014 github.com/goccy/googlesqlwasm2go/p10.Fn33014
-func Fn33014(m *base.Module, l0 int32)
+//go:linkname Fn43099 github.com/goccy/googlesqlwasm2go/p110.Fn43099
+func Fn43099(*base.Module, int32, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn33017 github.com/goccy/googlesqlwasm2go/p9.Fn33017
-func Fn33017(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43100 github.com/goccy/googlesqlwasm2go/p171.Fn43100
+func Fn43100(*base.Module, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn33018 github.com/goccy/googlesqlwasm2go/p9.Fn33018
-func Fn33018(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43101 github.com/goccy/googlesqlwasm2go/p171.Fn43101
+func Fn43101(*base.Module, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn33021 github.com/goccy/googlesqlwasm2go/p10.Fn33021
-func Fn33021(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43102 github.com/goccy/googlesqlwasm2go/p92.Fn43102
+func Fn43102(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn33022 github.com/goccy/googlesqlwasm2go/p9.Fn33022
-func Fn33022(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43103 github.com/goccy/googlesqlwasm2go/p158.Fn43103
+func Fn43103(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn33023 github.com/goccy/googlesqlwasm2go/p5.Fn33023
-func Fn33023(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43105 github.com/goccy/googlesqlwasm2go/p175.Fn43105
+func Fn43105(*base.Module, int32)
 
-//go:linkname Fn33024 github.com/goccy/googlesqlwasm2go/p10.Fn33024
-func Fn33024(m *base.Module, l0 int32)
+//go:linkname Fn43106 github.com/goccy/googlesqlwasm2go/p112.Fn43106
+func Fn43106(*base.Module, int32, int32, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn33025 github.com/goccy/googlesqlwasm2go/p9.Fn33025
-func Fn33025(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43107 github.com/goccy/googlesqlwasm2go/p175.Fn43107
+func Fn43107(*base.Module, int32) int32
 
-//go:linkname Fn33026 github.com/goccy/googlesqlwasm2go/p9.Fn33026
-func Fn33026(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43108 github.com/goccy/googlesqlwasm2go/p172.Fn43108
+func Fn43108(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn33027 github.com/goccy/googlesqlwasm2go/p10.Fn33027
-func Fn33027(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43109 github.com/goccy/googlesqlwasm2go/p156.Fn43109
+func Fn43109(*base.Module, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn33028 github.com/goccy/googlesqlwasm2go/p6.Fn33028
-func Fn33028(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43110 github.com/goccy/googlesqlwasm2go/p113.Fn43110
+func Fn43110(*base.Module, int32, int32, int32)
 
-//go:linkname Fn33029 github.com/goccy/googlesqlwasm2go/p10.Fn33029
-func Fn33029(m *base.Module, l0 int32)
+//go:linkname Fn43111 github.com/goccy/googlesqlwasm2go/p175.Fn43111
+func Fn43111(*base.Module, int32)
 
-//go:linkname Fn33030 github.com/goccy/googlesqlwasm2go/p9.Fn33030
-func Fn33030(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43112 github.com/goccy/googlesqlwasm2go/p92.Fn43112
+func Fn43112(*base.Module, int32, int32, int32, int32, int32, int32, int32, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn33031 github.com/goccy/googlesqlwasm2go/p9.Fn33031
-func Fn33031(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43113 github.com/goccy/googlesqlwasm2go/p172.Fn43113
+func Fn43113(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn33032 github.com/goccy/googlesqlwasm2go/p9.Fn33032
-func Fn33032(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43114 github.com/goccy/googlesqlwasm2go/p171.Fn43114
+func Fn43114(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn33033 github.com/goccy/googlesqlwasm2go/p10.Fn33033
-func Fn33033(m *base.Module, l0 int32)
+//go:linkname Fn43115 github.com/goccy/googlesqlwasm2go/p112.Fn43115
+func Fn43115(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn33034 github.com/goccy/googlesqlwasm2go/p5.Fn33034
-func Fn33034(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn43116 github.com/goccy/googlesqlwasm2go/p165.Fn43116
+func Fn43116(*base.Module, int32, int32, int32)
 
-//go:linkname Fn33036 github.com/goccy/googlesqlwasm2go/p9.Fn33036
-func Fn33036(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43117 github.com/goccy/googlesqlwasm2go/p162.Fn43117
+func Fn43117(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn33037 github.com/goccy/googlesqlwasm2go/p9.Fn33037
-func Fn33037(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43119 github.com/goccy/googlesqlwasm2go/p175.Fn43119
+func Fn43119(*base.Module, int32) int32
 
-//go:linkname Fn33038 github.com/goccy/googlesqlwasm2go/p10.Fn33038
-func Fn33038(m *base.Module, l0 int32)
+//go:linkname Fn43121 github.com/goccy/googlesqlwasm2go/p161.Fn43121
+func Fn43121(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn33040 github.com/goccy/googlesqlwasm2go/p9.Fn33040
-func Fn33040(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn43122 github.com/goccy/googlesqlwasm2go/p163.Fn43122
+func Fn43122(*base.Module, int32, int32, int32)
 
-//go:linkname Fn33095 github.com/goccy/googlesqlwasm2go/p9.Fn33095
-func Fn33095(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn43123 github.com/goccy/googlesqlwasm2go/p175.Fn43123
+func Fn43123(*base.Module, int32)
 
-//go:linkname Fn33103 github.com/goccy/googlesqlwasm2go/p5.Fn33103
-func Fn33103(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn43124 github.com/goccy/googlesqlwasm2go/p117.Fn43124
+func Fn43124(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn33106 github.com/goccy/googlesqlwasm2go/p9.Fn33106
-func Fn33106(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn43125 github.com/goccy/googlesqlwasm2go/p175.Fn43125
+func Fn43125(*base.Module, int32) int32
 
-//go:linkname Fn33109 github.com/goccy/googlesqlwasm2go/p9.Fn33109
-func Fn33109(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43126 github.com/goccy/googlesqlwasm2go/p112.Fn43126
+func Fn43126(*base.Module, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn33111 github.com/goccy/googlesqlwasm2go/p9.Fn33111
-func Fn33111(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43127 github.com/goccy/googlesqlwasm2go/p105.Fn43127
+func Fn43127(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn33112 github.com/goccy/googlesqlwasm2go/p9.Fn33112
-func Fn33112(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43128 github.com/goccy/googlesqlwasm2go/p175.Fn43128
+func Fn43128(*base.Module, int32) int32
 
-//go:linkname Fn33113 github.com/goccy/googlesqlwasm2go/p10.Fn33113
-func Fn33113(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43129 github.com/goccy/googlesqlwasm2go/p175.Fn43129
+func Fn43129(*base.Module, int32)
 
-//go:linkname Fn33114 github.com/goccy/googlesqlwasm2go/p9.Fn33114
-func Fn33114(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43130 github.com/goccy/googlesqlwasm2go/p105.Fn43130
+func Fn43130(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn33115 github.com/goccy/googlesqlwasm2go/p10.Fn33115
-func Fn33115(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43131 github.com/goccy/googlesqlwasm2go/p130.Fn43131
+func Fn43131(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn33117 github.com/goccy/googlesqlwasm2go/p9.Fn33117
-func Fn33117(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43132 github.com/goccy/googlesqlwasm2go/p175.Fn43132
+func Fn43132(*base.Module, int32)
 
-//go:linkname Fn33118 github.com/goccy/googlesqlwasm2go/p10.Fn33118
-func Fn33118(m *base.Module, l0 int32)
+//go:linkname Fn43133 github.com/goccy/googlesqlwasm2go/p175.Fn43133
+func Fn43133(*base.Module, int32) int32
 
-//go:linkname Fn33119 github.com/goccy/googlesqlwasm2go/p9.Fn33119
-func Fn33119(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43134 github.com/goccy/googlesqlwasm2go/p106.Fn43134
+func Fn43134(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn33120 github.com/goccy/googlesqlwasm2go/p10.Fn33120
-func Fn33120(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43135 github.com/goccy/googlesqlwasm2go/p172.Fn43135
+func Fn43135(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn33121 github.com/goccy/googlesqlwasm2go/p9.Fn33121
-func Fn33121(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43136 github.com/goccy/googlesqlwasm2go/p172.Fn43136
+func Fn43136(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn33123 github.com/goccy/googlesqlwasm2go/p9.Fn33123
-func Fn33123(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43137 github.com/goccy/googlesqlwasm2go/p128.Fn43137
+func Fn43137(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn33124 github.com/goccy/googlesqlwasm2go/p6.Fn33124
-func Fn33124(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43138 github.com/goccy/googlesqlwasm2go/p110.Fn43138
+func Fn43138(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn33125 github.com/goccy/googlesqlwasm2go/p10.Fn33125
-func Fn33125(m *base.Module, l0 int32)
+//go:linkname Fn43139 github.com/goccy/googlesqlwasm2go/p172.Fn43139
+func Fn43139(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn33127 github.com/goccy/googlesqlwasm2go/p9.Fn33127
-func Fn33127(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43140 github.com/goccy/googlesqlwasm2go/p172.Fn43140
+func Fn43140(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn33128 github.com/goccy/googlesqlwasm2go/p9.Fn33128
-func Fn33128(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43141 github.com/goccy/googlesqlwasm2go/p172.Fn43141
+func Fn43141(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn33129 github.com/goccy/googlesqlwasm2go/p6.Fn33129
-func Fn33129(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43142 github.com/goccy/googlesqlwasm2go/p172.Fn43142
+func Fn43142(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn33130 github.com/goccy/googlesqlwasm2go/p10.Fn33130
-func Fn33130(m *base.Module, l0 int32)
+//go:linkname Fn43143 github.com/goccy/googlesqlwasm2go/p172.Fn43143
+func Fn43143(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn33131 github.com/goccy/googlesqlwasm2go/p9.Fn33131
-func Fn33131(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43144 github.com/goccy/googlesqlwasm2go/p172.Fn43144
+func Fn43144(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn33132 github.com/goccy/googlesqlwasm2go/p9.Fn33132
-func Fn33132(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43145 github.com/goccy/googlesqlwasm2go/p172.Fn43145
+func Fn43145(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn33133 github.com/goccy/googlesqlwasm2go/p9.Fn33133
-func Fn33133(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43146 github.com/goccy/googlesqlwasm2go/p175.Fn43146
+func Fn43146(*base.Module, int32)
 
-//go:linkname Fn33134 github.com/goccy/googlesqlwasm2go/p9.Fn33134
-func Fn33134(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43147 github.com/goccy/googlesqlwasm2go/p175.Fn43147
+func Fn43147(*base.Module, int32)
 
-//go:linkname Fn33135 github.com/goccy/googlesqlwasm2go/p10.Fn33135
-func Fn33135(m *base.Module, l0 int32)
+//go:linkname Fn43148 github.com/goccy/googlesqlwasm2go/p171.Fn43148
+func Fn43148(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn33136 github.com/goccy/googlesqlwasm2go/p10.Fn33136
-func Fn33136(m *base.Module, l0 int32)
+//go:linkname Fn43149 github.com/goccy/googlesqlwasm2go/p175.Fn43149
+func Fn43149(*base.Module, int32) int32
 
-//go:linkname Fn33137 github.com/goccy/googlesqlwasm2go/p9.Fn33137
-func Fn33137(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43150 github.com/goccy/googlesqlwasm2go/p171.Fn43150
+func Fn43150(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn33138 github.com/goccy/googlesqlwasm2go/p9.Fn33138
-func Fn33138(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43151 github.com/goccy/googlesqlwasm2go/p163.Fn43151
+func Fn43151(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn33139 github.com/goccy/googlesqlwasm2go/p10.Fn33139
-func Fn33139(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43153 github.com/goccy/googlesqlwasm2go/p165.Fn43153
+func Fn43153(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn33140 github.com/goccy/googlesqlwasm2go/p9.Fn33140
-func Fn33140(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43154 github.com/goccy/googlesqlwasm2go/p106.Fn43154
+func Fn43154(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn33141 github.com/goccy/googlesqlwasm2go/p9.Fn33141
-func Fn33141(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43155 github.com/goccy/googlesqlwasm2go/p171.Fn43155
+func Fn43155(*base.Module, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn33142 github.com/goccy/googlesqlwasm2go/p9.Fn33142
-func Fn33142(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43156 github.com/goccy/googlesqlwasm2go/p169.Fn43156
+func Fn43156(*base.Module, int32, int32) int32
 
-//go:linkname Fn33143 github.com/goccy/googlesqlwasm2go/p9.Fn33143
-func Fn33143(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43157 github.com/goccy/googlesqlwasm2go/p111.Fn43157
+func Fn43157(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn33144 github.com/goccy/googlesqlwasm2go/p5.Fn33144
-func Fn33144(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43158 github.com/goccy/googlesqlwasm2go/p172.Fn43158
+func Fn43158(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn33145 github.com/goccy/googlesqlwasm2go/p10.Fn33145
-func Fn33145(m *base.Module, l0 int32)
+//go:linkname Fn43159 github.com/goccy/googlesqlwasm2go/p101.Fn43159
+func Fn43159(*base.Module, int32, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn33146 github.com/goccy/googlesqlwasm2go/p9.Fn33146
-func Fn33146(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43160 github.com/goccy/googlesqlwasm2go/p111.Fn43160
+func Fn43160(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn33147 github.com/goccy/googlesqlwasm2go/p9.Fn33147
-func Fn33147(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43161 github.com/goccy/googlesqlwasm2go/p172.Fn43161
+func Fn43161(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn33148 github.com/goccy/googlesqlwasm2go/p9.Fn33148
-func Fn33148(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43162 github.com/goccy/googlesqlwasm2go/p110.Fn43162
+func Fn43162(*base.Module, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn33149 github.com/goccy/googlesqlwasm2go/p10.Fn33149
-func Fn33149(m *base.Module, l0 int32)
+//go:linkname Fn43163 github.com/goccy/googlesqlwasm2go/p117.Fn43163
+func Fn43163(*base.Module, int32, int32, int32, int32) int32
 
-//go:linkname Fn33150 github.com/goccy/googlesqlwasm2go/p6.Fn33150
-func Fn33150(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43164 github.com/goccy/googlesqlwasm2go/p95.Fn43164
+func Fn43164(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn33151 github.com/goccy/googlesqlwasm2go/p10.Fn33151
-func Fn33151(m *base.Module, l0 int32)
+//go:linkname Fn43165 github.com/goccy/googlesqlwasm2go/p160.Fn43165
+func Fn43165(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn33152 github.com/goccy/googlesqlwasm2go/p9.Fn33152
-func Fn33152(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43166 github.com/goccy/googlesqlwasm2go/p165.Fn43166
+func Fn43166(*base.Module, int32, int32, int32, int32, int32) int32
 
-//go:linkname Fn33153 github.com/goccy/googlesqlwasm2go/p10.Fn33153
-func Fn33153(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43168 github.com/goccy/googlesqlwasm2go/p163.Fn43168
+func Fn43168(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn33154 github.com/goccy/googlesqlwasm2go/p9.Fn33154
-func Fn33154(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43169 github.com/goccy/googlesqlwasm2go/p165.Fn43169
+func Fn43169(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn33155 github.com/goccy/googlesqlwasm2go/p6.Fn33155
-func Fn33155(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43171 github.com/goccy/googlesqlwasm2go/p163.Fn43171
+func Fn43171(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn33156 github.com/goccy/googlesqlwasm2go/p10.Fn33156
-func Fn33156(m *base.Module, l0 int32)
+//go:linkname Fn43172 github.com/goccy/googlesqlwasm2go/p171.Fn43172
+func Fn43172(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn33157 github.com/goccy/googlesqlwasm2go/p9.Fn33157
-func Fn33157(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43173 github.com/goccy/googlesqlwasm2go/p104.Fn43173
+func Fn43173(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn33158 github.com/goccy/googlesqlwasm2go/p7.Fn33158
-func Fn33158(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43174 github.com/goccy/googlesqlwasm2go/p103.Fn43174
+func Fn43174(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn33159 github.com/goccy/googlesqlwasm2go/p6.Fn33159
-func Fn33159(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn43175 github.com/goccy/googlesqlwasm2go/p169.Fn43175
+func Fn43175(*base.Module, int32, int32) int32
 
-//go:linkname Fn33160 github.com/goccy/googlesqlwasm2go/p5.Fn33160
-func Fn33160(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn43176 github.com/goccy/googlesqlwasm2go/p171.Fn43176
+func Fn43176(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn33161 github.com/goccy/googlesqlwasm2go/p5.Fn33161
-func Fn33161(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn43178 github.com/goccy/googlesqlwasm2go/p169.Fn43178
+func Fn43178(*base.Module, int32, int32) int32
 
-//go:linkname Fn33164 github.com/goccy/googlesqlwasm2go/p9.Fn33164
-func Fn33164(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn43179 github.com/goccy/googlesqlwasm2go/p171.Fn43179
+func Fn43179(*base.Module, int32, int32, int32) int32
 
-//go:linkname Fn33165 github.com/goccy/googlesqlwasm2go/p5.Fn33165
-func Fn33165(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn43181 github.com/goccy/googlesqlwasm2go/p117.Fn43181
+func Fn43181(*base.Module, int32, int32, int32)
 
-//go:linkname Fn33194 github.com/goccy/googlesqlwasm2go/p9.Fn33194
-func Fn33194(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn43182 github.com/goccy/googlesqlwasm2go/p165.Fn43182
+func Fn43182(*base.Module, int32, int32, int32)
 
-//go:linkname Fn33195 github.com/goccy/googlesqlwasm2go/p9.Fn33195
-func Fn33195(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn43184 github.com/goccy/googlesqlwasm2go/p165.Fn43184
+func Fn43184(*base.Module, int32, int32, int32, int32)
 
-//go:linkname Fn33197 github.com/goccy/googlesqlwasm2go/p9.Fn33197
-func Fn33197(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn43185 github.com/goccy/googlesqlwasm2go/p175.Fn43185
+func Fn43185(*base.Module, int32) int32
 
-//go:linkname Fn33203 github.com/goccy/googlesqlwasm2go/p9.Fn33203
-func Fn33203(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn43186 github.com/goccy/googlesqlwasm2go/p175.Fn43186
+func Fn43186(*base.Module, int32)
 
-//go:linkname Fn33207 github.com/goccy/googlesqlwasm2go/p9.Fn33207
-func Fn33207(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn43187 github.com/goccy/googlesqlwasm2go/p174.Fn43187
+func Fn43187(*base.Module, int32, int32)
 
-//go:linkname Fn33210 github.com/goccy/googlesqlwasm2go/p5.Fn33210
-func Fn33210(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn43188 github.com/goccy/googlesqlwasm2go/p173.Fn43188
+func Fn43188(*base.Module, int32, int32)
 
-//go:linkname Fn33216 github.com/goccy/googlesqlwasm2go/p5.Fn33216
-func Fn33216(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn43189 github.com/goccy/googlesqlwasm2go/p173.Fn43189
+func Fn43189(*base.Module, int32, int32)
 
-//go:linkname Fn33223 github.com/goccy/googlesqlwasm2go/p9.Fn33223
-func Fn33223(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43190 github.com/goccy/googlesqlwasm2go/p173.Fn43190
+func Fn43190(*base.Module, int32, int32)
 
-//go:linkname Fn33224 github.com/goccy/googlesqlwasm2go/p9.Fn33224
-func Fn33224(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43191 github.com/goccy/googlesqlwasm2go/p173.Fn43191
+func Fn43191(*base.Module, int32, int32)
 
-//go:linkname Fn33225 github.com/goccy/googlesqlwasm2go/p10.Fn33225
-func Fn33225(m *base.Module, l0 int32)
+//go:linkname Fn43192 github.com/goccy/googlesqlwasm2go/p160.Fn43192
+func Fn43192(*base.Module, int32, int32, int32)
 
-//go:linkname Fn33226 github.com/goccy/googlesqlwasm2go/p9.Fn33226
-func Fn33226(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43193 github.com/goccy/googlesqlwasm2go/p161.Fn43193
+func Fn43193(*base.Module, int32, int32, int32)
 
-//go:linkname Fn33227 github.com/goccy/googlesqlwasm2go/p10.Fn33227
-func Fn33227(m *base.Module, l0 int32)
+//go:linkname Fn43194 github.com/goccy/googlesqlwasm2go/p173.Fn43194
+func Fn43194(*base.Module, int32, int32)
 
-//go:linkname Fn33228 github.com/goccy/googlesqlwasm2go/p9.Fn33228
-func Fn33228(m *base.Module, l0 int32, l1 int32) int32
+//go:linkname Fn43195 github.com/goccy/googlesqlwasm2go/p173.Fn43195
+func Fn43195(*base.Module, int32, int32)
 
-//go:linkname Fn33229 github.com/goccy/googlesqlwasm2go/p10.Fn33229
-func Fn33229(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43196 github.com/goccy/googlesqlwasm2go/p173.Fn43196
+func Fn43196(*base.Module, int32, int32)
 
-//go:linkname Fn33230 github.com/goccy/googlesqlwasm2go/p6.Fn33230
-func Fn33230(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43197 github.com/goccy/googlesqlwasm2go/p173.Fn43197
+func Fn43197(*base.Module, int32, int32)
 
-//go:linkname Fn33231 github.com/goccy/googlesqlwasm2go/p7.Fn33231
-func Fn33231(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43198 github.com/goccy/googlesqlwasm2go/p173.Fn43198
+func Fn43198(*base.Module, int32, int32)
 
-//go:linkname Fn33232 github.com/goccy/googlesqlwasm2go/p9.Fn33232
-func Fn33232(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43199 github.com/goccy/googlesqlwasm2go/p173.Fn43199
+func Fn43199(*base.Module, int32, int32)
 
-//go:linkname Fn33233 github.com/goccy/googlesqlwasm2go/p10.Fn33233
-func Fn33233(m *base.Module, l0 int32)
+//go:linkname Fn43200 github.com/goccy/googlesqlwasm2go/p173.Fn43200
+func Fn43200(*base.Module, int32, int32)
 
-//go:linkname Fn33234 github.com/goccy/googlesqlwasm2go/p9.Fn33234
-func Fn33234(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43201 github.com/goccy/googlesqlwasm2go/p173.Fn43201
+func Fn43201(*base.Module, int32, int32)
 
-//go:linkname Fn34785 github.com/goccy/googlesqlwasm2go/p8.Fn34785
-func Fn34785(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43202 github.com/goccy/googlesqlwasm2go/p173.Fn43202
+func Fn43202(*base.Module, int32, int32)
 
-//go:linkname Fn34787 github.com/goccy/googlesqlwasm2go/p9.Fn34787
-func Fn34787(m *base.Module, l0 int32, l1 int32, l2 int32)
+//go:linkname Fn43203 github.com/goccy/googlesqlwasm2go/p173.Fn43203
+func Fn43203(*base.Module, int32, int32)
 
-//go:linkname Fn35594 github.com/goccy/googlesqlwasm2go/p10.Fn35594
-func Fn35594(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43204 github.com/goccy/googlesqlwasm2go/p173.Fn43204
+func Fn43204(*base.Module, int32, int32)
 
-//go:linkname Fn35621 github.com/goccy/googlesqlwasm2go/p10.Fn35621
-func Fn35621(m *base.Module, l0 int32, l1 int32)
+//go:linkname Fn43205 github.com/goccy/googlesqlwasm2go/p173.Fn43205
+func Fn43205(*base.Module, int32, int32)
 
-//go:linkname Fn38655 github.com/goccy/googlesqlwasm2go/p10.Fn38655
-func Fn38655(m *base.Module, l0 int32) int32
+//go:linkname Fn43206 github.com/goccy/googlesqlwasm2go/p173.Fn43206
+func Fn43206(*base.Module, int32, int32)
 
-//go:linkname Fn39180 github.com/goccy/googlesqlwasm2go/p8.Fn39180
-func Fn39180(m *base.Module, l0 int32) int32
+//go:linkname Fn43207 github.com/goccy/googlesqlwasm2go/p173.Fn43207
+func Fn43207(*base.Module, int32, int32)
+
+//go:linkname Fn43208 github.com/goccy/googlesqlwasm2go/p158.Fn43208
+func Fn43208(*base.Module, int32, int32, int32, int32)
+
+//go:linkname Fn43209 github.com/goccy/googlesqlwasm2go/p157.Fn43209
+func Fn43209(*base.Module, int32, int32, int32, int32)
+
+//go:linkname Fn43210 github.com/goccy/googlesqlwasm2go/p130.Fn43210
+func Fn43210(*base.Module, int32, int32, int32) int32
+
+//go:linkname Fn43211 github.com/goccy/googlesqlwasm2go/p104.Fn43211
+func Fn43211(*base.Module, int32, int32, int32, int32)
+
+//go:linkname Fn43212 github.com/goccy/googlesqlwasm2go/p172.Fn43212
+func Fn43212(*base.Module, int32, int32, int32) int32
+
+//go:linkname Fn43213 github.com/goccy/googlesqlwasm2go/p104.Fn43213
+func Fn43213(*base.Module, int32, int32, int32, int32)
+
+//go:linkname Fn43214 github.com/goccy/googlesqlwasm2go/p175.Fn43214
+func Fn43214(*base.Module, int32)
+
+//go:linkname Fn43215 github.com/goccy/googlesqlwasm2go/p123.Fn43215
+func Fn43215(*base.Module, int32, int32, int32, int32) int32
+
+//go:linkname Fn43216 github.com/goccy/googlesqlwasm2go/p175.Fn43216
+func Fn43216(*base.Module, int32) int32
+
+//go:linkname Fn43217 github.com/goccy/googlesqlwasm2go/p175.Fn43217
+func Fn43217(*base.Module, int32)
+
+//go:linkname Fn43218 github.com/goccy/googlesqlwasm2go/p175.Fn43218
+func Fn43218(*base.Module, int32)
+
+//go:linkname Fn43219 github.com/goccy/googlesqlwasm2go/p175.Fn43219
+func Fn43219(*base.Module, int32)
+
+//go:linkname Fn43220 github.com/goccy/googlesqlwasm2go/p168.Fn43220
+func Fn43220(*base.Module, int32, int32, int32)
+
+//go:linkname Fn43222 github.com/goccy/googlesqlwasm2go/p169.Fn43222
+func Fn43222(*base.Module, int32, int32)
+
+//go:linkname Fn43223 github.com/goccy/googlesqlwasm2go/p130.Fn43223
+func Fn43223(*base.Module, int32, int32)
+
+//go:linkname Fn43225 github.com/goccy/googlesqlwasm2go/p173.Fn43225
+func Fn43225(*base.Module, int32, int32)
+
+//go:linkname Fn43226 github.com/goccy/googlesqlwasm2go/p173.Fn43226
+func Fn43226(*base.Module, int32, int32)
+
+//go:linkname Fn43227 github.com/goccy/googlesqlwasm2go/p173.Fn43227
+func Fn43227(*base.Module, int32, int32)
+
+//go:linkname Fn43228 github.com/goccy/googlesqlwasm2go/p173.Fn43228
+func Fn43228(*base.Module, int32, int32)
+
+//go:linkname Fn43229 github.com/goccy/googlesqlwasm2go/p173.Fn43229
+func Fn43229(*base.Module, int32, int32)
+
+//go:linkname Fn43230 github.com/goccy/googlesqlwasm2go/p173.Fn43230
+func Fn43230(*base.Module, int32, int32)
+
+//go:linkname Fn43231 github.com/goccy/googlesqlwasm2go/p164.Fn43231
+func Fn43231(*base.Module, int32, int32)
+
+//go:linkname Fn43234 github.com/goccy/googlesqlwasm2go/p167.Fn43234
+func Fn43234(*base.Module, int32)
+
+//go:linkname Fn43244 github.com/goccy/googlesqlwasm2go/p172.Fn43244
+func Fn43244(*base.Module, int32, int32)
+
+//go:linkname Fn43247 github.com/goccy/googlesqlwasm2go/p168.Fn43247
+func Fn43247(*base.Module, int32, int32, int32)
+
+//go:linkname Fn43248 github.com/goccy/googlesqlwasm2go/p173.Fn43248
+func Fn43248(*base.Module, int32, int32, int32)
+
+//go:linkname Fn43442 github.com/goccy/googlesqlwasm2go/p167.Fn43442
+func Fn43442(*base.Module, int32, int32) int32
+
+//go:linkname Fn43453 github.com/goccy/googlesqlwasm2go/p168.Fn43453
+func Fn43453(*base.Module, int32, int32)
+
+//go:linkname Fn43486 github.com/goccy/googlesqlwasm2go/p165.Fn43486
+func Fn43486(*base.Module, int32, int32, int32)
+
+//go:linkname Fn43487 github.com/goccy/googlesqlwasm2go/p161.Fn43487
+func Fn43487(*base.Module, int32, int32, int32)
+
+//go:linkname Fn43488 github.com/goccy/googlesqlwasm2go/p137.Fn43488
+func Fn43488(*base.Module, int32, int32, int32, int32, int32)
+
+//go:linkname Fn43489 github.com/goccy/googlesqlwasm2go/p162.Fn43489
+func Fn43489(*base.Module, int32, int32)
+
+//go:linkname Fn45160 github.com/goccy/googlesqlwasm2go/p78.Fn45160
+func Fn45160(*base.Module, int32, int32, int32, int32)
+
+//go:linkname Fn45221 github.com/goccy/googlesqlwasm2go/p170.Fn45221
+func Fn45221(*base.Module, int32) int32
+
+//go:linkname Fn45835 github.com/goccy/googlesqlwasm2go/p119.Fn45835
+func Fn45835(*base.Module, int32) int32
+
+//go:linkname Fn45951 github.com/goccy/googlesqlwasm2go/p171.Fn45951
+func Fn45951(*base.Module, int32, int32) int32
+
+//go:linkname Fn45952 github.com/goccy/googlesqlwasm2go/p171.Fn45952
+func Fn45952(*base.Module, int32, int32)
+
+//go:linkname Fn45953 github.com/goccy/googlesqlwasm2go/p167.Fn45953
+func Fn45953(*base.Module, int32, int32, int32, int32, int32, int32)
+
+//go:linkname Fn45954 github.com/goccy/googlesqlwasm2go/p133.Fn45954
+func Fn45954(*base.Module, int32, int32, int32, int32, int32) int32
+
+//go:linkname Fn45955 github.com/goccy/googlesqlwasm2go/p171.Fn45955
+func Fn45955(*base.Module, int32, int32)
+
+//go:linkname Fn45956 github.com/goccy/googlesqlwasm2go/p130.Fn45956
+func Fn45956(*base.Module, int32, int32, int32, int32) int32
+
+//go:linkname Fn45957 github.com/goccy/googlesqlwasm2go/p131.Fn45957
+func Fn45957(*base.Module, int32, int32, int32, int32, int32) int32
+
+//go:linkname Fn45958 github.com/goccy/googlesqlwasm2go/p111.Fn45958
+func Fn45958(*base.Module, int32, int32, int32, int32, int32, int32, int32, int32)
+
+//go:linkname Fn45959 github.com/goccy/googlesqlwasm2go/p109.Fn45959
+func Fn45959(*base.Module, int32, int32, int32, int32, int32, int32)
+
+//go:linkname Fn45960 github.com/goccy/googlesqlwasm2go/p133.Fn45960
+func Fn45960(*base.Module, int32, int32, int32, int32, int32) int32
+
+//go:linkname Fn45961 github.com/goccy/googlesqlwasm2go/p117.Fn45961
+func Fn45961(*base.Module, int32, int32, int32, int32, int32, int32)
+
+//go:linkname Fn45962 github.com/goccy/googlesqlwasm2go/p104.Fn45962
+func Fn45962(*base.Module, int32, int32, int32, int32, int32, int32, int32, int32)
+
+//go:linkname Fn45963 github.com/goccy/googlesqlwasm2go/p107.Fn45963
+func Fn45963(*base.Module, int32, int32, int32, int32, int32, int32)
+
+//go:linkname Fn45965 github.com/goccy/googlesqlwasm2go/p159.Fn45965
+func Fn45965(*base.Module, int32, int32, int32, int32)
+
+//go:linkname Fn45966 github.com/goccy/googlesqlwasm2go/p110.Fn45966
+func Fn45966(*base.Module, int32, int32, int32, int32, int32, int32)
+
+//go:linkname Fn45967 github.com/goccy/googlesqlwasm2go/p130.Fn45967
+func Fn45967(*base.Module, int32, int32, int32, int32) int32
+
+//go:linkname Fn45968 github.com/goccy/googlesqlwasm2go/p112.Fn45968
+func Fn45968(*base.Module, int32, int32, int32, int32, int32, int32, int32, int32)
+
+//go:linkname Fn45969 github.com/goccy/googlesqlwasm2go/p124.Fn45969
+func Fn45969(*base.Module, int32, int32, int32, int32, int32, int32) int32
+
+//go:linkname Fn45970 github.com/goccy/googlesqlwasm2go/p111.Fn45970
+func Fn45970(*base.Module, int32, int32, int32, int32, int32, int32)
+
+//go:linkname Fn45971 github.com/goccy/googlesqlwasm2go/p118.Fn45971
+func Fn45971(*base.Module, int32, int32, int32, int32, int32)
+
+//go:linkname Fn45972 github.com/goccy/googlesqlwasm2go/p132.Fn45972
+func Fn45972(*base.Module, int32, int32, int32, int32, int32, int32) int32
+
+//go:linkname Fn45975 github.com/goccy/googlesqlwasm2go/p169.Fn45975
+func Fn45975(*base.Module, int32, int32, int32, int32)
+
+//go:linkname Fn45976 github.com/goccy/googlesqlwasm2go/p117.Fn45976
+func Fn45976(*base.Module, int32, int32, int32, int32, int32, int32, int32)
+
+//go:linkname Fn45977 github.com/goccy/googlesqlwasm2go/p169.Fn45977
+func Fn45977(*base.Module, int32, int32, int32, int32)
+
+//go:linkname Fn45978 github.com/goccy/googlesqlwasm2go/p167.Fn45978
+func Fn45978(*base.Module, int32, int32, int32, int32)
+
+//go:linkname Fn45979 github.com/goccy/googlesqlwasm2go/p117.Fn45979
+func Fn45979(*base.Module, int32, int32, int32, int32, int32, int32, int32)
+
+//go:linkname Fn45980 github.com/goccy/googlesqlwasm2go/p105.Fn45980
+func Fn45980(*base.Module, int32, int32, int32, int32, int32, int32, int32) int32
+
+//go:linkname Fn45982 github.com/goccy/googlesqlwasm2go/p166.Fn45982
+func Fn45982(*base.Module, int32, int32, int32, int32)
+
+//go:linkname Fn45983 github.com/goccy/googlesqlwasm2go/p133.Fn45983
+func Fn45983(*base.Module, int32, int32, int32, int32, int64, int32) int32
+
+//go:linkname Fn45984 github.com/goccy/googlesqlwasm2go/p107.Fn45984
+func Fn45984(*base.Module, int32, int32, int32, int32, int32, int32, int32)

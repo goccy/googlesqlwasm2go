@@ -1,0 +1,13 @@
+package p33
+
+import (
+	base "github.com/goccy/googlesqlwasm2go/base"
+	_ "github.com/goccy/googlesqlwasm2go/p32"
+)
+
+var _consts = [22]uintptr{36883876, 36883872, 34715680, 36885792, 36885788, 36887228, 36887224, 36887232, 36887256, 36887240, 36887248, 36881544, 36881540, 36583452, 34607712, 34607716, 34607720, 36897680, 36402592, 36402063, 36898008, 36400320}
+
+func InitElemSeg_33_0(m *base.Module) {
+	m.T0[4884] = Fn24334
+	m.T0[9603] = Fn30636
+}

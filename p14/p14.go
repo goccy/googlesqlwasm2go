@@ -1,0 +1,5 @@
+package p14
+
+import _ "github.com/goccy/googlesqlwasm2go/p13"
+
+var _consts = [11]uintptr{36886000, 36885996, 36886008, 36886004, 34903856, 34903792, 36881544, 36881540, 34903888, 36887144, 34912520}

@@ -1,0 +1,13 @@
+package p42
+
+import (
+	base "github.com/goccy/googlesqlwasm2go/base"
+	_ "github.com/goccy/googlesqlwasm2go/p41"
+)
+
+var _consts = [22]uintptr{34495292, 34495232, 34495224, 34495216, 34494688, 34611688, 34611712, 36409416, 34496564, 36885096, 36885088, 36885080, 36897680, 36881544, 36881540, 36886680, 36887576, 36883956, 36883952, 34546436, 36372076, 36372080}
+
+func InitElemSeg_42_0(m *base.Module) {
+	m.T0[3151] = Fn36073
+	m.T0[10022] = Fn31392
+}
